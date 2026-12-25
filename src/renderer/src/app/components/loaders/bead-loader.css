@@ -1,0 +1,56 @@
+/* Bead loader: the SelfImpulse mark at work. Nine beads, and the same slanted
+ * light that crosses the app's status words crosses them: each diagonal rises,
+ * brightens and settles in turn. Transform and opacity only. */
+
+.bead-loader {
+  --bead: 24%;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, var(--bead));
+  grid-template-rows: repeat(3, var(--bead));
+  place-content: space-between;
+}
+
+.bead-loader > span {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 28%,
+    light-dark(oklch(1 0 0 / 55%), oklch(1 0 0)) 0,
+    currentColor 42%,
+    color-mix(in oklab, currentColor 62%, black) 100%
+  );
+  box-shadow: 0 1px 1.5px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 60%));
+  opacity: 0.28;
+  animation: bead-rise 1.5s var(--ease-smooth) infinite;
+  /* the diagonal it sits on: 0 at the top left, 4 at the bottom right */
+  animation-delay: calc(var(--d) * 130ms);
+}
+
+@keyframes bead-rise {
+  0%,
+  62%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.86);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-9%) scale(1.12);
+  }
+}
+
+/* Reduced motion: the beads hold still and only their light changes. */
+html[data-motion-mode="reduced"] .bead-loader > span {
+  animation: bead-light 2.4s ease-in-out infinite !important;
+  animation-delay: calc(var(--d) * 130ms) !important;
+}
+
+@keyframes bead-light {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}

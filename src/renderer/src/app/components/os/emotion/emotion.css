@@ -1,0 +1,130 @@
+/* ============================================================================
+   SELFIMPULSE — Emotion keyframes
+   The physics of feeling for the whole emotion kit: a sweep of light, a
+   pill that holds the moment, a dot that keeps a small heartbeat, and a
+   voice that breathes while it waits. One law governs every instrument.
+   ========================================================================= */
+
+/* ——— the ceremony's law: transform and opacity only ——— */
+
+/* ————————————————————————————————————————————————
+   The sweep — a hairline of light drawn out from its center to full
+   width, held a breath, then let go. Its tone flows through
+   --emotion-tone (set inline by the moment), defaulting to the accent.
+   ———————————————————————————————————————————————— */
+.os-emotion-sweep {
+  height: 1px;
+  width: 100%;
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--emotion-tone, var(--ring)) 85%, transparent) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px color-mix(in oklch, var(--emotion-tone, var(--ring)) 30%, transparent);
+  animation: os-emotion-sweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes os-emotion-sweep {
+  0%   { transform: scaleX(0); opacity: 0; }
+  12%  { opacity: 1; }
+  42%  { transform: scaleX(1); }
+  66%  { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ————————————————————————————————————————————————
+   The pill — rises 8px into place, holds its note for ~1.6s, then
+   lifts 4px on the way out. One timeline, one ending event.
+   ———————————————————————————————————————————————— */
+.os-emotion-pill {
+  animation: os-emotion-pill 2.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes os-emotion-pill {
+  0%   { transform: translateY(8px);  opacity: 0; }
+  10%  { transform: translateY(0);    opacity: 1; }
+  84%  { transform: translateY(0);    opacity: 1; }
+  100% { transform: translateY(-4px); opacity: 0; }
+}
+
+/* the early exit — a newer moment has taken the stage; this one steps
+   aside (declared after .os-emotion-pill so the override holds) */
+.os-emotion-pill-exit {
+  animation: os-emotion-pill-exit 0.28s ease-in both;
+}
+
+@keyframes os-emotion-pill-exit {
+  from { transform: translateY(0);    opacity: 1; }
+  to   { transform: translateY(-3px); opacity: 0; }
+}
+
+/* ————————————————————————————————————————————————
+   The dot — the pill's small heartbeat: a soft scale pulse in the
+   tone's color, steady as a held breath.
+   ———————————————————————————————————————————————— */
+.os-emotion-dot {
+  animation: os-emotion-dot-pulse 1.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes os-emotion-dot-pulse {
+  0%, 100% { transform: scale(1);    opacity: 0.92; }
+  50%      { transform: scale(1.45); opacity: 0.55; }
+}
+
+/* ————————————————————————————————————————————————
+   The voice — in-flight copy breathes between two opacities so that
+   waiting never reads as stuck.
+   ———————————————————————————————————————————————— */
+.os-voice-breathe {
+  animation: os-voice-breathe 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes os-voice-breathe {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+/* ————————————————————————————————————————————————
+   The abridged ceremony — when the guest asks for stillness, light
+   simply arrives and departs: no travel, shorter stays.
+   ———————————————————————————————————————————————— */
+
+  html[data-motion-mode='reduced'] .os-emotion-sweep {
+    animation: os-emotion-sweep-flat 0.6s ease both;
+  }
+  html[data-motion-mode='reduced'] .os-emotion-pill {
+    animation: os-emotion-pill-flat 1.2s ease both;
+  }
+  html[data-motion-mode='reduced'] .os-emotion-pill-exit {
+    animation: os-emotion-pill-exit-flat 0.18s ease both;
+  }
+  html[data-motion-mode='reduced'] .os-emotion-dot,
+  html[data-motion-mode='reduced'] .os-voice-breathe {
+    animation: none;
+  }
+  html[data-motion-mode='reduced'] .os-voice-breathe {
+    opacity: 0.85;
+  }
+
+  @keyframes os-emotion-sweep-flat {
+    0%   { opacity: 0; }
+    30%  { opacity: 1; }
+    70%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes os-emotion-pill-flat {
+    0%   { opacity: 0; }
+    12%  { opacity: 1; }
+    78%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes os-emotion-pill-exit-flat {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+

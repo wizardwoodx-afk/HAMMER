@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  六阶段原理图解教学页 · 骨架模板
+  使用：复制本文件为 <主题>-explainer.html，替换所有 【】占位符，并按注释补全四处主题专属内容：
+  [A] SVG 静态结构（剖面/组成图）+ 第 2/3/4/5 节的静态标注图、时间轴、接力图、边界图
+  [B] render(th) 中由 phase 驱动的元素更新逻辑（分步定格也会立即调用）
+  [B2] 可选副视图：删掉 #subview 的 hidden 并实现 render2(th)，与主图共用同一个 phase
+  [C] STEPS 分步数据、PARTS 高亮映射、CHIPS 状态条、QUIZ 自测题
+  [D] 原理自检：动笔前填机制模型 8 槽位；交付前跑事实层/机制层/表达层，
+      结论写进汇报。细则见 references/principle-self-check.md
+  规范见 references/page-structure.md 与 references/animation-cookbook.md
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【主题】完全图解 · 动静结合认知法</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#1F1E1A;font-family:"Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.page{max-width:920px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:52px 0 26px;border-bottom:1px solid #ECEAE2}
+.hero .kicker{font-size:13px;color:#C46A0A;font-weight:500;letter-spacing:2px}
+.hero h1{font-size:29px;font-weight:600;margin:8px 0 10px;line-height:1.4}
+.hero p{color:#6B695F;margin:0;max-width:680px}
+.method-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.method-chain .mnode{display:block;width:100%;text-align:center;background:#1F1E1A;color:#F5F4EF;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:500}
+@media (max-width:560px){.method-chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab{background:#ffffff;padding:12px 0 10px;border-bottom:1px solid #ECEAE2}
+.lab .frame{background:#FBFAF6;border:1px solid #ECEAE2;border-radius:14px;padding:6px 10px 2px}
+.subview{margin:8px 0 4px;background:#ffffff;border:1px dashed #D3D1C7;border-radius:10px;padding:8px 10px}
+.subview .viewtitle{font-size:12px;font-weight:600;color:#854F0B;margin-bottom:4px}
+svg{width:100%;height:auto;display:block}
+.th{font-size:15px;font-weight:500;fill:#1F1E1A}
+.ts{font-size:12px;fill:#6B695F}
+.tb{font-size:12px;fill:#3B3A34}
+/* 压在密集图元（波前、流线、点阵）上的标签：描边留白，保证任何相位下都可读 */
+.tl{paint-order:stroke;stroke:#FBFAF6;stroke-width:3.6px;stroke-linejoin:round}
+.ctrl{display:flex;align-items:center;gap:14px;margin:6px 4px 2px;font-size:13px;color:#6B695F;flex-wrap:wrap}
+.btn{padding:5px 16px;border-radius:8px;border:1px solid #D3D1C7;background:#ffffff;color:#1F1E1A;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#888780}
+.btn.warn{background:#FFF6E8;border-color:#EF9F27;color:#854F0B}
+.spd{display:flex;align-items:center;gap:8px}
+.spd input{width:100px;accent-color:#C46A0A}
+/* 互斥分支开关（如 which-path / 命中-未命中 / 成功-失败）放在控制条里，用这个类 */
+.chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#3B3A34;font-size:13px}
+.chk input{accent-color:#C46A0A;width:15px;height:15px}
+.rpm{margin-left:auto;font-variant-numeric:tabular-nums}
+.stepbar{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:8px 4px 0}
+.stepnode{flex:1;min-width:62px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;background:none;border:none;font-family:inherit;padding:0}
+.stepnode .dot{width:26px;height:26px;border-radius:50%;border:1.5px solid #B4B2A9;background:#fff;color:#6B695F;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:2}
+.stepnode .lab2{font-size:11px;color:#8A877C;margin-top:4px;white-space:nowrap}
+.stepnode:not(:last-child)::after{content:'';position:absolute;top:13px;left:calc(50% + 14px);right:calc(-50% + 14px);height:1.5px;background:#D3D1C7;z-index:1}
+.stepnode.on .dot{background:#EF9F27;border-color:#D97E06;color:#1F1E1A;font-weight:600}
+.stepnode.on .lab2{color:#854F0B;font-weight:600}
+.steppanel{display:flex;align-items:center;gap:12px;margin:8px 4px 2px;background:#FFF6E8;border:1px solid #F2D9A7;border-radius:10px;padding:8px 14px;font-size:13px}
+.steppanel .st{flex:none;font-weight:600;color:#854F0B;white-space:nowrap}
+.steppanel .sx{color:#3B3A34}
+.steppanel .snav{margin-left:auto;flex:none;display:flex;gap:8px}
+.steppanel .snav button{padding:3px 12px;font-size:12px}
+section{padding:36px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-num{flex:none;width:30px;height:30px;border-radius:50%;background:#1F1E1A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.sec-head h2{font-size:21px;font-weight:600;margin:0}
+.sec-sub{color:#6B695F;font-size:14px;margin:0 0 16px 42px}
+.quote{border-left:3px solid #EF9F27;background:#FBFAF6;padding:10px 16px;margin:0 0 18px 42px;font-size:13px;color:#6B695F;border-radius:0 8px 8px 0}
+.figure{margin:14px 0 16px;background:#FBFAF6;border:1px solid #ECEAE2;border-radius:12px;padding:12px 14px}
+.figure .figtitle{font-size:13px;font-weight:600;color:#854F0B;margin-bottom:6px}
+.figure svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#6B695F;margin:8px 2px 0;line-height:1.6}
+.legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:8px 6px 0;font-size:12px;color:#6B695F}
+.legend .li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .sw{flex:none;width:20px;height:10px;border-radius:3px;display:inline-block}
+.legend .sw-hatch{background:repeating-linear-gradient(45deg,#B4B2A9 0 1px,#fff 1px 5px);border:1px solid #D3D1C7}
+.legend .sw-amber{background:#EF9F27;border:1px solid #D97E06}
+.legend .sw-dash{background:none;border-top:1.5px dashed #B4B2A9;height:0}
+.legend .lnote{margin-left:8px;color:#8A877C}
+.readout{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:8px 4px 0;background:#FFF6E8;border:1px solid #F2D9A7;border-radius:10px;padding:7px 12px;font-size:13px;color:#6B695F}
+.readout .ro{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.readout .ro b{color:#854F0B;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 4px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #D3D1C7;background:#FBFAF6;border-radius:999px;padding:2px 10px;font-size:12px;color:#3B3A34}
+.chip b{font-weight:600;color:#1F1E1A}
+.chip.on{background:#EAF3DE;border-color:#639922}
+.chip.off{background:#F5F4EF}
+.part b .no{color:#C46A0A;margin-right:6px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FBFAF6;border:1px solid #ECEAE2;border-radius:12px;padding:16px}
+.flow .node{background:#fff;border:1px solid #D3D1C7;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:500}
+.flow .node.box{border-style:dashed;border-color:#C46A0A;background:#FFF6E8}
+.flow .outbranch{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+.flow .outline{display:inline-flex;align-items:center;gap:8px}
+.flow .arr{color:#C46A0A;font-weight:600}
+.partgroup{margin-bottom:16px}
+.partgroup .gname{font-size:13px;font-weight:600;color:#854F0B;margin-bottom:8px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.part{border:1px solid #ECEAE2;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff;transition:border-color .15s;text-align:left;font-family:inherit;font-size:14px}
+.part:hover{border-color:#C46A0A}
+.part b{display:block;font-weight:600;margin-bottom:2px}
+.part span{color:#6B695F;font-size:13px;line-height:1.5;display:block}
+.hint{font-size:13px;color:#C46A0A;margin:10px 0 0}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid td,table.grid th{border:1px solid #ECEAE2;padding:9px 10px;text-align:center}
+table.grid th{background:#FBFAF6;font-weight:600}
+table.grid td:first-child{font-weight:600;text-align:left;background:#FBFAF6}
+table.grid td.hot{background:#FFF1D6;color:#854F0B;font-weight:600}
+table.grid td.act{background:#FAEEDA}
+.envcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.env{border:1px solid #ECEAE2;border-radius:10px;padding:12px 14px;background:#fff}
+.env b{display:block;font-weight:600;margin-bottom:2px;font-size:14px}
+.env span{color:#6B695F;font-size:13px;line-height:1.5;display:block}
+.q{border:1px solid #ECEAE2;border-radius:12px;padding:16px;margin-bottom:14px;background:#fff}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .opt{display:block;width:100%;text-align:left;border:1px solid #ECEAE2;background:#FBFAF6;border-radius:8px;padding:9px 14px;margin:6px 0;cursor:pointer;font-size:14px;font-family:inherit}
+.q .opt:hover{border-color:#888780}
+.q .opt.right{background:#EAF3DE;border-color:#639922}
+.q .opt.wrong{background:#FCEBEB;border-color:#E24B4A}
+.q .exp{display:none;font-size:13px;color:#6B695F;margin-top:8px;border-top:1px dashed #ECEAE2;padding-top:8px}
+.q.done .exp{display:block}
+.summary{background:#1F1E1A;color:#F5F4EF;border-radius:14px;padding:26px 28px;margin-top:40px}
+.summary h2{margin:0 0 10px;font-size:19px}
+.summary p{margin:6px 0;color:#D3D1C7;font-size:14px}
+.summary .chant{font-size:17px;color:#FAC775;font-weight:600;letter-spacing:1px}
+.backtop{position:fixed;right:22px;bottom:22px;z-index:20}
+@media (max-width:560px){.stepnode:not(:last-child)::after{display:none}}
+#eng .hl,#eng .hl *{stroke:#D96C06 !important}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="kicker">INTERACTIVE LESSON · 动静结合认知法</div>
+<h1>【主题】：【一句价值主张】</h1>
+<p>【一句话说明学习方法：静态结构 + 动态行为 + 环境关系三条线；六阶段认知链，动画支持自动运转与分步点击】</p>
+<div class="method-chain">
+<span class="mnode">① 表象观察</span>
+<span class="mnode">② 静态分解</span>
+<span class="mnode">③ 动态分析</span>
+<span class="mnode">④ 动静融合</span>
+<span class="mnode">⑤ 环境场景</span>
+<span class="mnode">⑥ 复盘自测</span>
+</div>
+</header>
+
+<div class="lab" id="lab">
+<div class="frame">
+<svg id="eng" viewBox="0 0 1000 560" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【主题】运转动画</title>
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="8" stroke="#B4B2A9" stroke-width="0.7"/>
+</pattern>
+</defs>
+<text class="th" x="500" y="24" text-anchor="middle">【主题】 · 剖面运转示意</text>
+<!-- [A] 在此绘制静态结构；所有需交互的元素给稳定 id，重复结构改为 JS 模板循环生成 -->
+<g id="scene"></g>
+</svg>
+<!-- 可选：多动图组。一张图讲不清时，删掉 hidden，并实现下方 render2(th)；
+     副视图与主图共用同一个 phase 和步骤条，不要另起 rAF 或独立时间源。 -->
+<div class="subview" id="subview" hidden>
+<div class="viewtitle">【第二视图：局部 / 状态 / 时间轴】</div>
+<svg id="eng2" viewBox="0 0 1000 180" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【第二视图】</title>
+<g id="scene2"></g>
+</svg>
+</div>
+<div class="legend">
+<span class="li"><i class="sw sw-hatch"></i>【斜影线 = 剖切面】</span>
+<span class="li"><i class="sw sw-amber"></i>【琥珀 = 流动 / 做功】</span>
+<span class="li"><i class="sw sw-dash"></i>【虚线 = 边界 / 无效路径】</span>
+<span class="lnote">部件编号见第 2 节静态标注图</span>
+</div>
+<div class="readout">
+<span class="ro">【量 1】<b id="ro1">--</b></span>
+<span class="ro">【量 2】<b id="ro2">--</b></span>
+<span class="ro">【状态】<b id="ro3">--</b></span>
+</div>
+<div class="chips" id="stateChips"></div>
+<div class="ctrl">
+<button class="btn" id="engBtn">暂停</button>
+<span class="spd"><span>速度</span><input type="range" id="engSpd" min="0.25" max="2.5" step="0.25" value="1"><span id="engSpdV">1×</span></span>
+<span class="rpm" id="engNote">≈25 rpm（演示速度）</span>
+</div>
+<div class="stepbar" id="stepBar"></div>
+<div class="steppanel">
+<span class="st" id="stepT">自动运转模式</span>
+<span class="sx" id="stepX">点下方步骤点可切换到分步演示，随你点击定格。</span>
+<span class="snav">
+<button class="btn" onclick="prevStep()">‹ 上一步</button>
+<button class="btn warn" onclick="nextStep()">下一步 ›</button>
+</span>
+</div>
+<p class="figcap">读法：先看【…】，再看【…】。数据口径：【数字来源 / 是否示意】。</p>
+</div>
+</div>
+
+<section>
+<div class="sec-head"><span class="sec-num">1</span><h2>表象观察：先把它当黑盒</h2></div>
+<p class="sec-sub">第一步不拆解，只看它对外表现出什么行为。</p>
+<div class="quote">「对事物的观察包括了静态结构 + 动态生命周期 + 环境场景三个方面的内容。」</div>
+<div class="flow">
+<span class="node">【输入】</span><span class="arr">→</span>
+<span class="node box">【黑盒：主题】</span>
+<span class="outbranch">
+<span class="outline"><span class="arr">→</span><span class="node">【输出：主产物】</span></span>
+<span class="outline"><span class="arr">↳</span><span class="node">【输出：副产物/废物】</span></span>
+</span>
+</div>
+<p>【一句话本质定义 + 预告「现在打开黑盒」】</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">2</span><h2>静态分解：它由什么组成</h2></div>
+<p class="sec-sub">沿空间维度拆解。编号与静态标注图、动画一致；点部件卡片，动画中对应部分会高亮。</p>
+<div class="quote">「它由什么构成？核心方法是分解、分类、结构化——分解需符合 MECE 法则，同层必须粒度一致。」</div>
+<figure class="figure">
+<div class="figtitle">静态标注图 · 【主题结构】</div>
+<svg viewBox="0 0 760 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【主题】静态结构标注</title>
+<defs>
+<pattern id="hatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="8" stroke="#B4B2A9" stroke-width="0.7"/>
+</pattern>
+</defs>
+<rect x="230" y="30" width="300" height="220" rx="14" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.5"/>
+<text class="tn" x="380" y="145" text-anchor="middle">【在此画放大的静态剖面】</text>
+<text class="ts" x="380" y="168" text-anchor="middle">①–⑨ 编号 + 名称 + 引线；重复部件标 ×N</text>
+<text class="ts" x="380" y="188" text-anchor="middle">关键边界（TDC/BDC、入口/出口）必须标注</text>
+<text class="ts" x="380" y="285" text-anchor="middle">斜影线 = 剖切面</text>
+</svg>
+<figcaption class="figcap">读法：编号与下方部件卡、顶部动画一致；先认部件，再看它们怎么连。<br>数据/口径：【几何是否按比例、尺寸来源】。</figcaption>
+</figure>
+<div class="partgroup">
+<div class="gname">【功能组 1 名】</div>
+<div class="parts">
+<button class="part" data-part="【key1】"><b><span class="no">①</span>【部件名】</b><span>【一句职责 ≤40 字】</span></button>
+</div>
+</div>
+<p class="hint">【承上启下：抛一个只有动态分析才能回答的问题】</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">3</span><h2>动态分析：它如何运转</h2></div>
+<p class="sec-sub">用动画下方的步骤点逐帧走完一个完整循环。</p>
+<div class="quote">「它如何演变与运作？关注时间轴上的发展规律、行为模式和内部流程。核心方法是流程分析、行为追溯。」</div>
+<figure class="figure">
+<div class="figtitle">相位时间轴 · 【主题】</div>
+<svg viewBox="0 0 760 150" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【主题】相位时间轴</title>
+<rect x="70" y="42" width="160" height="30" rx="5" fill="#EAF3DE" stroke="#639922"/>
+<rect x="230" y="42" width="160" height="30" rx="5" fill="#FAEEDA" stroke="#D97E06"/>
+<rect x="390" y="42" width="160" height="30" rx="5" fill="#FFF1D6" stroke="#EF9F27"/>
+<rect x="550" y="42" width="160" height="30" rx="5" fill="#F5F4EF" stroke="#B4B2A9"/>
+<text class="ts" x="150" y="62" text-anchor="middle">①【阶段】</text>
+<text class="ts" x="310" y="62" text-anchor="middle">②【阶段】</text>
+<text class="ts" x="470" y="62" text-anchor="middle">③【阶段】</text>
+<text class="ts" x="630" y="62" text-anchor="middle">④【阶段】</text>
+<line x1="70" y1="90" x2="710" y2="90" stroke="#3B3A34" stroke-width="1"/>
+<line x1="70" y1="84" x2="70" y2="96" stroke="#3B3A34" stroke-width="1.2"/>
+<line x1="230" y1="84" x2="230" y2="96" stroke="#3B3A34" stroke-width="1.2"/>
+<line x1="390" y1="84" x2="390" y2="96" stroke="#3B3A34" stroke-width="1.2"/>
+<line x1="550" y1="84" x2="550" y2="96" stroke="#3B3A34" stroke-width="1.2"/>
+<line x1="710" y1="84" x2="710" y2="96" stroke="#3B3A34" stroke-width="1.2"/>
+<text class="ts" x="70" y="112" text-anchor="middle">【0°】</text>
+<text class="ts" x="230" y="112" text-anchor="middle">【180°】</text>
+<text class="ts" x="390" y="112" text-anchor="middle">【360°】</text>
+<text class="ts" x="550" y="112" text-anchor="middle">【540°】</text>
+<text class="ts" x="710" y="112" text-anchor="middle">【720°】</text>
+<text class="ts" x="390" y="138" text-anchor="middle">【横轴：相位/时间，带单位；关键事件用竖线标记】</text>
+</svg>
+<figcaption class="figcap">读法：先看阶段边界，再看每段的部件状态；琥珀竖线标关键事件（点火/切换/提交）。<br>相位零点：【0° 对应什么】；数据/口径：【区间是否按真实时序、是否等比例】。</figcaption>
+</figure>
+<p><b>操作：</b>【引导语：点步骤条圆点，第一遍看什么、第二遍看什么】</p>
+<table class="grid">
+<tr><th>阶段</th><th>【相位/时间】</th><th>【关键部件1】</th><th>【关键部件2】</th><th>这一步在干什么</th></tr>
+<tr><td>① 【阶段名】</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>【1–2 个容易错过、值得分步细看的点】</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">4</span><h2>动静融合：部件如何协同出外在行为</h2></div>
+<p class="sec-sub">把结构与流程叠在一起——这才是理解的完成态。</p>
+<div class="quote">「动静融合的关键是建立映射：将组成部件与操作步骤一一对应，理解各部件如何协同产生外在行为。」</div>
+<table class="grid">
+<tr><th>部件 ＼ 阶段</th><th>①</th><th>②</th><th>③</th><th>④</th></tr>
+<tr><td>【部件】</td><td></td><td></td><td class="hot">【主动作】</td><td></td></tr>
+</table>
+<figure class="figure">
+<div class="figtitle">协同/接力图 · 【主题】</div>
+<svg viewBox="0 0 760 176" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【主题】协同接力图</title>
+<text class="ts" x="66" y="30" text-anchor="end">【实例 A】</text>
+<text class="ts" x="66" y="58" text-anchor="end">【实例 B】</text>
+<text class="ts" x="66" y="86" text-anchor="end">【实例 C】</text>
+<text class="ts" x="66" y="114" text-anchor="end">【实例 D】</text>
+<text class="ts" x="66" y="150" text-anchor="end">合成输出</text>
+<rect x="70" y="16" width="173" height="16" rx="4" fill="#FAC775"/>
+<rect x="243" y="44" width="173" height="16" rx="4" fill="#FAC775"/>
+<rect x="416" y="72" width="173" height="16" rx="4" fill="#FAC775"/>
+<rect x="589" y="100" width="173" height="16" rx="4" fill="#FAC775"/>
+<rect x="70" y="136" width="692" height="16" rx="4" fill="#1F1E1A"/>
+<text class="ts" x="70" y="170">0°</text><text class="ts" x="243" y="170" text-anchor="middle">180°</text>
+<text class="ts" x="416" y="170" text-anchor="middle">360°</text><text class="ts" x="589" y="170" text-anchor="middle">540°</text>
+<text class="ts" x="740" y="170" text-anchor="end">720°</text>
+<g stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3">
+<line x1="243" y1="10" x2="243" y2="156"/><line x1="416" y1="10" x2="416" y2="156"/><line x1="589" y1="10" x2="589" y2="156"/>
+</g>
+</svg>
+<figcaption class="figcap">读法：每个实例的主动作区间首尾相接；相位零点：【以什么为 0°】，与动画零点相差：【…】。<br>点题：【哪个外在行为是整体协同涌现的；哪个平衡/补偿设计抵消了什么副作用】。</figcaption>
+</figure>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">5</span><h2>环境场景：它依赖什么才能工作</h2></div>
+<p class="sec-sub">主体之外，还有一圈支撑系统。</p>
+<div class="quote">「对事物的认识 = 空间属性 + 时间属性 + 环境属性（外在关系和依赖）。」</div>
+<figure class="figure">
+<div class="figtitle">环境边界图 · 【主题】</div>
+<svg viewBox="0 0 760 300" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>【主题】环境边界与依赖</title>
+<rect x="270" y="95" width="220" height="110" rx="14" fill="#FBFAF6" stroke="#3B3A34" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text class="tn" x="380" y="145" text-anchor="middle">【主体（虚线内）】</text>
+<text class="ts" x="380" y="168" text-anchor="middle">只画内部部件，不混外部系统</text>
+<defs>
+<marker id="flw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#C46A0A" stroke-width="1.5" stroke-linecap="round"/>
+</marker>
+</defs>
+<g stroke="#C46A0A" stroke-width="1.4" fill="none" marker-end="url(#flw2)">
+<line x1="150" y1="80" x2="255" y2="120"/>
+<line x1="380" y1="60" x2="380" y2="90"/>
+<line x1="610" y1="80" x2="505" y2="120"/>
+<line x1="150" y1="230" x2="255" y2="190"/>
+<line x1="380" y1="250" x2="380" y2="210"/>
+<line x1="610" y1="230" x2="505" y2="190"/>
+</g>
+<g class="ts" text-anchor="middle">
+<rect x="55" y="55" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="125" y="77">【外部系统 1】</text>
+<rect x="310" y="26" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="380" y="48">【外部系统 2】</text>
+<rect x="565" y="55" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="635" y="77">【外部系统 3】</text>
+<rect x="55" y="216" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="125" y="238">【外部系统 4】</text>
+<rect x="310" y="240" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="380" y="262">【外部系统 5】</text>
+<rect x="565" y="216" width="140" height="34" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="635" y="238">【外部系统 6】</text>
+</g>
+</svg>
+<figcaption class="figcap">读法：虚线内是主体，虚线外是环境；箭头标流向和内容（气、油、电、数据、动力）。<br>拆掉任一外部系统，外在行为立即消失——每条依赖都要能说出失效后果。</figcaption>
+</figure>
+<div class="envcards">
+<div class="env"><b>【支撑系统】</b><span>【它为主体提供什么】</span></div>
+</div>
+<p>【收尾：拆掉任何一个，外在行为立即消失——这是画系统边界的原因】</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">6</span><h2>复盘自测：学习-实践-复盘的闭环</h2></div>
+<p class="sec-sub">用自己的话能讲清楚，才算真的懂。</p>
+<div id="quiz"></div>
+</section>
+
+<div class="summary">
+<h2>一页带走</h2>
+<p class="chant">【口诀】</p>
+<p>· 方法：【…】</p>
+<p>· 结构：【…】</p>
+<p>· 行为：【…】</p>
+<p>· 协同：【…】</p>
+<p>· 边界与简化：【理论模型 vs 实际差异；本页未展开的细节】</p>
+</div>
+
+</div>
+<a class="btn backtop" href="#lab">↑ 回到动画</a>
+
+<script>
+(function(){
+// ============ [C] 主题专属数据（必须填写） ============
+var PERIOD=4800;                 // 一个完整循环毫秒数；教学默认约 4.8s，太快只适合展示流畅度
+var PHASE_MAX=720;               // 一个循环对应的相位角（360 或 720）
+var STEPS=[                      // 6–10 步，d 单调递增
+{d:0,t:'【步骤名】',x:'【一句话讲解】'}
+];
+var PARTS={                      // 高亮映射：卡片 data-part 键 → 元素 id 列表
+'【key1】':['【id1】']
+};
+var CHIPS=[                      // 3–6 个状态 chip：k 用于 setChips，l 为显示名
+{k:'s1',l:'【状态 1】'},
+{k:'s2',l:'【状态 2】'}
+];
+var QUIZ=[                       // 4–6 题；第 1 题考方法论本身
+{q:'【题干】',opts:['【A】','【B】','【C】'],a:0,exp:'【一句话解析】'}
+];
+// ============ 以下为通用脚手架，一般无需改动 ============
+var btn=document.getElementById('engBtn'),spd=document.getElementById('engSpd'),
+spdV=document.getElementById('engSpdV');
+var stepBar=document.getElementById('stepBar'),
+stepT=document.getElementById('stepT'),stepX=document.getElementById('stepX');
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mode='auto',run=!reduced,speed=1,phase=0,last=performance.now();
+var stepFrom=0,stepTo=null,stepStart=0,STEP_DUR=600;   // 分步切换缓动，落点仍精确
+var dots=[];
+for(var s=0;s<STEPS.length;s++){
+(function(n){
+var b=document.createElement('button');
+b.className='stepnode';
+b.innerHTML='<span class="dot">'+(n+1)+'</span><span class="lab2">'+STEPS[n].t+'</span>';
+b.onclick=function(){goStep(n);};
+stepBar.appendChild(b);dots.push(b);
+})(s);
+}
+var chipBox=document.getElementById('stateChips'),chipEls={};
+CHIPS.forEach(function(c){
+var s=document.createElement('span');s.className='chip';
+s.innerHTML=c.l+' <b>--</b>';chipBox.appendChild(s);chipEls[c.k]=s;
+});
+function setText(id,v){var n=document.getElementById(id);if(n&&n.textContent!==String(v))n.textContent=v;}
+function setReadout(a,b,c){setText('ro1',a);setText('ro2',b);setText('ro3',c);}
+function setChips(map){
+for(var k in map){
+if(!chipEls[k])continue;
+var v=String(map[k]),b=chipEls[k].querySelector('b');
+if(b&&b.textContent!==v)b.textContent=v;
+chipEls[k].classList.toggle('on',/^(开|是|命中|运行|点火|激活|下行|输出)/.test(v));
+chipEls[k].classList.toggle('off',/^(关|否|未命中|停止|待命|上行|输入)/.test(v));
+}
+}
+var stepIdx=-1;
+function setAuto(on){
+mode='auto';run=on;stepTo=null;
+btn.textContent=on?'暂停':'播放';
+if(on){
+stepIdx=-1;
+dots.forEach(function(d){d.classList.remove('on');});
+stepT.textContent='自动运转模式';
+stepX.textContent='点下方步骤点可切换到分步演示，随你点击定格。';
+}
+}
+window.goStep=function(i){
+stepIdx=(i+STEPS.length)%STEPS.length;
+mode='step';run=false;
+var target=STEPS[stepIdx].d/PHASE_MAX*PERIOD,delta=target-phase;
+if(delta>PERIOD/2)delta-=PERIOD;
+if(delta<-PERIOD/2)delta+=PERIOD;
+stepFrom=phase;stepTo=phase+delta;stepStart=performance.now();
+if(reduced){phase=target;stepTo=null;render(STEPS[stepIdx].d);}
+else{render(phase/PERIOD*PHASE_MAX);}
+btn.textContent='继续自动运转';
+dots.forEach(function(d,n){d.classList.toggle('on',n===stepIdx);});
+stepT.textContent='第 '+(stepIdx+1)+'/'+STEPS.length+' 步 · 相位 '+STEPS[stepIdx].d+'° · '+STEPS[stepIdx].t;
+stepX.textContent=STEPS[stepIdx].x;
+};
+window.prevStep=function(){goStep(stepIdx-1);};
+window.nextStep=function(){goStep(stepIdx+1);};
+btn.textContent=run?'暂停':'播放';
+btn.onclick=function(){
+if(mode==='step'){setAuto(true);return;}
+setAuto(!run);
+};
+spd.oninput=function(){speed=parseFloat(spd.value);spdV.textContent=speed+'×';};
+function render(th){
+// [B] 在此由 th 计算并更新所有运动元素的 transform / opacity（公式驱动，禁止视觉近似）
+// 同时更新读数与状态 chip（全部由 th 派生，不设第二套状态）：
+// setReadout(th.toFixed(0)+'°', '【阶段】', '【关键量】');
+// setChips({s1:'开', s2:'关'});
+render2(th); // 可选副视图；与主图共用同一个 th
+}
+function render2(th){
+// [B2] 第二视图更新入口：需要时删掉 HTML 里 #subview 的 hidden，
+// 在这里用同一个 th 更新 #scene2 的元素；不要另起时间源。
+}
+function tick(now){
+var dt=Math.min(50,now-last);last=now;
+if(run&&mode==='auto')phase=(phase+dt*speed)%PERIOD;
+if(mode==='step'&&stepTo!==null){
+var p=Math.min(1,Math.max(0,(now-stepStart)/STEP_DUR));
+var e=p*p*(3-2*p);
+phase=stepFrom+(stepTo-stepFrom)*e;
+if(p>=1){phase=((stepTo%PERIOD)+PERIOD)%PERIOD;stepTo=null;}
+}
+render(phase/PERIOD*PHASE_MAX);
+requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+document.querySelectorAll('.part').forEach(function(b){
+b.onclick=function(){
+var ids=PARTS[b.getAttribute('data-part')]||[];
+ids.forEach(function(id){var n=document.getElementById(id);if(n)n.classList.add('hl');});
+document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
+setTimeout(function(){ids.forEach(function(id){var n=document.getElementById(id);if(n)n.classList.remove('hl');});},2200);
+};
+});
+var qz=document.getElementById('quiz');
+QUIZ.forEach(function(it,qi){
+var d=document.createElement('div');d.className='q';
+var h='<div class="qt">'+(qi+1)+'. '+it.q+'</div>';
+it.opts.forEach(function(o,oi){h+='<button class="opt" data-qi="'+qi+'" data-oi="'+oi+'">'+o+'</button>';});
+h+='<div class="exp">'+it.exp+'</div>';
+d.innerHTML=h;qz.appendChild(d);
+});
+qz.addEventListener('click',function(e){
+var b=e.target.closest('.opt');if(!b)return;
+var box=b.parentElement;if(box.classList.contains('done'))return;
+box.classList.add('done');
+var qi=+b.getAttribute('data-qi'),oi=+b.getAttribute('data-oi');
+box.querySelectorAll('.opt').forEach(function(x){
+var xi=+x.getAttribute('data-oi');
+if(xi===QUIZ[qi].a)x.classList.add('right');
+else if(x===b)x.classList.add('wrong');
+});
+});
+})();
+</script>
+</body>
+</html>

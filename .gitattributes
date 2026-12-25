@@ -1,0 +1,6 @@
+# pin the roi runtime to LF so core.autocrlf=true can never rewrite the committed blobs
+src/main/selfimpulse/roi/** text eol=lf
+# keep craft-app license/notice text at LF so text hashes are stable across checkouts
+resources/craft-apps/**/NOTICE text eol=lf
+resources/craft-apps/**/*.txt text eol=lf
+resources/craft-apps/**/*.md text eol=lf

@@ -1,0 +1,78 @@
+/* The working word: see fade-glow-text.tsx. Opacity and transform only. */
+
+.si-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  /* room for the lift, so the clip never shaves a letter */
+  padding-block: 2px;
+  margin-block: -2px;
+  vertical-align: bottom;
+}
+html:not([data-motion-mode='reduced']) .si-word {
+  transition:
+    opacity 140ms ease-out,
+    transform 140ms ease-out;
+}
+.si-word-leaving {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+.si-word-letter {
+  display: inline-block;
+  white-space: pre;
+}
+.si-word-letter::before {
+  content: attr(data-letter);
+}
+
+html:not([data-motion-mode='reduced']) .si-word-letter {
+  animation:
+    si-letter-set 260ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 16ms) backwards,
+    si-letter-swell 2400ms ease-in-out calc(320ms + var(--i) * 55ms) infinite backwards;
+}
+html[data-motion-mode='reduced'] .si-word {
+  animation: si-word-breathe 2600ms ease-in-out infinite !important;
+}
+
+@keyframes si-letter-set {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes si-letter-swell {
+  0%,
+  46%,
+  100% {
+    opacity: 0.52;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+@keyframes si-word-breathe {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+html:not([data-motion-mode='reduced']) .si-live-dot-pulse {
+  animation: si-live-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes si-live-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}

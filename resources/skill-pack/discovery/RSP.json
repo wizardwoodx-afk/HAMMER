@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-RSP-01",
+    "name": "si-rsp-content-driven-breakpoints",
+    "description": "Content-driven breakpoints. Use when a layout needs responsive rules. Produces justified breakpoint rules with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-content-driven-breakpoints/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-02",
+    "name": "si-rsp-intrinsic-layout",
+    "description": "Intrinsic layout. Use when a component relies on brittle fixed sizes. Produces resilient layout rules with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-intrinsic-layout/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-03",
+    "name": "si-rsp-mobile-task-priority",
+    "description": "Mobile task priority. Use when a desktop experience moves to narrow screens. Produces usable narrow-screen flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-mobile-task-priority/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-04",
+    "name": "si-rsp-responsive-tables",
+    "description": "Responsive tables. Use when data exceeds the viewport. Produces task-preserving table behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-responsive-tables/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-05",
+    "name": "si-rsp-touch-and-pointer-parity",
+    "description": "Touch and pointer parity. Use when a feature assumes a mouse. Produces input-mode parity with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-touch-and-pointer-parity/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-06",
+    "name": "si-rsp-orientation-resilience",
+    "description": "Orientation resilience. Use when a device rotates or changes shape. Produces orientation-resilient interface with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-orientation-resilience/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-07",
+    "name": "si-rsp-viewport-safe-overlays",
+    "description": "Viewport-safe overlays. Use when dialogs or controls meet device edges. Produces usable overlay behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-viewport-safe-overlays/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-08",
+    "name": "si-rsp-reduced-data-strategy",
+    "description": "Reduced-data strategy. Use when users have constrained connectivity. Produces data-conscious experience with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-reduced-data-strategy/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-09",
+    "name": "si-rsp-responsive-imagery",
+    "description": "Responsive imagery. Use when images appear at different sizes. Produces responsive image specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-responsive-imagery/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-10",
+    "name": "si-rsp-purposeful-motion",
+    "description": "Purposeful motion. Use when animation is proposed. Produces motion specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-purposeful-motion/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-11",
+    "name": "si-rsp-performance-aware-interaction",
+    "description": "Performance-aware interaction. Use when visual effects reduce responsiveness. Produces performance-conscious design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-performance-aware-interaction/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-12",
+    "name": "si-rsp-container-aware-components",
+    "description": "Container-aware components. Use when reusable UI appears in varied spaces. Produces container-resilient component with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-container-aware-components/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-13",
+    "name": "si-rsp-responsive-test-matrix",
+    "description": "Responsive test matrix. Use when a layout needs systematic review. Produces responsive QA matrix with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-responsive-test-matrix/SKILL.md"
+  },
+  {
+    "id": "SI-RSP-14",
+    "name": "si-rsp-responsive-state-preservation",
+    "description": "Responsive state preservation. Use when layout changes while work is in progress. Produces state-stable responsive flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsp-responsive-state-preservation/SKILL.md"
+  }
+]

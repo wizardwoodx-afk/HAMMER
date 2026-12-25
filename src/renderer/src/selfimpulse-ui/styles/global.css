@@ -1,0 +1,158 @@
+/*
+ * SelfImpulse (selfimpulse-ui subtree) - scoped global styles + Tailwind 4 theme bridge.
+ *
+ * The host renderer already imports Tailwind once (app/globals.css), so this
+ * file never imports 'tailwindcss' itself. The single style entry is
+ * ../selfimpulse-ui.css, imported BEFORE app/globals.css in app/main.tsx, so the
+ * app's @theme declarations win the eight colliding keys:
+ *   --color-accent, --color-surface, --font-sans, --font-mono,
+ *   --radius-sm, --radius-md, --radius-lg, --radius-xl
+ *
+ * Everything in the base layer below is scoped to `.si-ui-scope`: the catalog
+ * never restyles the host document's body, focus, selection or scrollbars.
+ * Mount selfimpulse-ui surfaces inside `<div className="si-ui-scope">`.
+ */
+
+@theme inline {
+  --color-canvas: var(--si-canvas);
+  --color-canvas-alt: var(--si-canvas-alt);
+  --color-surface: var(--si-surface);
+  --color-surface-raised: var(--si-surface-raised);
+  --color-surface-sunken: var(--si-surface-sunken);
+  --color-line: var(--si-border);
+  --color-line-strong: var(--si-border-strong);
+  --color-ink: var(--si-ink);
+  --color-ink-secondary: var(--si-ink-secondary);
+  --color-ink-muted: var(--si-ink-muted);
+  --color-ink-faint: var(--si-ink-faint);
+  --color-accent: var(--si-accent);
+  --color-accent-hover: var(--si-accent-hover);
+  --color-accent-active: var(--si-accent-active);
+  --color-accent-soft: var(--si-accent-soft);
+  --color-on-accent: var(--si-on-accent);
+  --color-status-success: var(--si-status-success);
+  --color-status-warning: var(--si-status-warning);
+  --color-status-danger: var(--si-status-danger);
+  --color-status-info: var(--si-status-info);
+  --color-tooltip: var(--si-tooltip);
+
+  --font-display: var(--si-font-display);
+  --font-sans: var(--si-font-sans);
+  --font-mono: var(--si-font-mono);
+
+  /* House easings - the JS mirrors live in physics/easing.ts (BEZIER). */
+  --ease-state: cubic-bezier(0.32, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* House radii - quiet luxury keeps corners restrained. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  /*
+   * The scope container carries the catalog's page-level defaults. The
+   * original rules targeted html/body/#root; they are re-expressed here as one
+   * container so the host document is never touched. The html/body/#root
+   * height rule is dropped: sizing the host's mount node is the app's job.
+   */
+  .si-ui-scope {
+    /* Fonts: the app owns the stacks; selfimpulse-ui's woff2 assets are not bundled. */
+    --si-font-display: var(--font-display, Georgia, 'Times New Roman', serif);
+    --si-font-sans: var(--font-ui, 'Helvetica Neue', Arial, sans-serif);
+    --si-font-mono: var(--font-mono-op, 'SF Mono', Menlo, monospace);
+
+    /* The tokens the base rules below consume, mapped onto the app theme. */
+    --si-canvas: var(--background);
+    --si-ink: var(--foreground);
+    --si-ink-secondary: var(--muted-foreground);
+    --si-border: var(--border);
+    --si-border-strong: var(--input);
+    --si-surface-sunken: var(--secondary);
+    --si-focus-ring: var(--ring);
+    --si-selection: var(--selection);
+
+    background-color: var(--si-canvas);
+    color: var(--si-ink);
+    font-family: var(--si-font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+
+  .si-ui-scope ::selection {
+    background-color: var(--si-selection);
+  }
+
+  /* Focus - visible, on-brand, never removed (inside the scope only). */
+  .si-ui-scope :focus-visible {
+    outline: 2px solid var(--si-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* The scrollbar treatment, scoped to the container and its subtree. */
+  .si-ui-scope,
+  .si-ui-scope * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--si-border-strong) transparent;
+  }
+
+  .si-ui-scope::-webkit-scrollbar,
+  .si-ui-scope ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .si-ui-scope::-webkit-scrollbar-track,
+  .si-ui-scope ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .si-ui-scope::-webkit-scrollbar-thumb,
+  .si-ui-scope ::-webkit-scrollbar-thumb {
+    background-color: var(--si-border);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background-color 200ms var(--ease-state, cubic-bezier(0.32, 0, 0.2, 1));
+  }
+
+  .si-ui-scope::-webkit-scrollbar-thumb:hover,
+  .si-ui-scope ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--si-border-strong);
+  }
+
+  /* Tabular figures wherever numbers change live. */
+  .si-ui-scope .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* kbd hint chips. */
+  .si-ui-scope kbd {
+    font-family: var(--si-font-mono);
+    font-size: 10px;
+    line-height: 1;
+    padding: 3px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--si-border);
+    background-color: var(--si-surface-sunken);
+    color: var(--si-ink-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .si-ui-scope *,
+    .si-ui-scope *::before,
+    .si-ui-scope *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

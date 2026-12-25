@@ -1,0 +1,28 @@
+{
+  "kind": "evidence",
+  "id": "ev-working-capital-profitability",
+  "version": 1,
+  "source": {
+    "title": "Working Capital Management and Firm Profitability: A Meta-Analysis",
+    "authors": ["Harsh Pratap Singh", "Satish Kumar", "Sisira Colombage"],
+    "year": 2017,
+    "doi": "10.1108/QRFM-06-2016-0018",
+    "url": "https://doi.org/10.1108/QRFM-06-2016-0018",
+    "licence": "Publisher/DOI landing page; verify full-text licence",
+    "publicationStatus": "unknown"
+  },
+  "design": "Meta-analysis of 46 research articles.",
+  "sampleSize": 46,
+  "findings": "Not yet extracted. The corpus row identifies a meta-analysis aggregating 46 articles on working-capital management and firm profitability. The direction and size of the effects are not recorded in this repository.",
+  "effectSizes": [],
+  "limitations": [
+    "The corpus warns that aggressive working-capital policies involve liquidity and supplier/customer risks and that one ratio should not be maximized blindly.",
+    "The workbook selection tier (S) is a selection priority, not evidence strength.",
+    "No effect size was extracted in this repository; the full text was not reviewed."
+  ],
+  "replication": "unknown",
+  "extractedSummary": "Meta-analysis of 46 articles on working-capital management and profitability. The corpus suggests supporting receivables, payables, inventory and cash-conversion-cycle diagnosis while respecting liquidity and counterparty risk.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

@@ -1,0 +1,124 @@
+/* SelfImpulse motion system. All rights reserved. */
+
+/*
+ * TextReveal - mask-position wipe animation
+ *
+ * Instead of sliding text through a fixed mask (odometer style),
+ * the mask itself sweeps across each span to reveal/hide text.
+ *
+ * Direction: top-to-bottom. New text drops in from above, old text exits downward.
+ *
+ * Entering: gradient reveals top-to-bottom (top of text appears first).
+ * Leaving: gradient hides top-to-bottom (top of text disappears first).
+ * Both transition from 0 100% (swap) to 0 0% (settled).
+ */
+
+[data-component="text-reveal"] {
+  --_edge: var(--text-reveal-edge, 17%);
+  --_dur: var(--text-reveal-duration, 450ms);
+  --_spring: var(--text-reveal-spring, cubic-bezier(0.34, 1.08, 0.64, 1));
+  --_spring-soft: var(--text-reveal-spring-soft, cubic-bezier(0.34, 1, 0.64, 1));
+  --_travel: var(--text-reveal-travel, 0px);
+
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: visible;
+}
+
+[data-component="text-reveal"] [data-slot="text-reveal-track"] {
+  display: grid;
+  min-height: 20px;
+  line-height: 20px;
+  justify-items: start;
+  align-items: center;
+  overflow: visible;
+  transition: width var(--_dur) var(--_spring-soft);
+}
+
+[data-component="text-reveal"] [data-slot="text-reveal-entering"],
+[data-component="text-reveal"] [data-slot="text-reveal-leaving"] {
+  grid-area: 1 / 1;
+  line-height: 20px;
+  white-space: nowrap;
+  justify-self: start;
+  text-align: start;
+  mask-size: 100% 300%;
+  -webkit-mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  transition-duration: var(--_dur);
+  transition-timing-function: var(--_spring);
+}
+
+/* Entering: reveal top-to-bottom, sliding from above. */
+[data-component="text-reveal"] [data-slot="text-reveal-entering"] {
+  mask-image: linear-gradient(to top, white 33%, transparent calc(33% + var(--_edge)));
+  -webkit-mask-image: linear-gradient(to top, white 33%, transparent calc(33% + var(--_edge)));
+  mask-position: 0 100%;
+  -webkit-mask-position: 0 100%;
+  transition-property:
+    mask-position,
+    -webkit-mask-position,
+    transform;
+  transform: translateY(0);
+}
+
+/* Leaving: hide top-to-bottom, sliding downward. */
+[data-component="text-reveal"] [data-slot="text-reveal-leaving"] {
+  mask-image: linear-gradient(to bottom, white 33%, transparent calc(33% + var(--_edge)));
+  -webkit-mask-image: linear-gradient(to bottom, white 33%, transparent calc(33% + var(--_edge)));
+  mask-position: 0 100%;
+  -webkit-mask-position: 0 100%;
+  transition-property:
+    mask-position,
+    -webkit-mask-position,
+    transform;
+  transform: translateY(var(--_travel));
+}
+
+/* Swapping: snap entering to hidden (above), leaving to visible (centre). */
+[data-component="text-reveal"][data-swapping="true"] [data-slot="text-reveal-entering"] {
+  mask-position: 0 0%;
+  -webkit-mask-position: 0 0%;
+  transform: translateY(calc(var(--_travel) * -1));
+  transition-duration: 0ms !important;
+}
+
+[data-component="text-reveal"][data-swapping="true"] [data-slot="text-reveal-leaving"] {
+  mask-position: 0 0%;
+  -webkit-mask-position: 0 0%;
+  transform: translateY(0);
+  transition-duration: 0ms !important;
+}
+
+/* Not ready: kill all transitions. */
+[data-component="text-reveal"][data-ready="false"] [data-slot="text-reveal-track"],
+[data-component="text-reveal"][data-ready="false"] [data-slot="text-reveal-entering"],
+[data-component="text-reveal"][data-ready="false"] [data-slot="text-reveal-leaving"] {
+  transition-duration: 0ms !important;
+}
+
+[data-component="text-reveal"][data-truncate="true"] {
+  width: 100%;
+}
+
+[data-component="text-reveal"][data-truncate="true"] [data-slot="text-reveal-track"] {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-component="text-reveal"][data-truncate="true"] [data-slot="text-reveal-entering"],
+[data-component="text-reveal"][data-truncate="true"] [data-slot="text-reveal-leaving"] {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-motion-mode='reduced'] [data-component="text-reveal"] [data-slot="text-reveal-track"],
+html[data-motion-mode='reduced'] [data-component="text-reveal"] [data-slot="text-reveal-entering"],
+html[data-motion-mode='reduced'] [data-component="text-reveal"] [data-slot="text-reveal-leaving"] {
+  transition-duration: 0ms !important;
+}

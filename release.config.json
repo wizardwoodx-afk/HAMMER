@@ -1,0 +1,8 @@
+{
+  "channel": "stable",
+  "minSupportedVersion": "0.0.1",
+  "signing": {
+    "publisherName": "SelfImpulse",
+    "certificateFile": "resources/selfimpulse.pfx"
+  }
+}

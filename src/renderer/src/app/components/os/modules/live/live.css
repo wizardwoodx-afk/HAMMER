@@ -1,0 +1,380 @@
+/* ——— the stage ——— */
+.si-scene {
+  position: relative;
+  border-radius: 26px;
+  background:
+    radial-gradient(60% 90% at 24% 46% in oklch, color-mix(in oklch, var(--lumen-a) var(--lamp, 5%), transparent), transparent 70%),
+    radial-gradient(46% 80% at 82% 60% in oklch, color-mix(in oklch, var(--lumen-b) var(--lamp, 4%), transparent), transparent 72%),
+    var(--card);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent), 0 18px 40px -28px var(--elev-shade);
+}
+.si-scene[data-live] {
+  --lamp: 13%;
+}
+.si-scene.si-grain::after {
+  border-radius: inherit;
+}
+.si-scene-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px 0 22px;
+}
+.si-scene-foot {
+  display: grid;
+  gap: 12px;
+  padding: 0 22px 18px;
+}
+.si-scene-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-14, 14px);
+  color: var(--foreground);
+  animation: si-line-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-scene-line[data-failed] {
+  color: var(--destructive);
+}
+@keyframes si-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+.si-thread {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 13%, transparent);
+  stroke-width: 1.25;
+  transition: stroke 300ms ease-out;
+}
+.si-thread[data-moving] {
+  stroke: color-mix(in oklch, currentColor 60%, transparent);
+}
+.si-thread-light {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 100;
+  animation: si-thread-run 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+@keyframes si-thread-run {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.si-lead {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transform: translate(-50%, -52px);
+}
+.si-lead > .si-lead-name {
+  margin-top: 14px;
+}
+.si-lead::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg in oklch, var(--lumen-a), var(--lumen-b), var(--lumen-c), var(--lumen-a));
+  mask: radial-gradient(closest-side, transparent 84%, #000 85% 87%, transparent 88%), radial-gradient(closest-side, rgb(0 0 0 / 34%), transparent 78%);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.si-lead[data-working]::before {
+  opacity: 0.85;
+  animation: si-kindle 9s linear infinite;
+}
+.si-lead-name {
+  position: relative;
+  font-family: var(--font-display), serif;
+  font-size: 17px;
+  letter-spacing: var(--display-tracking);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.si-hand {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: max-content;
+  transform: translateY(-50%);
+  transition: opacity 200ms ease-out;
+  animation: si-hand-in 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-hand:not([data-moving]) {
+  opacity: 0.72;
+}
+@keyframes si-hand-in {
+  from {
+    opacity: 0;
+    transform: translate(-10px, -50%);
+  }
+}
+.si-hand > i {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--k), white 45%), var(--k) 60%, color-mix(in oklab, var(--k), black 25%));
+}
+.si-hand[data-moving] > i {
+  box-shadow: 0 0 0 5px color-mix(in oklch, var(--k) 18%, transparent), 0 0 18px color-mix(in oklch, var(--k) 60%, transparent);
+}
+.si-hand[data-failed] > i {
+  --k: var(--destructive);
+}
+.si-hand b {
+  display: block;
+  font-size: var(--t-13);
+  font-weight: 560;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+.si-hand span span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-12);
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+/* ——— the beads: progress, colour of work, and the scrubber in one ——— */
+.si-steps {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+.si-steps i {
+  height: 6px;
+  min-width: 2px;
+  flex: 1;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  transition: background-color 160ms ease-out, height 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-steps i[data-on] {
+  background: var(--k);
+}
+.si-steps i[data-failed][data-on] {
+  background: var(--destructive);
+}
+.si-steps i[data-here] {
+  height: 16px;
+}
+.si-steps input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.si-steps:has(input:focus-visible) {
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+/* ——— the shelf of runs ——— */
+.si-shelf {
+  scrollbar-width: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: -14px -8px 6px;
+  padding: 4px 8px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 60px), transparent);
+}
+.si-shelf button {
+  display: flex;
+  width: 214px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 8px 12px 8px 9px;
+  outline: none;
+  transition: background-color 150ms ease-out, transform 120ms ease-out;
+}
+.si-shelf button:active {
+  transform: scale(0.98);
+}
+.si-shelf button:hover {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-shelf button[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-shelf button:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+.si-shelf :is(b, span span) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-12);
+  line-height: 1.4;
+}
+.si-shelf b {
+  font-weight: 520;
+  color: var(--foreground);
+}
+.si-shelf span span {
+  color: var(--muted-foreground);
+}
+
+/* ——— the score ——— */
+.si-score {
+  position: relative;
+  border-radius: 20px;
+  padding: 6px 0 0;
+  background: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 5%, transparent);
+  overflow: hidden;
+}
+.si-part {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  align-items: center;
+  height: 52px;
+}
+.si-part + .si-part {
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 4.5%, transparent);
+}
+.si-part-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px 0 14px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--foreground);
+}
+/* four faint lines; a kind of work always sits on the same one */
+.si-stave {
+  position: relative;
+  height: 36px;
+  margin-right: 18px;
+  background: repeating-linear-gradient(to bottom, transparent 0 4px, color-mix(in oklab, var(--foreground) 6%, transparent) 4px 5px, transparent 5px 9px);
+}
+.si-stave button {
+  position: absolute;
+  top: calc(var(--r, 0) * 9px + 0.5px);
+  height: 8px;
+  border-radius: 4px;
+  background: var(--k);
+  opacity: 0.78;
+  outline: none;
+  transition: opacity 140ms ease-out, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-stave button[data-row="1"] {
+  --r: 1;
+}
+.si-stave button[data-row="2"] {
+  --r: 2;
+}
+.si-stave button[data-row="3"] {
+  --r: 3;
+}
+.si-stave button::after {
+  content: "";
+  position: absolute;
+  inset: -3px -2px;
+}
+.si-stave button:is([data-chosen], :hover) {
+  opacity: 1;
+}
+.si-stave button[data-chosen] {
+  box-shadow: 0 0 10px color-mix(in oklch, var(--k) 55%, transparent);
+}
+.si-stave button[data-dim] {
+  opacity: 0.22;
+}
+.si-stave button:hover {
+  transform: scaleY(1.35);
+}
+.si-stave button[data-failed] {
+  background: repeating-linear-gradient(115deg, var(--destructive) 0 2px, transparent 2px 4px), color-mix(in oklab, var(--destructive) 45%, transparent);
+}
+.si-stave button[data-open] {
+  background: linear-gradient(to right, var(--k), color-mix(in oklch, var(--k) 40%, white));
+}
+.si-score-clock {
+  position: relative;
+  height: 26px;
+  margin: 0 18px 0 148px;
+  font-size: var(--t-11);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.si-score-clock span {
+  position: absolute;
+  top: 5px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.si-now {
+  position: absolute;
+  right: -1px;
+  bottom: 8px;
+  width: 1.5px;
+  height: 600px;
+  border-radius: 1px;
+  background: linear-gradient(to top in oklch, var(--lumen-a), var(--lumen-b));
+  box-shadow: 0 0 12px var(--lumen-a);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ——— bones: still shapes that breathe one after another ——— */
+.si-wait {
+  background: linear-gradient(110deg in oklch, var(--skeleton-base), color-mix(in oklch, var(--lumen-a) 9%, var(--skeleton-sheen)) 60%, var(--skeleton-base));
+  animation: si-wait 1.9s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at, 0) * 140ms) infinite alternate;
+}
+@keyframes si-wait {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+html[data-motion-mode="reduced"] :is(.si-scene-line, .si-thread-light, .si-lead::before, .si-hand, .si-wait) {
+  animation: none;
+}
+html[data-motion-mode="reduced"] .si-lead[data-working]::before {
+  animation: none;
+}
+html[data-motion-mode="reduced"] :is(.si-stave button, .si-steps i, .si-shelf button) {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .si-stave button,
+  .si-steps i[data-on] {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

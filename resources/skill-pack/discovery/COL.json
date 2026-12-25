@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-COL-01",
+    "name": "si-col-semantic-color-roles",
+    "description": "Semantic color roles. Use when a palette must become a system. Produces role-based color token map with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-semantic-color-roles/SKILL.md"
+  },
+  {
+    "id": "SI-COL-02",
+    "name": "si-col-palette-construction",
+    "description": "Palette construction. Use when a brand needs usable color values. Produces usable palette proposal with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-palette-construction/SKILL.md"
+  },
+  {
+    "id": "SI-COL-03",
+    "name": "si-col-text-contrast-audit",
+    "description": "Text contrast audit. Use when text appears on colored backgrounds. Produces measured text contrast findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-text-contrast-audit/SKILL.md"
+  },
+  {
+    "id": "SI-COL-04",
+    "name": "si-col-non-text-contrast-audit",
+    "description": "Non-text contrast audit. Use when controls or graphics need visible boundaries. Produces non-text contrast findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-non-text-contrast-audit/SKILL.md"
+  },
+  {
+    "id": "SI-COL-05",
+    "name": "si-col-color-independent-meaning",
+    "description": "Color-independent meaning. Use when color conveys a state or distinction. Produces redundant state communication with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-color-independent-meaning/SKILL.md"
+  },
+  {
+    "id": "SI-COL-06",
+    "name": "si-col-dark-theme-derivation",
+    "description": "Dark theme derivation. Use when a design needs dark mode. Produces reviewed dark theme with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-dark-theme-derivation/SKILL.md"
+  },
+  {
+    "id": "SI-COL-07",
+    "name": "si-col-interaction-color-states",
+    "description": "Interaction color states. Use when controls need hover, focus, and active states. Produces interaction color specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-interaction-color-states/SKILL.md"
+  },
+  {
+    "id": "SI-COL-08",
+    "name": "si-col-status-color-governance",
+    "description": "Status color governance. Use when a system uses success, warning, or error. Produces status palette policy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-status-color-governance/SKILL.md"
+  },
+  {
+    "id": "SI-COL-09",
+    "name": "si-col-chart-color-logic",
+    "description": "Chart color logic. Use when data categories or magnitudes need encoding. Produces data-appropriate chart palette with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-chart-color-logic/SKILL.md"
+  },
+  {
+    "id": "SI-COL-10",
+    "name": "si-col-forced-color-resilience",
+    "description": "Forced-color resilience. Use when users override colors. Produces forced-color review with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-forced-color-resilience/SKILL.md"
+  },
+  {
+    "id": "SI-COL-11",
+    "name": "si-col-transparency-contrast",
+    "description": "Transparency contrast. Use when text sits on images, gradients, or overlays. Produces composited contrast result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-transparency-contrast/SKILL.md"
+  },
+  {
+    "id": "SI-COL-12",
+    "name": "si-col-brand-accessibility-conflict",
+    "description": "Brand-accessibility conflict. Use when a brand color fails functional requirements. Produces accessible brand application with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-brand-accessibility-conflict/SKILL.md"
+  },
+  {
+    "id": "SI-COL-13",
+    "name": "si-col-color-regression-review",
+    "description": "Color regression review. Use when tokens or themes change. Produces color regression record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-color-regression-review/SKILL.md"
+  },
+  {
+    "id": "SI-COL-14",
+    "name": "si-col-color-rationale",
+    "description": "Color rationale. Use when a palette needs clear usage guidance. Produces color usage guide with explicit boundaries and acceptance checks.",
+    "path": "skills/si-col-color-rationale/SKILL.md"
+  }
+]

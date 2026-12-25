@@ -1,0 +1,107 @@
+/* The face picker: three ways in, one grid, one row of dyes. */
+.si-faces {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+.si-faces-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+:is(.si-faces-bar, .si-faces-tabs) button {
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  padding: 0 9px;
+  font-size: var(--t-12);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 140ms ease-out, transform 120ms ease-out;
+}
+:is(.si-faces-bar, .si-faces-tabs) button:hover {
+  color: var(--foreground);
+}
+:is(.si-faces-bar, .si-faces-tabs) button:active {
+  transform: scale(0.97);
+}
+:is(.si-faces-bar, .si-faces-tabs) button:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.si-faces-note {
+  padding: 2px 9px 4px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-faces-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.si-faces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 4px;
+  max-height: 236px;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 8px;
+  background: color-mix(in oklab, var(--foreground) 3.5%, transparent);
+}
+.si-faces-cell {
+  display: grid;
+  height: 56px;
+  place-items: center;
+  border-radius: 13px;
+  transition: background-color 140ms ease-out, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: si-face-in 240ms cubic-bezier(0.23, 1, 0.32, 1) calc(min(var(--at, 0), 15) * 14ms) backwards;
+}
+@keyframes si-face-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.94);
+  }
+}
+.si-faces-cell:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-faces-cell:is([aria-pressed="true"], [aria-checked="true"]) {
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+.si-faces-cell:active {
+  transform: scale(0.95);
+}
+.si-faces-dyes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 4px;
+}
+.si-faces-dyes button {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--dye), white 34%), var(--dye) 58%, color-mix(in oklab, var(--dye), black 26%));
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms ease-out;
+}
+/* the reach is wider than the bead */
+.si-faces-dyes button::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.si-faces-dyes button:is([aria-pressed="true"], [aria-checked="true"]) {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 3.5px var(--dye);
+}
+.si-faces-dyes button:hover {
+  transform: scale(1.14);
+}
+html[data-motion-mode="reduced"] :is(.si-faces-cell, .si-faces-dyes button, .si-faces-bar button, .si-faces-tabs button) {
+  animation: none;
+  transition: none;
+}

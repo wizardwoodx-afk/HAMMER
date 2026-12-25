@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-PRO-01",
+    "name": "si-pro-product-requirements",
+    "description": "Product requirements. Use when a concept must become a product specification. Produces actionable product brief with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-product-requirements/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-02",
+    "name": "si-pro-customer-support-resolution",
+    "description": "Customer support resolution. Use when a user needs account or product help. Produces resolved case or accurate escalation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-customer-support-resolution/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-03",
+    "name": "si-pro-responsible-marketing",
+    "description": "Responsible marketing. Use when a campaign makes claims or persuades. Produces evidence-backed marketing draft with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-responsible-marketing/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-04",
+    "name": "si-pro-business-case-analysis",
+    "description": "Business case analysis. Use when a proposal needs commercial justification. Produces qualified business case with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-business-case-analysis/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-05",
+    "name": "si-pro-financial-information-scope",
+    "description": "Financial information scope. Use when a request involves money or investments. Produces bounded financial response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-financial-information-scope/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-06",
+    "name": "si-pro-legal-information-scope",
+    "description": "Legal information scope. Use when a request involves rights or obligations. Produces scoped legal information with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-legal-information-scope/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-07",
+    "name": "si-pro-health-information-scope",
+    "description": "Health information scope. Use when a request concerns symptoms or treatment. Produces safe health information with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-health-information-scope/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-08",
+    "name": "si-pro-scientific-claim-review",
+    "description": "Scientific claim review. Use when a finding needs interpretation. Produces qualified scientific interpretation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-scientific-claim-review/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-09",
+    "name": "si-pro-hiring-and-people-decisions",
+    "description": "Hiring and people decisions. Use when an AI supports employment-related work. Produces bounded hiring support with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-hiring-and-people-decisions/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-10",
+    "name": "si-pro-travel-and-local-planning",
+    "description": "Travel and local planning. Use when a plan depends on place and current conditions. Produces usable qualified itinerary with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-travel-and-local-planning/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-11",
+    "name": "si-pro-creative-storytelling",
+    "description": "Creative storytelling. Use when a user wants original narrative work. Produces original coherent creative work with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-creative-storytelling/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-12",
+    "name": "si-pro-automation-opportunity-assessment",
+    "description": "Automation opportunity assessment. Use when a process could become agentic. Produces responsible automation proposal with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-automation-opportunity-assessment/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-13",
+    "name": "si-pro-sustainability-claim-discipline",
+    "description": "Sustainability claim discipline. Use when a proposal discusses environmental effects. Produces qualified impact statement with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-sustainability-claim-discipline/SKILL.md"
+  },
+  {
+    "id": "SI-PRO-14",
+    "name": "si-pro-cross-domain-specialist-routing",
+    "description": "Cross-domain specialist routing. Use when a request spans several professional areas. Produces cross-domain response plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pro-cross-domain-specialist-routing/SKILL.md"
+  }
+]

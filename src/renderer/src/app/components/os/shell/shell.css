@@ -1,0 +1,104 @@
+/* ============================================================================
+   The floor and the panels on it
+   ----------------------------------------------------------------------------
+   Up to three panels stand on one floor: the column, the page, and whatever
+   the page puts beside itself. The floor shows between them, so where one ends
+   and the next begins never has to be drawn with a line.
+   ========================================================================= */
+
+:root {
+  --floor-gap: 8px;
+}
+.si-floor {
+  --floor: color-mix(in oklab, var(--foreground) 7%, var(--sidebar));
+  background: var(--floor);
+}
+.dark .si-floor,
+[data-theme-tone="dark"] .si-floor {
+  --floor: color-mix(in oklab, var(--foreground) 9%, var(--sidebar));
+}
+.si-panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--background);
+  /* flat: the hairline ring and the floor gap carry the edge; no cast
+     shadow — depth in this shell comes from surface steps, not blur */
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent),
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 70%), oklch(1 0 0 / 5%));
+}
+.si-panel-side {
+  flex-shrink: 0;
+  background: var(--card);
+}
+
+/* the gap you can take hold of */
+.si-splitter {
+  position: relative;
+  z-index: 3;
+  width: var(--floor-gap);
+  flex-shrink: 0;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.si-splitter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--foreground) 34%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0.6);
+  transition: opacity 140ms ease-out, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-splitter:is(:hover, :focus-visible, [data-dragging])::after {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.si-splitter:is(:focus-visible, [data-dragging])::after {
+  height: 64px;
+  background: var(--ring);
+}
+html[data-motion-mode="reduced"] .si-splitter::after {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .si-panel {
+    outline: 1px solid CanvasText;
+  }
+}
+
+/* ——— a page arrives ——— the old one is simply gone; the new one settles in
+   from the side it lies on. Starts by itself whenever a kept page is shown. */
+[data-arrives] {
+  animation: si-arrive var(--si-move-lift) var(--si-ease-settle) both;
+}
+[data-arrives="right"] {
+  --from: 14px 0;
+}
+[data-arrives="left"] {
+  --from: -14px 0;
+}
+@keyframes si-arrive {
+  from {
+    opacity: 0;
+    translate: var(--from, 0 6px);
+  }
+}
+html[data-motion-mode="reduced"] [data-arrives] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-arrives] {
+    animation: none;
+  }
+}

@@ -1,0 +1,231 @@
+/* ============================================================================
+   LUMEN - the light in the room
+   ----------------------------------------------------------------------------
+   Every theme owns three lights (--lumen-1..3); a theme that names none lends
+   its accent and chart colours. They are mixed in oklch, so two hues meet in
+   a colour and not in grey, and sit under a grain that keeps the ramp from
+   banding.
+
+   Light means something here. It falls from the top of the page, gathers
+   where work is running, and rims the one thing you are holding. It is never
+   put on a control that is only sitting there.
+   ========================================================================= */
+
+:root,
+[data-theme] {
+  --lumen-a: var(--lumen-1, var(--ring));
+  --lumen-b: var(--lumen-2, var(--chart-6));
+  --lumen-c: var(--lumen-3, var(--chart-3));
+  --lumen-strength: 1;
+}
+/* neutral rooms have no accent to lend: a cold lamp, a warm one, a violet */
+:root:not([data-theme]),
+[data-theme="graphite"] {
+  --lumen-1: oklch(0.76 0.075 232);
+  --lumen-2: oklch(0.7 0.11 300);
+  --lumen-3: oklch(0.8 0.1 62);
+}
+[data-theme="amoled"] {
+  --lumen-1: oklch(0.68 0.17 250);
+  --lumen-2: oklch(0.62 0.2 300);
+  --lumen-3: oklch(0.78 0.14 195);
+}
+[data-theme="paper"] {
+  --lumen-1: oklch(0.72 0.13 245);
+  --lumen-2: oklch(0.76 0.12 320);
+  --lumen-3: oklch(0.86 0.1 75);
+}
+[data-theme="signature"] {
+  --lumen-1: oklch(0.8 0.12 82);
+  --lumen-2: oklch(0.65 0.19 310);
+  --lumen-3: oklch(0.75 0.14 345);
+}
+[data-theme="lagoon"] {
+  --lumen-1: oklch(0.78 0.13 196);
+  --lumen-2: oklch(0.72 0.14 230);
+  --lumen-3: oklch(0.8 0.1 165);
+}
+[data-theme="dune"] {
+  --lumen-1: oklch(0.65 0.15 45);
+  --lumen-2: oklch(0.78 0.13 80);
+  --lumen-3: oklch(0.7 0.11 130);
+}
+
+/* — the page's own sky: one wide wash, brightest off-centre — */
+.si-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(420px, 62%);
+  pointer-events: none;
+  background:
+    radial-gradient(62% 78% at 18% -28% in oklch, color-mix(in oklch, var(--lumen-a) 17%, transparent), transparent 72%),
+    radial-gradient(46% 66% at 76% -30% in oklch, color-mix(in oklch, var(--lumen-b) 13%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 48% -22% in oklch, color-mix(in oklch, var(--lumen-c) 9%, transparent), transparent 74%);
+  mask-image: linear-gradient(#000 20%, transparent);
+}
+.si-sky::after,
+.si-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* — a rim of light on the edge of one thing, drawn inside its own border — */
+.si-rim {
+  position: relative;
+  isolation: isolate;
+}
+.si-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(118deg in oklch, var(--lumen-a), color-mix(in oklch, var(--lumen-b) 85%, transparent) 34%, color-mix(in oklch, var(--foreground) 10%, transparent) 58%, var(--lumen-c));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--rim, 0.75);
+  transition: opacity 240ms ease-out;
+}
+/* what the rim throws on the surface under it */
+.si-rim::after {
+  content: "";
+  position: absolute;
+  inset: 26% 6% -10px;
+  z-index: -1;
+  border-radius: 40px;
+  pointer-events: none;
+  background: linear-gradient(100deg in oklch, var(--lumen-a), var(--lumen-b) 55%, var(--lumen-c));
+  filter: blur(26px);
+  opacity: calc(var(--rim, 0.75) * 0.3);
+  transition: opacity 240ms ease-out;
+}
+/* the composer: dark at rest, lit while you write in it */
+.si-rim-focus {
+  --rim: 0;
+}
+.si-rim-focus:focus-within {
+  --rim: 0.55;
+}
+
+/* — work in progress: a slow turn of light behind a clipped face or card — */
+.si-kindle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.si-kindle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: max(140%, 220px);
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg in oklch, transparent 0 18%, var(--lumen-a) 30%, var(--lumen-b) 44%, transparent 58%, transparent 72%, var(--lumen-c) 84%, transparent 94%);
+  opacity: 0.4;
+  translate: -50% -50%;
+  animation: si-kindle 7s linear infinite;
+  will-change: transform;
+}
+/* the card's own face sits over the light and leaves a one-pixel seam */
+.si-kindle > .si-kindle-face {
+  margin: 1px;
+  border-radius: inherit;
+}
+@keyframes si-kindle {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* — a title in light: only for the one big line on a page — */
+.si-headline {
+  color: var(--foreground);
+}
+
+/* titles take the pair's own weight and tracking */
+.font-serif {
+  letter-spacing: var(--display-tracking, -0.02em);
+  font-weight: var(--display-weight, 440);
+}
+
+html[data-motion-mode="reduced"] .si-kindle::before {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .si-sky,
+  .si-rim::before,
+  .si-rim::after,
+  .si-kindle::before {
+    display: none;
+  }
+  .si-headline {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* — choosing a pair of typefaces — */
+.si-type-choice {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 11px;
+  padding: 7px 4px 6px;
+  color: var(--muted-foreground);
+  font-size: var(--t-11);
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.si-type-choice > span:first-child {
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+.si-type-choice b,
+.si-type-choice i {
+  font-weight: 450;
+  font-style: normal;
+}
+.si-type-choice:hover {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-type-choice[aria-checked="true"] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+/* — home: the name in light, and beads that hold a little of it — */
+.si-home-word {
+  padding: 0.08em 0.04em 0.16em;
+  filter: drop-shadow(0 10px 34px color-mix(in oklch, var(--lumen-a) 26%, transparent));
+}
+.si-home-word {
+  user-select: none;
+}
+.si-beads > span:nth-child(3n + 1) {
+  --bead: color-mix(in oklch, var(--lumen-a) 30%, light-dark(oklch(0.86 0 0), oklch(0.4 0.002 200)));
+}
+.si-beads > span:nth-child(3n + 2) {
+  --bead: color-mix(in oklch, var(--lumen-b) 26%, light-dark(oklch(0.86 0 0), oklch(0.4 0.002 200)));
+}
+.si-beads > span:nth-child(3n) {
+  --bead: color-mix(in oklch, var(--lumen-c) 26%, light-dark(oklch(0.86 0 0), oklch(0.4 0.002 200)));
+}
+
+/* — kinds of work — seven inks of one weight, the same in every theme, so a
+   colour learned on Live still means the same thing on Audit. */
+:root {
+  --work-read: light-dark(oklch(0.58 0.09 238), oklch(0.79 0.075 236));
+  --work-write: light-dark(oklch(0.57 0.11 166), oklch(0.8 0.115 166));
+  --work-run: light-dark(oklch(0.54 0.15 296), oklch(0.72 0.13 296));
+  --work-web: light-dark(oklch(0.66 0.12 88), oklch(0.84 0.105 92));
+  --work-ask: light-dark(oklch(0.62 0.15 42), oklch(0.77 0.13 46));
+  --work-plan: light-dark(oklch(0.58 0.13 352), oklch(0.76 0.105 352));
+  --work-other: light-dark(oklch(0.6 0.02 240), oklch(0.68 0.02 240));
+}

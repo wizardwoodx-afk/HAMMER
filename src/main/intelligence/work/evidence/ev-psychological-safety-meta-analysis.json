@@ -1,0 +1,29 @@
+{
+  "kind": "evidence",
+  "id": "ev-psychological-safety-meta-analysis",
+  "version": 1,
+  "source": {
+    "title": "Psychological Safety: A Meta-Analytic Review and Extension",
+    "authors": ["Michael L. Frazier", "Stav Fainshmidt", "Ryan L. Klinger", "Amir Pezeshkan", "Veselina Vracheva"],
+    "year": 2017,
+    "doi": "10.1111/peps.12183",
+    "url": "https://doi.org/10.1111/peps.12183",
+    "licence": "Publisher/DOI landing page; verify full-text licence",
+    "publicationStatus": "unknown"
+  },
+  "design": "Meta-analysis of 136 independent samples (22,000+ individuals and nearly 5,000 groups).",
+  "population": "Workplace individuals and groups across 136 independent samples",
+  "sampleSize": 136,
+  "findings": "Not yet extracted. The corpus row identifies a meta-analytic review of the antecedents and outcomes of workplace psychological safety across 136 independent samples. No effect size is recorded in this repository.",
+  "effectSizes": [],
+  "limitations": [
+    "The corpus warns that psychological safety is not the absence of standards or accountability.",
+    "The workbook selection tier (S) is a selection priority, not evidence strength.",
+    "No effect size was extracted in this repository; the full text was not reviewed."
+  ],
+  "replication": "unknown",
+  "extractedSummary": "Meta-analytic review of workplace psychological safety with 136 independent samples. The corpus suggests inviting issue reporting, dissent and early blocker disclosure and responding without humiliation; psychological safety is not the absence of standards.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

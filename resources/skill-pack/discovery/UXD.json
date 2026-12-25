@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-UXD-01",
+    "name": "si-uxd-task-flow-mapping",
+    "description": "Task-flow mapping. Use when a product workflow is undefined. Produces end-to-end flow map with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-task-flow-mapping/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-02",
+    "name": "si-uxd-information-architecture",
+    "description": "Information architecture. Use when users need to find content. Produces task-oriented structure with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-information-architecture/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-03",
+    "name": "si-uxd-navigation-clarity",
+    "description": "Navigation clarity. Use when an interface has multiple locations. Produces clear navigation model with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-navigation-clarity/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-04",
+    "name": "si-uxd-action-affordance",
+    "description": "Action affordance. Use when users may not recognize a control. Produces understandable control behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-action-affordance/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-05",
+    "name": "si-uxd-form-design",
+    "description": "Form design. Use when a flow requests user input. Produces usable form specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-form-design/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-06",
+    "name": "si-uxd-error-prevention",
+    "description": "Error prevention. Use when a user could make a consequential mistake. Produces error-preventing interaction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-error-prevention/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-07",
+    "name": "si-uxd-recovery-design",
+    "description": "Recovery design. Use when a task fails midway. Produces recoverable failure state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-recovery-design/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-08",
+    "name": "si-uxd-loading-feedback",
+    "description": "Loading feedback. Use when an operation takes noticeable time. Produces truthful loading state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-loading-feedback/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-09",
+    "name": "si-uxd-empty-state-design",
+    "description": "Empty-state design. Use when no content is available. Produces useful empty state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-empty-state-design/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-10",
+    "name": "si-uxd-disclosure-and-control",
+    "description": "Disclosure and control. Use when a feature acts or adapts automatically. Produces transparent controllable experience with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-disclosure-and-control/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-11",
+    "name": "si-uxd-progressive-disclosure",
+    "description": "Progressive disclosure. Use when a screen has too much information. Produces layered information design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-progressive-disclosure/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-12",
+    "name": "si-uxd-confirmation-integrity",
+    "description": "Confirmation integrity. Use when a workflow reports completion. Produces accurate completion state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-confirmation-integrity/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-13",
+    "name": "si-uxd-usability-testing",
+    "description": "Usability testing. Use when a design needs real task validation. Produces usability findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-usability-testing/SKILL.md"
+  },
+  {
+    "id": "SI-UXD-14",
+    "name": "si-uxd-ux-acceptance-review",
+    "description": "UX acceptance review. Use when a flow is ready. Produces uX acceptance findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-uxd-ux-acceptance-review/SKILL.md"
+  }
+]

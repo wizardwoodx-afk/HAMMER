@@ -1,0 +1,321 @@
+/* ============================================================================
+   ORBIT — the island's surface
+   ----------------------------------------------------------------------------
+   One pill, three shapes. Width springs between states; height morphs on
+   the grid-rows trick so any note's own height is the destination. The
+   surface is frosted like a macOS banner (blur + saturate over a popover
+   wash) but never translucent enough to lose the words: the canvas shows
+   through as tone, never as competing text. Depth is a hairline ring, a
+   specular top edge, and one soft tinted shadow — no glow.
+   ========================================================================= */
+
+.si-orbit-host {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 2147483000;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.si-orbit-pill {
+  position: relative;
+  width: 44px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--popover) 88%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 11%, transparent),
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 65%), oklch(1 0 0 / 7%)),
+    0 18px 44px -18px var(--elev-shade),
+    0 4px 12px -6px var(--elev-shade);
+  pointer-events: auto;
+  transition:
+    width 480ms cubic-bezier(0.32, 1.3, 0.38, 1),
+    border-radius 480ms cubic-bezier(0.32, 1.3, 0.38, 1),
+    opacity 260ms ease-out,
+    transform 480ms cubic-bezier(0.32, 1.3, 0.38, 1);
+}
+.si-orbit-pill[data-state="idle"] {
+  width: 64px;
+  pointer-events: none;
+}
+.si-orbit-rest {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in oklab, var(--foreground) 58%, transparent);
+}
+.si-orbit-pill[data-state="activity"] {
+  width: 248px;
+}
+.si-orbit-pill[data-state="note"] {
+  width: min(384px, calc(100vw - 24px));
+  border-radius: 26px;
+}
+
+/* queued notes peek behind the front card */
+.si-orbit-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--popover) 72%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
+  opacity: 0;
+  transition:
+    transform 480ms cubic-bezier(0.32, 1.3, 0.38, 1),
+    opacity 300ms ease-out;
+}
+.si-orbit-host[data-state="note"] .si-orbit-ghost[data-ghost="1"] {
+  opacity: 1;
+  transform: translateY(7px) scale(0.965);
+}
+.si-orbit-host[data-state="note"] .si-orbit-ghost[data-ghost="2"] {
+  opacity: 0.7;
+  transform: translateY(14px) scale(0.93);
+}
+
+/* height morph: two rows trade heights on the grid trick */
+.si-orbit-stack {
+  display: grid;
+}
+.si-orbit-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 480ms cubic-bezier(0.32, 1.3, 0.38, 1);
+}
+.si-orbit-host[data-state="idle"] .si-orbit-row[data-row="idle"],
+.si-orbit-host[data-state="activity"] .si-orbit-row[data-row="activity"],
+.si-orbit-host[data-state="note"] .si-orbit-row[data-row="note"] {
+  grid-template-rows: 1fr;
+}
+.si-orbit-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.si-orbit-row .si-orbit-clip > * {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition:
+    opacity 220ms ease-out 60ms,
+    transform 380ms cubic-bezier(0.23, 1, 0.32, 1) 60ms;
+}
+.si-orbit-host[data-state="idle"] .si-orbit-row[data-row="idle"] .si-orbit-clip > *,
+.si-orbit-host[data-state="activity"] .si-orbit-row[data-row="activity"] .si-orbit-clip > *,
+.si-orbit-host[data-state="note"] .si-orbit-row[data-row="note"] .si-orbit-clip > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— the board-waiting pill ——— */
+.si-orbit-activity {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-size: var(--t-13);
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.si-orbit-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--warning);
+  animation: si-orbit-pulse 2.2s ease-in-out infinite;
+}
+@keyframes si-orbit-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ——— the note card ——— */
+.si-orbit-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px 15px;
+}
+.si-orbit-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.si-orbit-icon[data-kind="success"] {
+  color: var(--success);
+  background: color-mix(in oklab, var(--success) 14%, transparent);
+}
+.si-orbit-icon[data-kind="error"] {
+  color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 14%, transparent);
+}
+.si-orbit-icon[data-kind="warning"] {
+  color: var(--warning);
+  background: color-mix(in oklab, var(--warning) 16%, transparent);
+}
+.si-orbit-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 1px;
+}
+.si-orbit-title {
+  font-size: var(--t-13);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.si-orbit-desc {
+  font-size: var(--t-12);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.si-orbit-action {
+  align-self: flex-start;
+  margin-top: 7px;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: var(--t-12);
+  font-weight: 600;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  transition: transform 140ms ease-out, filter 140ms ease-out;
+}
+.si-orbit-action:hover {
+  filter: brightness(1.08);
+}
+.si-orbit-action:active {
+  transform: scale(0.96);
+}
+.si-orbit-close {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 8px;
+  margin: -2px -4px 0 0;
+  color: var(--muted-foreground);
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.si-orbit-close:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.si-orbit-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+/* queued rows, revealed while the island is hovered */
+.si-orbit-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-orbit-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.si-orbit-queue-row button {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+.si-orbit-queue-row button:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+/* the front note's remaining time, draining left to right */
+.si-orbit-progress {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  left: 18px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.si-orbit-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+  transform-origin: left;
+  animation-name: si-orbit-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.si-orbit-host[data-hover="true"] .si-orbit-progress-fill {
+  animation-play-state: paused;
+}
+@keyframes si-orbit-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-orbit-pill,
+  .si-orbit-row,
+  .si-orbit-ghost,
+  .si-orbit-row .si-orbit-clip > * {
+    transition-duration: 0.01ms;
+  }
+  .si-orbit-dot,
+  .si-orbit-progress-fill {
+    animation: none;
+  }
+}
+html[data-motion-mode="reduced"] .si-orbit-pill,
+html[data-motion-mode="reduced"] .si-orbit-row,
+html[data-motion-mode="reduced"] .si-orbit-ghost,
+html[data-motion-mode="reduced"] .si-orbit-row .si-orbit-clip > * {
+  transition-duration: 0.01ms;
+}
+html[data-motion-mode="reduced"] .si-orbit-dot,
+html[data-motion-mode="reduced"] .si-orbit-progress-fill {
+  animation: none;
+}

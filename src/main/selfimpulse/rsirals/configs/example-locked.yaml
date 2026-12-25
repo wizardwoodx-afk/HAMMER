@@ -1,0 +1,36 @@
+# Example: locked-down high-security profile
+# - no shell tool execution without explicit grants
+# - locked python sandbox (math only)
+# - PII masking strict, rehydration disabled
+# - every HIGH risk action pauses for human approval
+
+runtime:
+  workspace_root: /var/lib/rsirals/workspace
+  max_steps: 12
+  budget_usd: 1.0
+  sandbox_profile: restricted
+
+policy:
+  backend: local        # audited offline policy in this profile
+  seed: 42
+
+safety:
+  hitl_ttl_s: 900
+  injection_threshold: 0.5     # quarantine aggressively
+  gates:
+    cost_budget_usd: 1.0
+    rate_limit_per_minute: 30
+
+security:
+  master_secret_env: RSIRALS_MASTER_SECRET
+  jit_ttl_s: 300
+  pii:
+    enabled: true
+    rehydration_ttl_s: 0       # no PII ever returns to the caller
+
+evolution:
+  human_approval_required: true
+
+scheduler:
+  min_idle_ms: 300000          # proactive only when clearly idle
+  max_intentions_per_tick: 1

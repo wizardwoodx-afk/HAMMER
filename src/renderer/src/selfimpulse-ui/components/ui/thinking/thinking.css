@@ -1,0 +1,20 @@
+/*
+ * SelfImpulse — ThinkingIndicator sweep keyframes.
+ *
+ * The shimmer is a CSS-only gradient sweep (no JS timers, no framer):
+ * a translucent accent band translated across each reasoning line.
+ * The keyframes live next to the only component that uses them; the
+ * component's `animate-[si-thinking-sweep_…]` utility references them
+ * by name. Reduced-motion users never see the sweep — the component
+ * drops the span entirely via `useReducedMotion()`, and the global
+ * `prefers-reduced-motion` kill switch in global.css is the second
+ * line of defense.
+ */
+@keyframes si-thinking-sweep {
+  from {
+    transform: translateX(-150%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "evidence",
+  "id": "ev-intuitive-expertise-conditions",
+  "version": 1,
+  "source": {
+    "title": "Conditions for Intuitive Expertise: A Failure to Disagree",
+    "authors": ["Daniel Kahneman", "Gary Klein"],
+    "year": 2009,
+    "doi": "10.1111/j.1467-9280.2009.02412.x",
+    "url": "https://doi.org/10.1111/j.1467-9280.2009.02412.x",
+    "licence": "Publisher/DOI landing page; verify full-text licence",
+    "publicationStatus": "unknown"
+  },
+  "design": "Theoretical synthesis comparing heuristics-and-biases and naturalistic decision-making perspectives.",
+  "findings": "Not yet extracted. The corpus row summarizes the synthesis as clarifying when intuition can be reliable and when it is likely to fail, with the conditions including stable environmental regularities and valid feedback. No empirical estimate is recorded in this repository.",
+  "effectSizes": [],
+  "limitations": [
+    "The corpus warns that not all intuition is bias and not all experience creates expertise.",
+    "Theoretical synthesis, not new empirical data.",
+    "The workbook selection tier (S) is a selection priority, not evidence strength.",
+    "The full text was not reviewed."
+  ],
+  "replication": "unknown",
+  "extractedSummary": "Theoretical synthesis of the conditions under which intuitive expertise can be trusted. The corpus suggests asking whether the environment has stable regularities and whether the decision maker has valid feedback.",
+  "strength": "weak",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

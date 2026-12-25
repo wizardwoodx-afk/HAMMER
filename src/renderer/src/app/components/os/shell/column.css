@@ -1,0 +1,857 @@
+/* ============================================================================
+   The column: header, team, chats, places. One surface, no boxes inside it;
+   the open row and the open place are the only filled shapes.
+   Radius steps in with the padding: panel 16, row 10, face its own.
+   ========================================================================= */
+
+.si-column {
+  --col-pad: 10px;
+  --col-row: 10px;
+  isolation: isolate;
+}
+
+/* ——— header ——— */
+.si-column-head {
+  display: grid;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px var(--col-pad) 8px;
+}
+.si-find {
+  display: flex;
+  height: 34px;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+  transition: background-color var(--si-move-fast) var(--si-ease-out), color var(--si-move-fast) var(--si-ease-out), border-color var(--si-move-fast) var(--si-ease-out);
+}
+.si-find:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.si-find kbd {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: var(--t-11);
+  opacity: 0.75;
+}
+.si-compose {
+  display: grid;
+  /* position in normal flow */
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease-out;
+}
+.si-compose:hover {
+  opacity: 0.88;
+}
+.si-compose:active {
+  transform: scale(0.94);
+}
+
+/* ——— team ——— */
+.si-team {
+  display: grid;
+  gap: 6px 4px;
+  padding: 6px 6px 4px;
+}
+.si-mate {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 5px;
+  border-radius: 12px;
+  padding: 6px 2px 5px;
+  font-size: var(--t-11);
+  line-height: 1.25;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.si-mate-name {
+  /* One line, ellipsis, never a mid-word break: a matrix tile is narrow,
+     and "Resear/cher" reads as a bug. The full name rides the button's
+     title/aria-label, so nothing is lost to the truncation. Side padding
+     keeps the text clear of the corner keys (grip / new chat) at densest
+     columns — the words never slide under a button. */
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-inline: 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.si-mate > :first-child {
+  transition: transform var(--si-move-word) var(--si-ease-settle);
+}
+.si-mate:active > :first-child {
+  transform: scale(0.95);
+}
+.si-mate[aria-current] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.si-mate-key {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  font-size: var(--t-13);
+  font-weight: 560;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-first-mate {
+  display: flex;
+  width: calc(100% - 2 * var(--col-pad));
+  align-items: center;
+  gap: 10px;
+  margin: 8px var(--col-pad) 2px;
+  border-radius: 14px;
+  padding: 6px;
+  text-align: left;
+  transition: background-color 140ms ease-out;
+}
+.si-first-mate > span {
+  min-width: 0;
+  flex: 1;
+}
+.si-first-mate b {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--t-13);
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.si-first-mate small {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--t-12);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-mate:hover {
+    color: var(--foreground);
+  }
+  .si-mate:hover > :first-child {
+    transform: translateY(-1px);
+  }
+  .si-first-mate:hover {
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  }
+}
+
+/* ——— chats ——— */
+.si-chat-group {
+  padding: 0 6px;
+}
+.si-chat-group h2 {
+  padding: 14px 8px 4px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--muted-foreground);
+}
+.si-chat-group[data-group="waiting"] h2 {
+  color: var(--warning);
+}
+/* Round eleven — the constellation rail: chats hang off one vertical spine
+   per group, each avatar a node beaded on it. Waiting burns amber, working
+   breathes, settled rests as a hairline. The node ring gaps the line behind
+   the face and carries the agent's own colour at rest. */
+.si-chat-count {
+  display: inline-grid;
+  min-width: 18px;
+  height: 16px;
+  margin-left: 7px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: var(--t-10);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  vertical-align: 1px;
+}
+.si-chat-group ul {
+  position: relative;
+}
+.si-chat-group ul::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  /* row padding 8 + node 34/2 = node centre at 25px; the 1px line's centre
+     lands at 24.5 — threaded through every node in the group */
+  left: 24px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 14%,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 86%,
+    transparent
+  );
+}
+.si-chat-group[data-group="waiting"] ul::before {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklch, var(--warning) 70%, transparent) 14%,
+    color-mix(in oklch, var(--warning) 70%, transparent) 86%,
+    transparent
+  );
+}
+.si-chat-group[data-group="working"] ul::before {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklch, var(--lumen-a) 75%, transparent) 14%,
+    color-mix(in oklch, var(--lumen-a) 75%, transparent) 86%,
+    transparent
+  );
+  animation: si-rail-breathe 2.6s ease-in-out infinite;
+}
+@keyframes si-rail-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.si-chat-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sidebar);
+  box-shadow:
+    0 0 0 2px var(--sidebar),
+    0 0 0 3px color-mix(in oklab, var(--node, var(--foreground)) 40%, transparent);
+  transition: box-shadow 160ms ease-out;
+}
+.si-chat:hover .si-chat-node,
+.si-chat:focus-visible .si-chat-node,
+.si-chat[aria-current] .si-chat-node {
+  box-shadow:
+    0 0 0 2px var(--sidebar),
+    0 0 0 3px var(--node, var(--foreground));
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-chat-group[data-group="working"] ul::before {
+    animation: none;
+  }
+}
+html[data-motion-mode="reduced"] .si-chat-group[data-group="working"] ul::before {
+  animation: none;
+}
+.si-chat {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--col-row);
+  padding: 6px 8px;
+  text-align: left;
+  transition: background-color var(--si-move-fast) var(--si-ease-out);
+}
+.si-chat[aria-current] {
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  box-shadow: inset 3px 0 0 var(--ring);
+}
+.si-chat b {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-13);
+  font-weight: 500;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--foreground) 88%, transparent);
+  transition: color var(--si-move-fast) var(--si-ease-out);
+}
+.si-chat:hover b,
+.si-chat:focus-visible b,
+.si-chat[aria-current] b {
+  color: var(--foreground);
+}
+.si-chat b[data-unread] {
+  font-weight: 640;
+}
+.si-chat b > span,
+.si-chat small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-chat b > i {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+.si-chat small {
+  display: block;
+  font-size: var(--t-12);
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+/* the step it is on, said again each time it changes */
+[data-group="working"] .si-chat small {
+  color: color-mix(in oklch, var(--lumen-a) 45%, var(--foreground));
+  animation: si-said 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-group="waiting"] .si-chat small {
+  color: color-mix(in oklch, var(--warning) 55%, var(--foreground));
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@keyframes si-said {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+.si-chat time {
+  align-self: flex-start;
+  flex-shrink: 0;
+  padding-top: 2px;
+  font-size: var(--t-11);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  transition: opacity 120ms ease-out;
+}
+.group\/row:has(> button[data-state="open"]) time,
+.group\/row:focus-within time {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-chat:hover:not([aria-current]) {
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  }
+  .group\/row:hover time {
+    opacity: 0;
+  }
+}
+.si-chat-rename {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--col-row);
+  padding: 0 10px;
+  font-size: var(--t-13);
+  color: var(--foreground);
+  background: var(--background);
+  outline: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+.si-chats-none {
+  padding: 18px 16px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-chats-all {
+  display: block;
+  margin: 6px 6px 14px;
+  border-radius: var(--col-row);
+  padding: 7px 8px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out;
+}
+.si-chats-all:hover {
+  color: var(--foreground);
+}
+/* the list passes under the places and the header instead of being cut off */
+.si-column-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+}
+
+/* ——— places ——— */
+.si-tabs {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  margin: 0 var(--col-pad) var(--col-pad);
+  border-radius: 16px;
+  padding: 3px;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-tab {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-items: center;
+  gap: 3px;
+  border-radius: 13px;
+  padding: 7px 3px 5px;
+  font-size: var(--t-11);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 160ms ease-out;
+}
+.si-tab > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-tab:is(:hover, [data-state="open"]) {
+  color: var(--foreground);
+}
+.si-tab[aria-current] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+}
+
+/* ——— glyphs: each has one part that answers the pointer ——— */
+.si-glyph {
+  overflow: visible;
+}
+.si-glyph :is(path, circle) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.si-glyph .fill {
+  stroke: none;
+  fill: currentColor;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+[aria-current] > .si-glyph .fill {
+  opacity: 0.22;
+}
+.si-glyph :is(.part, .bar) {
+  transform-box: view-box;
+  transition: transform var(--si-move-lift) var(--si-ease-settle);
+}
+.si-glyph .bar {
+  stroke-width: 1.9;
+  transform-origin: 50% 50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-tab:hover [data-glyph="home"] .part {
+    transform-origin: 9px 15.3px;
+    transform: scaleY(1.32);
+  }
+  .si-tab:hover [data-glyph="schedule"] .part {
+    transform-origin: 9px 9px;
+    transform: rotate(90deg);
+  }
+  .si-tab:hover [data-glyph="live"] .bar:nth-child(odd) {
+    transform: scaleY(1.45);
+  }
+  .si-tab:hover [data-glyph="live"] .bar:nth-child(even) {
+    transform: scaleY(0.6);
+  }
+  .si-tab:hover [data-glyph="desk"] .part {
+    transform-origin: 50% 50%;
+    transform: scale(1.18);
+  }
+}
+.si-tab[data-busy] [data-glyph="live"] .bar {
+  color: var(--lumen-a);
+  animation: si-bar 900ms ease-in-out infinite alternate;
+}
+.si-tab[data-busy] [data-glyph="live"] .bar:nth-child(2) {
+  animation-delay: -420ms;
+}
+.si-tab[data-busy] [data-glyph="live"] .bar:nth-child(3) {
+  animation-delay: -210ms;
+}
+.si-tab[data-busy] [data-glyph="live"] .bar:nth-child(4) {
+  animation-delay: -640ms;
+}
+@keyframes si-bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.2);
+  }
+}
+
+html[data-motion-mode="reduced"] :is(.si-mate > :first-child, .si-glyph .part, .si-glyph .bar) {
+  transition: none;
+}
+html[data-motion-mode="reduced"] :is(.si-tab[data-busy] .bar, .si-chat small) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .si-tab[data-busy] .bar,
+  .si-chat small {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :is(.si-tab, .si-chat, .si-mate)[aria-current] {
+    outline: 1px solid Highlight;
+  }
+}
+
+/* ——— every place there is ——— */
+.si-atlas {
+  width: min(560px, calc(100vw - 24px)) !important;
+  overflow: hidden;
+  border-radius: 18px !important;
+  padding: 0 !important;
+}
+.si-atlas-head {
+  display: flex;
+  height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-atlas-head [data-typed] {
+  color: var(--foreground);
+}
+.si-atlas-list {
+  max-height: min(600px, calc(100dvh - 168px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 10px;
+  outline: none;
+}
+.si-atlas-list nav {
+  columns: 2;
+  column-gap: 8px;
+}
+.si-atlas-list section {
+  break-inside: avoid;
+  padding-bottom: 8px;
+}
+.si-atlas-list h3 {
+  padding: 6px 8px 4px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--muted-foreground);
+}
+.si-atlas-row {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 0 8px;
+  text-align: left;
+  font-size: var(--t-13);
+  color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+  outline: none;
+}
+.si-atlas-row:is(:hover, [aria-current]) {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-atlas-row:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 45%, transparent);
+}
+.si-atlas-row kbd {
+  font-family: inherit;
+  font-size: var(--t-11);
+  color: var(--muted-foreground);
+}
+@media (max-width: 560px) {
+  .si-atlas-list nav {
+    columns: 1;
+  }
+  .si-atlas-list {
+    max-height: min(600px, calc(100dvh - 140px));
+  }
+}
+
+/* ——— the team matrix: tiles you arrange ——— */
+.si-team-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 12px 12px 2px;
+}
+.si-team-title {
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--muted-foreground);
+}
+.si-team-title b {
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+/* Round eleven: the density pills and the Arrange mode are gone — tiles
+   drag directly, always. Their saved column count still lays the grid out. */
+.si-tile-wrap {
+  position: relative;
+  min-width: 0;
+  cursor: grab;
+}
+.si-tile-wrap:active {
+  cursor: grabbing;
+}
+.si-mate {
+  position: relative;
+  height: 100%;
+  background: color-mix(in oklab, var(--mate, transparent) 12%, transparent);
+}
+.si-mate[aria-current] {
+  background: color-mix(in oklab, var(--mate, transparent) 24%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--mate, transparent) 70%, transparent);
+}
+.si-mate.is-picked {
+  box-shadow: inset 0 0 0 2px var(--ring);
+  transform: scale(1.04);
+  z-index: 2;
+}
+.si-mate[data-drop="before"] {
+  box-shadow: inset 3px 0 0 var(--ring);
+}
+.si-mate[data-drop="after"] {
+  box-shadow: inset -3px 0 0 var(--ring);
+}
+.si-mate-sub {
+  display: block;
+  max-width: 100%;
+  min-height: 14px;
+  overflow: hidden;
+  padding-inline: 4px;
+  font-size: var(--t-11);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted-foreground);
+}
+.si-mate-sub[data-state="waiting"] {
+  color: var(--warning);
+}
+.si-mate-sub[data-state="working"] {
+  color: color-mix(in oklch, var(--lumen-a) 45%, var(--foreground));
+}
+.si-tile-grip,
+.si-tile-wide,
+.si-tile-new {
+  position: absolute;
+  top: 4px;
+  z-index: 3;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.22);
+  transition: opacity 140ms ease-out, background-color 140ms ease-out;
+}
+.si-tile-grip {
+  left: 4px;
+  cursor: grab;
+  opacity: 0;
+}
+.si-tile-wide {
+  right: 4px;
+  opacity: 0;
+}
+.si-tile-new {
+  right: 4px;
+  opacity: 0;
+}
+/* direct manipulation: the keys exist always, visible when the tile is
+   hovered or holds focus (keyboard parity: tabbing to a key reveals it) */
+.si-tile-wrap:hover .si-tile-grip,
+.si-tile-wrap:hover .si-tile-wide,
+.si-tile-wrap:hover .si-tile-new,
+.si-tile-wrap:focus-within .si-tile-grip,
+.si-tile-wrap:focus-within .si-tile-wide,
+.si-tile-wrap:focus-within .si-tile-new {
+  opacity: 1;
+}
+.si-tile-grip,
+.si-tile-wide,
+.si-tile-new {
+  pointer-events: none;
+}
+.si-tile-wrap:hover .si-tile-grip,
+.si-tile-wrap:hover .si-tile-wide,
+.si-tile-wrap:hover .si-tile-new,
+.si-tile-wrap:focus-within .si-tile-grip,
+.si-tile-wrap:focus-within .si-tile-wide,
+.si-tile-wrap:focus-within .si-tile-new {
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .si-tile-grip,
+  .si-tile-wide,
+  .si-tile-new {
+    opacity: 0.9;
+    pointer-events: auto;
+  }
+}
+.si-team-groups {
+  display: grid;
+  gap: 2px;
+  padding: 2px 6px 6px;
+}
+.si-group-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 6px 8px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--muted-foreground);
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.si-group-row[aria-current] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-group-row:hover {
+    color: var(--foreground);
+  }
+}
+
+/* ——— the drill: one agent's chats in the column ——— */
+.si-agent-chats {
+  padding-bottom: 10px;
+}
+.si-drill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 2px;
+}
+.si-drill-back,
+.si-drill-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out;
+}
+.si-drill-back:hover,
+.si-drill-page:hover {
+  color: var(--foreground);
+}
+.si-drill-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 6px;
+}
+.si-drill-who > div {
+  min-width: 0;
+  flex: 1;
+}
+.si-drill-who b {
+  display: block;
+  overflow: hidden;
+  font-size: var(--t-14);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-drill-who small {
+  display: block;
+  overflow: hidden;
+  font-size: var(--t-12);
+  line-height: 1.35;
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-drill-new {
+  display: inline-flex;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 0 11px;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.si-drill-new:active {
+  transform: scale(0.96);
+}
+.si-drill-none {
+  padding: 26px 16px;
+  text-align: center;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-drill-start {
+  margin-top: 8px;
+  font-size: var(--t-13);
+  font-weight: 560;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.si-drill-list {
+  padding: 2px 6px 0;
+}
+.si-chat small[data-state="waiting"] {
+  color: color-mix(in oklch, var(--warning) 55%, var(--foreground));
+}
+.si-chat small[data-state="working"] {
+  color: color-mix(in oklch, var(--lumen-a) 45%, var(--foreground));
+}

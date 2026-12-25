@@ -1,0 +1,492 @@
+.si-label {
+  display: block;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--foreground);
+}
+
+/* ——— what needs you: calls to make, not cards ——— */
+.si-calls {
+  margin-top: 28px;
+}
+.si-calls > li {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 14px;
+  margin-inline: -12px;
+  border-radius: 16px;
+  padding: 10px 12px;
+  transition: background-color 130ms ease-out;
+}
+.si-calls > li:hover {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-calls > li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto 66px;
+  height: 1px;
+  background: color-mix(in oklab, var(--border) 60%, transparent);
+}
+.si-calls > li:is(:hover, :hover + li)::before {
+  opacity: 0;
+}
+.si-call-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--tone);
+  background: color-mix(in oklch, var(--tone) 13%, transparent);
+}
+.si-calls [data-tone="late"] {
+  --tone: var(--destructive);
+}
+.si-calls [data-tone="soon"] {
+  --tone: var(--warning);
+}
+.si-calls [data-tone="quiet"] {
+  --tone: var(--muted-foreground);
+}
+.si-calls b,
+.si-calls b + span {
+  display: block;
+  text-wrap: pretty;
+}
+.si-calls b {
+  font-size: var(--t-15);
+  font-weight: 540;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.si-calls b + span {
+  margin-top: 1px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-call-sum {
+  flex-shrink: 0;
+  font-size: var(--t-15);
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.si-call-do {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.si-call-do > button:last-child,
+.si-ledger-do button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  outline: none;
+  transition: color 130ms ease-out, background-color 130ms ease-out, transform 120ms ease-out;
+}
+.si-call-do > button:last-child:is(:hover, :focus-visible) {
+  color: var(--success);
+  background: color-mix(in oklch, var(--success) 14%, transparent);
+}
+.si-call-do > button:last-child:active,
+.si-ledger-do button:active {
+  transform: scale(0.94);
+}
+:is(.si-call-do, .si-ledger-do) button:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 34%, transparent);
+}
+
+/* ——— instruments ——— */
+.si-dials {
+  display: grid;
+  gap: 2px;
+}
+.si-dial {
+  display: grid;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 13px 10px;
+  text-align: left;
+  outline: none;
+  transition: background-color 130ms ease-out;
+}
+.si-dial:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-dial:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 34%, transparent);
+}
+.si-dial-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-dial-head b {
+  font-size: var(--t-16);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.si-dial-words {
+  font-size: var(--t-12);
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+/* a debt darkens as it ages */
+.si-ages {
+  display: flex;
+  height: 14px;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.si-ages i {
+  min-width: 0;
+  background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+.si-ages i[data-age="1"] {
+  background: color-mix(in oklch, var(--warning) 58%, transparent);
+}
+.si-ages i[data-age="2"] {
+  background: var(--warning);
+}
+.si-ages i[data-age="3"] {
+  background: var(--destructive);
+}
+.si-track {
+  position: relative;
+  height: 24px;
+  margin-inline: 4px;
+  background: linear-gradient(color-mix(in oklab, var(--foreground) 14%, transparent), color-mix(in oklab, var(--foreground) 14%, transparent)) 0 50% / 100% 1px no-repeat;
+}
+.si-track u {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.si-track i {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--foreground) 42%, var(--card));
+  box-shadow: 0 0 0 1.5px var(--card);
+  transform: translate(-50%, -50%);
+}
+.si-track i[data-late] {
+  background: var(--destructive);
+}
+.si-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.si-pips i {
+  width: 9px;
+  height: 12px;
+  border-radius: 2.5px;
+  background: var(--lumen-a);
+}
+.si-pips i[data-quiet] {
+  background: none;
+  box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 36%, transparent);
+}
+.si-shelves {
+  display: grid;
+  gap: 6px;
+}
+.si-shelves > span {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  align-items: center;
+  gap: 10px;
+}
+.si-shelves em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-12);
+  font-style: normal;
+  color: var(--muted-foreground);
+}
+/* the notch is the reorder level: half way along */
+.si-shelves i {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--foreground), var(--foreground)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, var(--fill, color-mix(in oklab, var(--foreground) 44%, transparent)) calc(var(--level) * 100%), color-mix(in oklab, var(--foreground) 11%, transparent) 0);
+}
+.si-shelves [data-low] {
+  --fill: var(--warning);
+}
+.si-lost {
+  display: flex;
+  height: 40px;
+  align-items: flex-end;
+  gap: 3px;
+}
+.si-lost i {
+  flex: 1;
+  height: max(2px, calc(var(--h) * 100%));
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--foreground) 24%, transparent);
+}
+.si-lost i[data-week="this"]:not([data-none]) {
+  background: var(--lumen-b);
+}
+
+.si-morning {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 14px;
+  border-radius: 16px;
+  padding: 14px;
+  background: linear-gradient(130deg in oklch, color-mix(in oklch, var(--lumen-a) 14%, transparent), color-mix(in oklch, var(--lumen-b) 7%, transparent));
+}
+.si-morning :is(b, span) {
+  display: block;
+}
+.si-morning b {
+  font-size: var(--t-14);
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-morning p span {
+  margin-top: 2px;
+  font-size: var(--t-12);
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+/* ——— the lists ——— */
+.si-lists-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  margin-inline: -10px;
+}
+.si-lists-tabs button {
+  display: inline-flex;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  border-radius: 11px;
+  padding: 0 11px;
+  font-size: var(--t-13);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  outline: none;
+  transition: color 130ms ease-out, background-color 130ms ease-out;
+}
+.si-lists-tabs button:hover {
+  color: var(--foreground);
+}
+.si-lists-tabs button[aria-selected="true"] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-lists-tabs button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+.si-lists-tabs span {
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.si-ledger {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+.si-ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-13);
+}
+.si-ledger th {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  font-size: var(--t-12);
+  font-weight: 480;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.si-ledger td {
+  border-top: 1px solid color-mix(in oklab, var(--border) 62%, transparent);
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+  color: var(--foreground);
+}
+.si-ledger [data-end] {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.si-ledger td b {
+  display: block;
+  font-weight: 520;
+}
+.si-ledger td b + span {
+  display: block;
+  max-width: 46ch;
+  font-size: var(--t-12);
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.si-ledger td[data-late] {
+  color: var(--destructive);
+}
+.si-ledger tr[data-closed] {
+  opacity: 0.55;
+}
+.si-ledger-do {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px -8px -4px 0;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.si-ledger tr:is(:hover, :focus-within) .si-ledger-do {
+  opacity: 1;
+}
+@media (hover: none) {
+  .si-ledger-do {
+    opacity: 1;
+  }
+}
+.si-ledger-do button {
+  width: 28px;
+  height: 28px;
+}
+.si-ledger-do button:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-ledger-more {
+  margin-top: 6px;
+  height: 32px;
+  font-size: var(--t-12);
+  font-weight: 520;
+  color: var(--muted-foreground);
+}
+.si-ledger-more:hover {
+  color: var(--foreground);
+}
+
+/* ——— an empty desk ——— */
+.si-start {
+  display: grid;
+  gap: 0 28px;
+  margin-top: 8px;
+}
+@media (min-width: 900px) {
+  .si-start {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.si-start button {
+  display: flex;
+  width: calc(100% + 20px);
+  align-items: center;
+  gap: 14px;
+  margin-inline: -10px;
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: left;
+  color: var(--muted-foreground);
+  outline: none;
+  transition: background-color 130ms ease-out;
+}
+.si-start button:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-start button > svg:last-child {
+  opacity: 0;
+  transition: opacity 130ms ease-out;
+}
+.si-start button:is(:hover, :focus-visible) > svg:last-child {
+  opacity: 1;
+}
+.si-start button > span {
+  flex: 1;
+}
+.si-start :is(b, b + span) {
+  display: block;
+}
+.si-start b {
+  font-size: var(--t-14);
+  font-weight: 540;
+  color: var(--foreground);
+}
+.si-start b + span {
+  font-size: var(--t-12);
+  line-height: 1.45;
+}
+
+/* ——— checking a file ——— */
+.si-ask-days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  border-radius: 14px;
+  padding: 12px;
+  background: color-mix(in oklch, var(--warning) 11%, transparent);
+}
+.si-ask-days legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  font-size: var(--t-13);
+  color: var(--foreground);
+}
+.si-ask-days button {
+  height: 32px;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.si-ask-days button[aria-pressed="true"] {
+  color: var(--background);
+  background: var(--foreground);
+  box-shadow: none;
+}
+.si-sample {
+  overflow-x: auto;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-sample table {
+  width: 100%;
+  font-size: var(--t-12);
+}
+.si-sample :is(th, td) {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 7px 12px;
+  text-align: left;
+}
+.si-sample th {
+  font-weight: 480;
+  color: var(--muted-foreground);
+}

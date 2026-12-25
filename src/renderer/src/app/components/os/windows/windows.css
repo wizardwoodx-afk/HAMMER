@@ -1,0 +1,361 @@
+/* ============================================================================
+   SELFIMPULSE — Workspace window styles
+   The panes of the window manager: chrome, traffic lights, resize handles,
+   the snap preview, the taskbar. Every keyframe obeys the house law —
+   transform and opacity only. Radii are concentric (panel 16 → body 15),
+   separation is a 1px ring over a soft ambient shadow, never a hard border
+   on an elevated surface, and every motion is inside the spec's ladder
+   (150ms micro · 200ms panel mount · 180ms shelve).
+   ============================================================================ */
+
+/* ——— the canvas: a dotted floor the panes float above. Dots ride the
+   house grid-line token on the 8px rhythm (24px pitch). No CSS containment
+   here on purpose: pane tenants are whole modules whose fixed-position
+   overlays must keep resolving against the viewport. ——— */
+.os-wincanvas {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background: radial-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
+/* ——— one pane: a floating panel. Panel separation = 1px ring + a soft
+   ambient shadow (the theme's own --shadow-tint), with a top inset
+   highlight so the dark surface catches light like glass. Radius 16 =
+   the floating-panel rung; the body keeps 15 so the nesting stays
+   concentric (inner = outer - 1px edge). ——— */
+.os-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    var(--shadow-tint),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+  animation: os-window-in 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Focused pane: the accent speaks once, as a 1px ring. Ring changes are
+   instant by law (spec 03) — no transition on the shadow at all. */
+.os-window--focused {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ring) 45%, transparent),
+    var(--shadow-tint),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* Carried pane: lifts 1.5% (never past 1.02 for working UI) and gains a
+   deeper ambient shadow. The pointer translates it via --drag-x/y, so the
+   motion is composite-only; no transition while carried (the pane must
+   track the pointer 1:1). will-change is just-in-time: it exists only
+   while the drag class is on, then is removed (spec 16). */
+.os-window--lifted {
+  transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0) scale(1.015);
+  transition: none;
+  will-change: transform;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ring) 45%, transparent),
+    0 24px 56px -12px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* Shelved: the exit plays once, then the pane holds invisible. The module
+   inside stays mounted (a PTY is not killed by a shelf), but nothing can
+   focus or announce it. Visibility flips only after the fade has played
+   (180ms delayed transition), so the exit is actually seen. */
+.os-window--minimized {
+  animation: os-window-out 180ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 180ms;
+}
+
+/* Stretched: the maximized window owns the floor edge-to-edge. Radius,
+   shadow and glass all go to zero in the same frame (spec 01 / 15). */
+.os-window--maximized {
+  border-radius: 0;
+  background: var(--background);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.os-window--maximized .os-window-body {
+  border-radius: 0;
+}
+
+/* ——— the title bar: 40px compact chrome. Controls align to one optical
+   centre-line; nothing floats a pixel off. Unfocused chrome text drops to
+   0.6 like a native inactive window. ——— */
+.os-window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: opacity 150ms ease-out;
+}
+
+.os-window:not(.os-window--focused) .os-window-titlebar {
+  opacity: 0.6;
+}
+
+.os-window-titlebar:active {
+  cursor: grabbing;
+}
+
+.os-window-title {
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.os-window--focused .os-window-title {
+  color: var(--foreground);
+}
+
+/* ——— the traffic lights, in the house restraint: 12px, 7px gap, 12px off
+   the leading edge (the titlebar's own padding). Colour only on hover; the
+   glyphs stay native-shaped dots rather than hand-drawn icons. ——— */
+.os-window-lights {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.os-window-light {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  transition: background-color 150ms ease-out;
+}
+
+/* the visual stays 12px; the hit area grows to a comfortable 18x28 */
+.os-window-light::before {
+  content: "";
+  position: absolute;
+  inset: -8px -3px;
+}
+
+.os-window-light--close:hover { background: var(--destructive); }
+.os-window-light--min:hover { background: var(--warning); }
+.os-window-light--max:hover { background: var(--success); }
+
+/* ——— the content area: concentric under the 16px chrome (15 = 16 - 1) ——— */
+.os-window-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0 0 15px 15px;
+}
+
+/* ——— the resize handles: an invisible 12px hit band (6px each side of the
+   edge), with a 1px accent line that appears on hover. Never ship a 1px hit
+   target (spec 09). Corners get an 18px square so diagonal grabs survive the
+   pane's rounded corner. ——— */
+.os-window-handle {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+
+.os-window-handle--n { top: -6px; left: 16px; right: 16px; height: 12px; cursor: ns-resize; }
+.os-window-handle--s { bottom: -6px; left: 16px; right: 16px; height: 12px; cursor: ns-resize; }
+.os-window-handle--e { right: -6px; top: 16px; bottom: 16px; width: 12px; cursor: ew-resize; }
+.os-window-handle--w { left: -6px; top: 16px; bottom: 16px; width: 12px; cursor: ew-resize; }
+.os-window-handle--ne { top: -6px; right: -6px; width: 18px; height: 18px; cursor: nesw-resize; }
+.os-window-handle--nw { top: -6px; left: -6px; width: 18px; height: 18px; cursor: nwse-resize; }
+.os-window-handle--se { bottom: -6px; right: -6px; width: 18px; height: 18px; cursor: nwse-resize; }
+.os-window-handle--sw { bottom: -6px; left: -6px; width: 18px; height: 18px; cursor: nesw-resize; }
+
+/* the hover line: 1px idle-thin, doubling to 2px only while hovered */
+.os-window-handle--n::after,
+.os-window-handle--s::after,
+.os-window-handle--e::after,
+.os-window-handle--w::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: var(--ring);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.os-window-handle--n::after,
+.os-window-handle--s::after {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+}
+
+.os-window-handle--e::after,
+.os-window-handle--w::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+}
+
+.os-window-handle--n:hover::after,
+.os-window-handle--s:hover::after { height: 2px; opacity: 0.9; }
+.os-window-handle--e:hover::after,
+.os-window-handle--w:hover::after { width: 2px; opacity: 0.9; }
+
+/* ——— the snap preview: where the pane will land. Dashed accent edge on a
+   faint accent wash, matching the pane's radius so the promise looks like
+   the result (spec 12 placeholder language) — opacity pulse only. ——— */
+.os-snap-preview {
+  position: absolute;
+  border-radius: 16px;
+  border: 1px dashed color-mix(in oklab, var(--ring) 50%, transparent);
+  background: color-mix(in oklab, var(--ring) 8%, transparent);
+  pointer-events: none;
+  animation: os-snap-pulse 640ms ease-in-out infinite alternate;
+  z-index: 9998;
+}
+
+/* ——— the taskbar: the panes' shelf. 40px on the 8px rhythm, hairline top
+   seam only, chips on the 8px control radius. ——— */
+.os-taskbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 8px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.os-taskbar-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 190px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: var(--t-11);
+  color: var(--muted-foreground);
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out,
+    transform 100ms ease-out;
+}
+
+.os-taskbar-chip:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  color: var(--foreground);
+}
+
+.os-taskbar-chip:active {
+  transform: scale(0.97);
+}
+
+.os-taskbar-chip--active {
+  border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  color: var(--foreground);
+}
+
+.os-taskbar-chip--min {
+  opacity: 0.55;
+}
+
+/* ——— the law-abiding keyframes: transform and opacity only ——— */
+
+@keyframes os-window-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes os-window-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.98); }
+}
+
+@keyframes os-snap-pulse {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+@keyframes os-taskbar-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.os-taskbar-animate {
+  animation: os-taskbar-in 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ——— reduced motion: the spec's abridgement. Durations collapse to
+   0.01ms, transforms go home, opacity lands at 1 (spec 16). ——— */
+
+  html[data-motion-mode='reduced'] .os-window,
+  html[data-motion-mode='reduced'] .os-window--minimized,
+  html[data-motion-mode='reduced'] .os-taskbar-animate {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html[data-motion-mode='reduced'] .os-window {
+    transition-duration: 0.01ms;
+  }
+  html[data-motion-mode='reduced'] .os-window--minimized {
+    transition-delay: 0s;
+  }
+  /* direct manipulation still tracks the pointer; only the decorative
+     lift scale is dropped */
+  html[data-motion-mode='reduced'] .os-window--lifted {
+    transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0);
+    will-change: auto;
+  }
+  html[data-motion-mode='reduced'] .os-taskbar-chip {
+    transition-duration: 0.01ms;
+  }
+  html[data-motion-mode='reduced'] .os-taskbar-chip:active {
+    transform: none;
+  }
+  html[data-motion-mode='reduced'] .os-snap-preview {
+    animation: none;
+    opacity: 0.9;
+  }
+
+
+/* ——— reduced transparency: one material per layer, solid when glass is
+   unwelcome. No blur, no see-through wash (spec 16). ——— */
+@media (prefers-reduced-transparency: reduce) {
+  .os-window {
+    background: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .os-taskbar {
+    background: var(--background);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

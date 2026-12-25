@@ -1,0 +1,110 @@
+appId: com.selfimpulse.app
+productName: SelfImpulse
+copyright: (c) SelfImpulse. All rights reserved.
+# No electron-updater channel: updates go through the signed-manifest
+# checker in src/main/services/updater.ts. Without this pin, builder infers
+# a GitHub publish target from the git remote and stamps a bogus
+# app-update.yml (this repo's remote is an unrelated project) into the
+# packaged resources.
+publish: null
+directories:
+  output: release
+  buildResources: resources
+extraResources:
+  # Shipped app icon: the Resonant Impulse (scripts/icon/generate-icon.mjs).
+  # Packaged destinations keep the icon.ico/icon.png names the runtime reads.
+  - from: resources/icon.ico
+    to: icon.ico
+  - from: resources/icon.png
+    to: icon.png
+  # Monochrome transparent glyph authored at 32px for the tray and
+  # notifications where a full plate would collapse into a smear.
+  - from: resources/tray.png
+    to: tray.png
+  # The MCP bridge is spawned as its own node, so it lives outside the asar.
+  - from: resources/engine-bridge.cjs
+    to: engine-bridge.cjs
+  - from: resources/node
+    to: node
+  # The procedures that ship with the app. Outside the asar so the skill service
+  # can walk them as a directory tree the same way it walks the user's own.
+  - from: resources/skills
+    to: skills
+  - from: resources/skill-pack
+    to: skill-pack
+  - from: resources/marketplace
+    to: marketplace
+  # Headless Craft app CLIs bundled so a fresh install can create real PPTX and
+  # DOCX files immediately. See resources/craft-apps/README.md for provenance.
+  - from: resources/craft-apps
+    to: craft-apps
+files:
+  - out/**/*
+  # The desktop frontend is out/renderer (the electron-vite build), served over
+  # app:// with no server at runtime. The legacy web/out Next export is NOT
+  # packaged: when both shipped, web/out silently won and the old UI ran.
+  - package.json
+  # Prune build-time-only artefacts from the bundled production dependencies.
+  # Source maps, type declarations, readmes and browser-global IIFE bundles are
+  # read by editors, tsc and CDNs, never by the app at runtime, so removing them
+  # cannot change behaviour. Every pattern is scoped to node_modules/ so the
+  # compiled app in out/ is packaged untouched.
+  # UMD bundles are deliberately kept: docx and the @jridgewell packages use
+  # them as their CommonJS entry point. Licence files have no extension and are
+  # not matched by these patterns, so they ship as-is.
+  # Changelogs and readme files stay pruned: the app never reads them at runtime.
+  - '!node_modules/**/*.map'
+  - '!node_modules/**/*.d.ts'
+  - '!node_modules/**/*.d.mts'
+  - '!node_modules/**/*.d.cts'
+  - '!node_modules/**/*.md'
+  - '!node_modules/**/CHANGELOG*'
+  - '!node_modules/**/CHANGES*'
+  - '!node_modules/**/changelog*'
+  - '!node_modules/**/changes*'
+  - '!node_modules/**/*.iife.js'
+  - '!node_modules/**/test/**'
+  - '!node_modules/**/tests/**'
+  - '!node_modules/**/__tests__/**'
+  - '!node_modules/**/docs/**'
+  - '!node_modules/**/example/**'
+  - '!node_modules/**/examples/**'
+  - '!node_modules/**/*.ts'
+  - '!node_modules/.vitest-cache/**'
+  # Keep the roi provenance and its licence texts inside the asar.
+  - src/main/selfimpulse/roi/**/*
+asar: true
+# node-pty ships prebuilt binaries; Electron cannot dlopen a .node inside an asar.
+asarUnpack:
+  - node_modules/node-pty/**
+npmRebuild: false
+# Store (no compression) keeps the NSIS payload from needing a multi-gigabyte
+# 7-Zip dictionary. The installer is larger, but packaging works reliably on
+# machines with limited free RAM.
+compression: store
+# Flips the Electron fuses on the shipped binary (see scripts/afterPack.mjs).
+afterPack: scripts/afterPack.mjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+  # SHA-256 is the only hash Windows 10/11 trusts for new signatures; a SHA-1
+  # signature is rejected by newer builds. The timestamp keeps the signature
+  # valid after the certificate expires, so an old installer stays verifiable.
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
+  # cscLink is deliberately absent. The certificate is opened with a password
+  # that lives outside the repository, so scripts/dist.mjs adds the link only
+  # when that password is in the environment. Pointing at the PFX without the
+  # password makes electron-builder fail its integrity check and abort the
+  # package before the installer is written.
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: SelfImpulse
+  artifactName: SelfImpulse-Setup-${version}.${ext}

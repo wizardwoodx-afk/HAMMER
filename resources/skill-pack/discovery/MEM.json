@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-MEM-01",
+    "name": "si-mem-context-relevance-filtering",
+    "description": "Context relevance filtering. Use when conversation or retrieval is lengthy. Produces focused working context with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-context-relevance-filtering/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-02",
+    "name": "si-mem-working-state-ledger",
+    "description": "Working-state ledger. Use when a task spans many steps. Produces task-state ledger with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-working-state-ledger/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-03",
+    "name": "si-mem-context-compaction",
+    "description": "Context compaction. Use when the context window approaches limits. Produces compact continuation brief with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-context-compaction/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-04",
+    "name": "si-mem-memory-capability-check",
+    "description": "Memory capability check. Use when a user asks the agent to remember. Produces truthful memory status with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-memory-capability-check/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-05",
+    "name": "si-mem-preference-provenance",
+    "description": "Preference provenance. Use when a response adapts to stored preferences. Produces traceable personalization with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-preference-provenance/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-06",
+    "name": "si-mem-memory-minimization",
+    "description": "Memory minimization. Use when a memory candidate contains excess detail. Produces minimal memory item with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-memory-minimization/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-07",
+    "name": "si-mem-memory-correction",
+    "description": "Memory correction. Use when a stored fact is wrong or outdated. Produces corrected or disputed memory with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-memory-correction/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-08",
+    "name": "si-mem-memory-deletion",
+    "description": "Memory deletion. Use when a user asks to forget information. Produces truthful deletion status with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-memory-deletion/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-09",
+    "name": "si-mem-tenant-context-isolation",
+    "description": "Tenant context isolation. Use when a system serves multiple users. Produces isolated context access with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-tenant-context-isolation/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-10",
+    "name": "si-mem-source-aware-recall",
+    "description": "Source-aware recall. Use when remembered information informs an answer. Produces qualified recalled context with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-source-aware-recall/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-11",
+    "name": "si-mem-conflict-aware-memory-use",
+    "description": "Conflict-aware memory use. Use when memory and current evidence disagree. Produces conflict disposition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-conflict-aware-memory-use/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-12",
+    "name": "si-mem-artifact-based-continuity",
+    "description": "Artifact-based continuity. Use when a long task produces reusable files. Produces verified continuation state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-artifact-based-continuity/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-13",
+    "name": "si-mem-session-boundary-handoff",
+    "description": "Session boundary handoff. Use when work must continue elsewhere. Produces portable continuation brief with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-session-boundary-handoff/SKILL.md"
+  },
+  {
+    "id": "SI-MEM-14",
+    "name": "si-mem-memory-quality-review",
+    "description": "Memory quality review. Use when stored context accumulates over time. Produces memory maintenance record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-mem-memory-quality-review/SKILL.md"
+  }
+]

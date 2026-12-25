@@ -1,0 +1,69 @@
+/* Soft Radar — the one AI-activity spinner (5×5 dot grid, lit head sweeping
+ * clockwise ring by ring, center dot steady).
+ *
+ * 16-unit viewBox, dot side 2, pitch 3, loop 1.8s, resting dot
+ * opacity 0.2, trail fading over 48% of the loop. One element per instance:
+ * a static 25-dot mask over a single rotating conic sweep (compositor
+ * transform only — no per-dot animations, no layout work per frame), so a
+ * list of twenty running rows stays cheap.
+ */
+
+.soft-radar {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  /* 5×5 dot grid mask (centers at 2/5/8/11/14 units, radius 1) */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='2' cy='2' r='1' fill='white'/%3E%3Ccircle cx='5' cy='2' r='1' fill='white'/%3E%3Ccircle cx='8' cy='2' r='1' fill='white'/%3E%3Ccircle cx='11' cy='2' r='1' fill='white'/%3E%3Ccircle cx='14' cy='2' r='1' fill='white'/%3E%3Ccircle cx='2' cy='5' r='1' fill='white'/%3E%3Ccircle cx='5' cy='5' r='1' fill='white'/%3E%3Ccircle cx='8' cy='5' r='1' fill='white'/%3E%3Ccircle cx='11' cy='5' r='1' fill='white'/%3E%3Ccircle cx='14' cy='5' r='1' fill='white'/%3E%3Ccircle cx='2' cy='8' r='1' fill='white'/%3E%3Ccircle cx='5' cy='8' r='1' fill='white'/%3E%3Ccircle cx='8' cy='8' r='1' fill='white'/%3E%3Ccircle cx='11' cy='8' r='1' fill='white'/%3E%3Ccircle cx='14' cy='8' r='1' fill='white'/%3E%3Ccircle cx='2' cy='11' r='1' fill='white'/%3E%3Ccircle cx='5' cy='11' r='1' fill='white'/%3E%3Ccircle cx='8' cy='11' r='1' fill='white'/%3E%3Ccircle cx='11' cy='11' r='1' fill='white'/%3E%3Ccircle cx='14' cy='11' r='1' fill='white'/%3E%3Ccircle cx='2' cy='14' r='1' fill='white'/%3E%3Ccircle cx='5' cy='14' r='1' fill='white'/%3E%3Ccircle cx='8' cy='14' r='1' fill='white'/%3E%3Ccircle cx='11' cy='14' r='1' fill='white'/%3E%3Ccircle cx='14' cy='14' r='1' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='2' cy='2' r='1' fill='white'/%3E%3Ccircle cx='5' cy='2' r='1' fill='white'/%3E%3Ccircle cx='8' cy='2' r='1' fill='white'/%3E%3Ccircle cx='11' cy='2' r='1' fill='white'/%3E%3Ccircle cx='14' cy='2' r='1' fill='white'/%3E%3Ccircle cx='2' cy='5' r='1' fill='white'/%3E%3Ccircle cx='5' cy='5' r='1' fill='white'/%3E%3Ccircle cx='8' cy='5' r='1' fill='white'/%3E%3Ccircle cx='11' cy='5' r='1' fill='white'/%3E%3Ccircle cx='14' cy='5' r='1' fill='white'/%3E%3Ccircle cx='2' cy='8' r='1' fill='white'/%3E%3Ccircle cx='5' cy='8' r='1' fill='white'/%3E%3Ccircle cx='8' cy='8' r='1' fill='white'/%3E%3Ccircle cx='11' cy='8' r='1' fill='white'/%3E%3Ccircle cx='14' cy='8' r='1' fill='white'/%3E%3Ccircle cx='2' cy='11' r='1' fill='white'/%3E%3Ccircle cx='5' cy='11' r='1' fill='white'/%3E%3Ccircle cx='8' cy='11' r='1' fill='white'/%3E%3Ccircle cx='11' cy='11' r='1' fill='white'/%3E%3Ccircle cx='14' cy='11' r='1' fill='white'/%3E%3Ccircle cx='2' cy='14' r='1' fill='white'/%3E%3Ccircle cx='5' cy='14' r='1' fill='white'/%3E%3Ccircle cx='8' cy='14' r='1' fill='white'/%3E%3Ccircle cx='11' cy='14' r='1' fill='white'/%3E%3Ccircle cx='14' cy='14' r='1' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.soft-radar::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 9999px;
+  /* Center dot stays fully lit (rotation-invariant), then the conic sweep:
+     head at 0deg, trail alpha sampled from the ease-in-out fade over 48% of
+     the loop (each stop = 0.2 + 0.8 × 0.55 × fade), resting at 20%. */
+  background:
+    radial-gradient(circle at 50% 50%, currentColor 0 6.25%, transparent 6.75%),
+    conic-gradient(
+      from 0deg,
+      color-mix(in srgb, currentColor 100%, transparent) 0deg,
+      color-mix(in srgb, currentColor 63%, transparent) 14deg,
+      color-mix(in srgb, currentColor 61%, transparent) 29deg,
+      color-mix(in srgb, currentColor 56%, transparent) 43deg,
+      color-mix(in srgb, currentColor 46%, transparent) 58deg,
+      color-mix(in srgb, currentColor 37%, transparent) 72deg,
+      color-mix(in srgb, currentColor 30%, transparent) 86deg,
+      color-mix(in srgb, currentColor 26%, transparent) 101deg,
+      color-mix(in srgb, currentColor 24%, transparent) 115deg,
+      color-mix(in srgb, currentColor 22%, transparent) 130deg,
+      color-mix(in srgb, currentColor 21%, transparent) 144deg,
+      color-mix(in srgb, currentColor 20%, transparent) 159deg,
+      color-mix(in srgb, currentColor 20%, transparent) 360deg
+    );
+  transform-origin: center;
+  animation: soft-radar-spin 1.8s linear infinite;
+}
+
+@keyframes soft-radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion slows the radar instead of freezing it: a stopped
+   spinner says nothing at all, and this dot is the ONLY sign work is in
+   flight. Slow constant rotation is the essential tier. */
+
+
+html[data-motion-mode='reduced'] .soft-radar::before {
+  animation: soft-radar-spin 3.6s linear infinite !important;
+  opacity: 0.8;
+}

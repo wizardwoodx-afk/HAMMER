@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p27-behaviour-change-wheel",
+  "version": 1,
+  "source": {
+    "title": "The Behaviour Change Wheel: A New Method for Characterising and Designing Behaviour Change Interventions",
+    "authors": ["Susan Michie", "Maartje M. van Stralen", "Robert West"],
+    "year": 2011,
+    "doi": "10.1186/1748-5908-6-42",
+    "url": "https://implementationscience.biomedcentral.com/articles/10.1186/1748-5908-6-42",
+    "licence": "Open access; verify licence for commercial training use"
+  },
+  "design": "Framework paper.",
+  "population": "Behaviour-change theory and intervention design.",
+  "findings": "Introduces COM-B - behaviour requires capability, opportunity and motivation - and the Behaviour Change Wheel for mapping a characterized barrier to intervention functions.",
+  "effectSizes": [],
+  "limitations": ["Framework is a design tool, not proof that every mapped intervention works."],
+  "replication": "unknown",
+  "extractedSummary": "A design framework: diagnose whether a behaviour barrier concerns capability, opportunity or motivation before choosing an intervention.",
+  "strength": "weak",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

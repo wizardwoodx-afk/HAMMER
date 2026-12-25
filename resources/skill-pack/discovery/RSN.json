@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-RSN-01",
+    "name": "si-rsn-problem-representation",
+    "description": "Problem representation. Use when a question mixes facts and decisions. Produces structured problem statement with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-problem-representation/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-02",
+    "name": "si-rsn-evidence-versus-inference",
+    "description": "Evidence versus inference. Use when a conclusion combines observation and interpretation. Produces fact-inference distinction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-evidence-versus-inference/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-03",
+    "name": "si-rsn-hypothesis-comparison",
+    "description": "Hypothesis comparison. Use when several explanations are plausible. Produces comparative hypothesis note with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-hypothesis-comparison/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-04",
+    "name": "si-rsn-counterexample-search",
+    "description": "Counterexample search. Use when a rule or claim seems universal. Produces counterexample-tested claim with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-counterexample-search/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-05",
+    "name": "si-rsn-calculation-verification",
+    "description": "Calculation verification. Use when an answer depends on arithmetic. Produces verified calculation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-calculation-verification/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-06",
+    "name": "si-rsn-dimensional-reasoning",
+    "description": "Dimensional reasoning. Use when quantities with different units interact. Produces unit-consistent result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-dimensional-reasoning/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-07",
+    "name": "si-rsn-decision-criteria",
+    "description": "Decision criteria. Use when options must be compared. Produces transparent decision framework with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-decision-criteria/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-08",
+    "name": "si-rsn-trade-off-analysis",
+    "description": "Trade-off analysis. Use when no option dominates. Produces trade-off-aware recommendation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-trade-off-analysis/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-09",
+    "name": "si-rsn-sensitivity-analysis",
+    "description": "Sensitivity analysis. Use when a decision relies on uncertain assumptions. Produces sensitivity findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-sensitivity-analysis/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-10",
+    "name": "si-rsn-causal-restraint",
+    "description": "Causal restraint. Use when a user asks why a pattern occurred. Produces causally bounded interpretation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-causal-restraint/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-11",
+    "name": "si-rsn-boundary-case-reasoning",
+    "description": "Boundary-case reasoning. Use when a method may fail at extremes. Produces boundary analysis with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-boundary-case-reasoning/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-12",
+    "name": "si-rsn-contradiction-audit",
+    "description": "Contradiction audit. Use when a long answer may conflict with itself. Produces internally consistent draft with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-contradiction-audit/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-13",
+    "name": "si-rsn-decision-relevant-explanation",
+    "description": "Decision-relevant explanation. Use when a user needs justification. Produces concise reviewable rationale with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-decision-relevant-explanation/SKILL.md"
+  },
+  {
+    "id": "SI-RSN-14",
+    "name": "si-rsn-reconsideration-trigger",
+    "description": "Reconsideration trigger. Use when a conclusion may become stale. Produces revisit condition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-rsn-reconsideration-trigger/SKILL.md"
+  }
+]

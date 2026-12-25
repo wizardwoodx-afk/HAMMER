@@ -1,0 +1,141 @@
+.si-treemap {
+  position: relative;
+  width: 100%;
+}
+.si-plot {
+  position: absolute;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 20px;
+  background-color: color-mix(in oklch, var(--k) 9%, transparent);
+  transition: left 380ms cubic-bezier(0.77, 0, 0.175, 1), top 380ms cubic-bezier(0.77, 0, 0.175, 1), width 380ms cubic-bezier(0.77, 0, 0.175, 1), height 380ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.si-plot header {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 0 9px;
+  font-size: var(--t-12);
+}
+.si-plot header b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-plot header span:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.si-plot button {
+  position: absolute;
+  padding: 2px;
+  outline: none;
+  transition: left 380ms cubic-bezier(0.77, 0, 0.175, 1), top 380ms cubic-bezier(0.77, 0, 0.175, 1), width 380ms cubic-bezier(0.77, 0, 0.175, 1), height 380ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.si-plot button > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  padding: 6px 7px;
+  text-align: left;
+  background: linear-gradient(150deg in oklch, color-mix(in oklch, var(--k) var(--deep), var(--card)), color-mix(in oklch, var(--k) calc(var(--deep) * 0.72), var(--card)));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 40%), oklch(1 0 0 / 9%));
+  transition: filter 140ms ease-out, box-shadow 140ms ease-out;
+}
+.si-plot button:is(:hover, :focus-visible) > span {
+  filter: brightness(1.1);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.si-plot button b,
+.si-plot button i {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-12);
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--foreground);
+}
+.si-plot button b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  hyphens: auto;
+  white-space: normal;
+  font-size: var(--t-11);
+  font-weight: 560;
+  line-height: 15px;
+}
+.si-plot button i {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.si-heat-grid {
+  display: grid;
+  gap: 3px;
+}
+.si-heat-row {
+  display: grid;
+  grid-template-columns: 34px repeat(24, minmax(0, 1fr));
+  align-items: center;
+  gap: 3px;
+}
+.si-heat-row > span {
+  font-size: var(--t-11);
+  color: var(--muted-foreground);
+}
+.si-heat-row i {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  max-height: 30px;
+  place-items: center;
+  border-radius: 30%;
+  background: color-mix(in oklab, var(--foreground) 3.5%, transparent);
+}
+.si-heat-row i[data-on]::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: 34%;
+  scale: calc(0.42 + var(--v) * 0.58);
+  background: color-mix(in oklch, var(--lumen-a), var(--lumen-c) calc(var(--v) * 55%));
+  opacity: calc(0.3 + var(--v) * 0.7);
+  box-shadow: 0 0 calc(var(--v) * 14px) color-mix(in oklch, var(--lumen-a) calc(var(--v) * 60%), transparent);
+  animation: si-heat-in 380ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--at) * 9ms) backwards;
+}
+@keyframes si-heat-in {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+.si-heat-row i[data-over] {
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+.si-heat-hours em {
+  font-size: var(--t-11);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.si-heat p {
+  margin-top: 8px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+html[data-motion-mode="reduced"] :is(.si-plot, .si-plot button) {
+  transition: none;
+}
+html[data-motion-mode="reduced"] .si-heat-row i::after {
+  animation: none;
+}

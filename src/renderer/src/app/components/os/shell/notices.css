@@ -1,0 +1,372 @@
+/* the bell: a key like its neighbours, with a count only when there is one */
+.si-bell {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.si-bell:is(:hover, [data-state="open"]) {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-bell > span {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 15px;
+  border-radius: 8px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--background);
+  background: var(--foreground);
+  animation: si-count 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-bell > span[data-needs] {
+  color: var(--warning-foreground);
+  background: var(--warning);
+}
+@keyframes si-count {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.si-notices {
+  width: 388px;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 0;
+}
+.si-notices-list {
+  max-height: min(520px, 66vh);
+  overflow-y: auto;
+  padding: 6px 6px 8px;
+}
+.si-notice-line {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: left;
+  outline: none;
+  transition: background-color 130ms ease-out;
+}
+.si-notice-line:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-notice-line[data-kind="needs"] {
+  align-items: center;
+  margin-bottom: 4px;
+  background: color-mix(in oklch, var(--warning) 10%, transparent);
+}
+:is(.si-notice-line, .si-notice-body) b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--t-13);
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.si-notice-line b i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+:is(.si-notice-line, .si-notice-body) span span {
+  font-size: var(--t-12);
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.si-notice-line span span {
+  display: block;
+}
+.si-notice-line .line-clamp-2,
+.si-notice-body .line-clamp-2 {
+  display: -webkit-box;
+}
+.si-notice-line .truncate {
+  color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+}
+.si-notice-line time {
+  flex-shrink: 0;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+  transition: opacity 120ms ease-out;
+}
+.si-notice-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  transition: opacity 120ms ease-out, color 120ms ease-out, background-color 120ms ease-out;
+}
+.si-notice-close:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.si-notice-do {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  height: 28px;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 9px;
+  padding: 0 12px;
+  font-size: var(--t-12);
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--background);
+  background: var(--foreground);
+}
+.si-notice-line .si-notice-do {
+  color: var(--background);
+  line-height: 28px;
+}
+
+/* ——— the card that drops in ——— */
+.si-notice-slot[data-sonner-toast] {
+  width: var(--width);
+  border: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.si-notice-card {
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  border-radius: 16px;
+  background: var(--popover);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent), 0 18px 40px -18px var(--elev-shade), 0 2px 6px -2px var(--elev-shade);
+}
+.si-notice-body {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 13px;
+  border-radius: inherit;
+  padding: 13px 40px 13px 13px;
+  text-align: left;
+  outline: none;
+}
+.si-notice-body:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 40%, transparent);
+}
+.si-notice-card[data-kind="needs"] .si-notice-body {
+  padding-bottom: 50px;
+  align-items: flex-start;
+}
+
+html[data-motion-mode="reduced"] .si-bell > span {
+  animation: none;
+}
+
+/* cards waiting behind the newest show their edge and nothing else */
+.si-notice-slot[data-front="false"][data-expanded="false"] {
+  overflow: hidden;
+}
+.si-notice-slot[data-front="false"][data-expanded="false"] > .si-notice-card {
+  height: 100%;
+}
+.si-notice-slot[data-front="false"][data-expanded="false"] > .si-notice-card > * {
+  opacity: 0;
+}
+
+/* ——— the panel: header, filters, grouped list, footer ——— */
+.si-bell {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+}
+.si-notices {
+  display: flex;
+  flex-direction: column;
+  width: 392px;
+  max-width: calc(100vw - 24px);
+  max-height: min(640px, calc(100dvh - 96px));
+  border-radius: 18px;
+}
+.si-notices-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 4px 16px;
+}
+.si-notices-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-15);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.si-notices-count {
+  min-width: 20px;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: var(--t-11);
+  font-weight: 650;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--background);
+  background: var(--foreground);
+}
+.si-notices-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.si-notices-action {
+  height: 28px;
+  border-radius: 9px;
+  padding: 0 9px;
+  font-size: var(--t-12);
+  font-weight: 540;
+  color: var(--muted-foreground);
+  transition: background-color 130ms ease-out, color 130ms ease-out;
+}
+.si-notices-action:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-notices-filters {
+  display: inline-flex;
+  gap: 2px;
+  margin: 6px 16px 2px;
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 2px;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-notices-chip {
+  height: 24px;
+  border-radius: 999px;
+  padding: 0 11px;
+  font-size: var(--t-12);
+  font-weight: 540;
+  color: var(--muted-foreground);
+  transition: background-color 130ms ease-out, color 130ms ease-out;
+}
+.si-notices-chip[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--foreground) 13%, transparent);
+  color: var(--foreground);
+}
+.si-notices-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: 6px 6px 10px;
+}
+.si-notice-group {
+  padding-bottom: 4px;
+}
+.si-notice-group-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 10px 4px;
+  font-size: var(--t-11);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  background: var(--popover);
+}
+.si-notice-line {
+  gap: 10px;
+  padding: 9px 10px;
+}
+.si-notice-line[data-unread] {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-notice-side {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.si-notice-row-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.group\/notice:hover .si-notice-row-actions,
+.group\/notice:focus-within .si-notice-row-actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .si-notice-row-actions {
+    opacity: 0.75;
+  }
+}
+.si-notice-mark {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.16);
+  transition: color 120ms ease-out, background-color 120ms ease-out;
+}
+.si-notice-mark:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.si-notices-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 34px 24px 26px;
+  text-align: center;
+}
+.si-notices-empty-title {
+  margin-top: 4px;
+  font-size: var(--t-13);
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-notices-empty-line {
+  max-width: 260px;
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.si-notices-foot {
+  padding: 8px 16px 11px;
+  font-size: var(--t-11);
+  color: var(--muted-foreground);
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+}

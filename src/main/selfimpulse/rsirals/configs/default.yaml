@@ -1,0 +1,87 @@
+# RSIRALS default configuration
+# -----------------------------
+# Recursive Self-Improving Reinforcement Agentic Learning System.
+# Every key mirrors the RSIRALSConfig tree in rsirals/core/config.py.
+# Override per environment: copy to rsirals.yaml or set RSIRALS_CONFIG=path.
+
+runtime:
+  workspace_root: ./workspace
+  max_steps: 24
+  budget_usd: 2.0
+  sandbox_profile: restricted        # restricted | permissive
+
+policy:
+  backend: local                   # local | openai | anthropic | vllm
+  model: rsirals-local-1
+  temperature: 0.7
+  top_p: 1.0
+  max_tokens: 4096
+  seed: 42
+  # api_base: http://localhost:8000/v1
+  # api_key_env: RSIRALS_POLICY_API_KEY
+
+rl:
+  grpo:
+    group_size: 8
+    learning_rate: 1.0e-6
+    kl_coefficient: 0.05
+    clip_epsilon: 0.2
+    entropy_coefficient: 0.0
+    mini_batch_size: 8
+    max_grad_norm: 1.0
+  sage:
+    chain_length: 2                 # tasks per sequential rollout chain
+    skill_bonus: 4.0                # the 4_skill term from the paper
+    empty_output_penalty: -1.0
+    require_reuse_for_bonus: true  # anti reward-inflation conditioning
+
+memory:
+  dim: 256
+  recency_half_life_ms: 2592000000 # 30 days
+  semantic_dedup_threshold: 0.92
+  max_working_slots: 128
+
+skills:
+  require_validation: true         # sandbox-validated code only
+  audit_mutations: true
+
+safety:
+  hitl_ttl_s: 3600
+  injection_threshold: 0.75        # quarantine above this confidence
+  probguard:
+    critical_threshold: 0.75
+    high_threshold: 0.5
+  gates:
+    cost_budget_usd: 5.0
+    rate_limit_per_minute: 120
+
+security:
+  master_secret_env: RSIRALS_MASTER_SECRET
+  jit_ttl_s: 900
+  pii:
+    enabled: true
+    rehydration_ttl_s: 3600
+
+eval:
+  frozen_suites:
+    - core
+    - safety
+  regression_threshold: 0.98       # candidate >= baseline * threshold
+  canary_required: true             # improvement cycles blocked on canary
+
+evolution:
+  archive_max_size: 64
+  branching_factor: 2
+  human_approval_required: true    # HARD RULE: never auto-apply variants
+
+observability:
+  tracing_enabled: true
+  finops:
+    monthly_budget_usd: 500.0
+  log_level: INFO
+
+scheduler:
+  min_idle_ms: 30000
+  max_intentions_per_tick: 5
+  max_concurrent_tasks: 3
+  consecutive_failure_cancel: 3

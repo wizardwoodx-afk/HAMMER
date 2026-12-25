@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p23-heuristics-and-biases",
+  "version": 1,
+  "source": {
+    "title": "Judgment under Uncertainty: Heuristics and Biases",
+    "authors": ["Amos Tversky", "Daniel Kahneman"],
+    "year": 1974,
+    "doi": "10.1126/science.185.4157.1124",
+    "url": "https://doi.org/10.1126/science.185.4157.1124",
+    "licence": "Publisher/DOI landing page; verify full-text licence"
+  },
+  "design": "Foundational experimental review.",
+  "population": "Human judgment experiments under uncertainty.",
+  "findings": "Introduces the representativeness, availability and anchoring heuristics and shows how they can produce systematic biases in judgment under uncertainty.",
+  "effectSizes": [],
+  "limitations": ["Biases are not proof that intuition is always wrong; expertise and environment matter."],
+  "replication": "unknown",
+  "extractedSummary": "People rely on mental shortcuts under uncertainty; checking base rates, alternatives and missing evidence is a practical countermeasure before major decisions.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

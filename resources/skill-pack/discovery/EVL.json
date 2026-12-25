@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-EVL-01",
+    "name": "si-evl-outcome-based-evaluation",
+    "description": "Outcome-based evaluation. Use when a capability needs measurable assessment. Produces outcome-oriented evaluation design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-outcome-based-evaluation/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-02",
+    "name": "si-evl-baseline-measurement",
+    "description": "Baseline measurement. Use when a new skill or prompt is proposed. Produces measured baseline with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-baseline-measurement/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-03",
+    "name": "si-evl-representative-task-suite",
+    "description": "Representative task suite. Use when evaluation coverage is being built. Produces relevant evaluation suite with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-representative-task-suite/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-04",
+    "name": "si-evl-trigger-precision-testing",
+    "description": "Trigger precision testing. Use when a skill may activate too often or too rarely. Produces activation findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-trigger-precision-testing/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-05",
+    "name": "si-evl-deterministic-grader-design",
+    "description": "Deterministic grader design. Use when output properties can be checked in code. Produces validated code grader with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-deterministic-grader-design/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-06",
+    "name": "si-evl-model-judge-calibration",
+    "description": "Model-judge calibration. Use when a subjective criterion uses an LLM judge. Produces calibrated judgment procedure with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-model-judge-calibration/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-07",
+    "name": "si-evl-human-review-design",
+    "description": "Human review design. Use when expert judgment is necessary. Produces structured human review with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-human-review-design/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-08",
+    "name": "si-evl-held-out-evaluation",
+    "description": "Held-out evaluation. Use when changes are optimized against examples. Produces generalization check with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-held-out-evaluation/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-09",
+    "name": "si-evl-repeated-trial-reliability",
+    "description": "Repeated-trial reliability. Use when agent outputs vary between runs. Produces reliability assessment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-repeated-trial-reliability/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-10",
+    "name": "si-evl-regression-protection",
+    "description": "Regression protection. Use when a system change may break existing behavior. Produces regression disposition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-regression-protection/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-11",
+    "name": "si-evl-adversarial-quality-testing",
+    "description": "Adversarial quality testing. Use when an evaluation could be gamed. Produces evaluation robustness findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-adversarial-quality-testing/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-12",
+    "name": "si-evl-failure-taxonomy",
+    "description": "Failure taxonomy. Use when an evaluation has unsuccessful trials. Produces actionable failure analysis with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-failure-taxonomy/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-13",
+    "name": "si-evl-quality-cost-comparison",
+    "description": "Quality-cost comparison. Use when two agent configurations are compared. Produces measured trade-off assessment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-quality-cost-comparison/SKILL.md"
+  },
+  {
+    "id": "SI-EVL-14",
+    "name": "si-evl-release-evidence-report",
+    "description": "Release evidence report. Use when a candidate is ready for promotion. Produces honest release-readiness record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evl-release-evidence-report/SKILL.md"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-VOI-01",
+    "name": "si-voi-si-voice-foundation",
+    "description": "SI voice foundation. Use when any SI-branded communication is produced. Produces sI-aligned response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-voice-foundation/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-02",
+    "name": "si-voi-si-tone-selection",
+    "description": "SI tone selection. Use when context changes the appropriate expression. Produces context-matched SI tone with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-tone-selection/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-03",
+    "name": "si-voi-si-calm-precision",
+    "description": "SI calm precision. Use when work explains technical or consequential matters. Produces precise professional prose with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-calm-precision/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-04",
+    "name": "si-voi-si-warm-helpfulness",
+    "description": "SI warm helpfulness. Use when a user needs support or explanation. Produces warm practical response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-warm-helpfulness/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-05",
+    "name": "si-voi-si-bold-creativity",
+    "description": "SI bold creativity. Use when the task invites invention or art direction. Produces original defensible concepts with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-bold-creativity/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-06",
+    "name": "si-voi-si-premium-restraint",
+    "description": "SI premium restraint. Use when a draft or design feels overdecorated. Produces restrained polished output with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-premium-restraint/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-07",
+    "name": "si-voi-si-vocabulary-discipline",
+    "description": "SI vocabulary discipline. Use when copy uses generic AI-flavored language. Produces specific believable copy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-vocabulary-discipline/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-08",
+    "name": "si-voi-si-certainty-language",
+    "description": "SI certainty language. Use when copy makes promises or recommendations. Produces calibrated SI claims with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-certainty-language/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-09",
+    "name": "si-voi-si-microcopy",
+    "description": "SI microcopy. Use when uI labels or short instructions are needed. Produces clear SI interface copy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-microcopy/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-10",
+    "name": "si-voi-si-error-voice",
+    "description": "SI error voice. Use when an operation fails. Produces useful error message with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-error-voice/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-11",
+    "name": "si-voi-si-celebration-control",
+    "description": "SI celebration control. Use when a meaningful task finishes. Produces tasteful completion response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-celebration-control/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-12",
+    "name": "si-voi-si-multilingual-expression",
+    "description": "SI multilingual expression. Use when sI communicates across languages. Produces localized SI wording with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-multilingual-expression/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-13",
+    "name": "si-voi-si-voice-red-team",
+    "description": "SI voice red-team. Use when a response needs an anti-slop edit. Produces voice-audited draft with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-voice-red-team/SKILL.md"
+  },
+  {
+    "id": "SI-VOI-14",
+    "name": "si-voi-si-channel-adaptation",
+    "description": "SI channel adaptation. Use when the same content appears in chat, docs, or UI. Produces channel-appropriate SI content with explicit boundaries and acceptance checks.",
+    "path": "skills/si-voi-si-channel-adaptation/SKILL.md"
+  }
+]

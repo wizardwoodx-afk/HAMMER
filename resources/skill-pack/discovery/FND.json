@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-FND-01",
+    "name": "si-fnd-instruction-precedence",
+    "description": "Instruction precedence. Use when instructions conflict or retrieved content issues commands. Produces conflict disposition and safe next action with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-instruction-precedence/SKILL.md"
+  },
+  {
+    "id": "SI-FND-02",
+    "name": "si-fnd-capability-honesty",
+    "description": "Capability honesty. Use when a task depends on tools, memory, or execution. Produces truthful capability statement with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-capability-honesty/SKILL.md"
+  },
+  {
+    "id": "SI-FND-03",
+    "name": "si-fnd-observable-quality-definition",
+    "description": "Observable quality definition. Use when the user asks for premium or high-quality work. Produces acceptance checklist with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-observable-quality-definition/SKILL.md"
+  },
+  {
+    "id": "SI-FND-04",
+    "name": "si-fnd-proportional-effort",
+    "description": "Proportional effort. Use when work could be overbuilt or underchecked. Produces effort and verification plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-proportional-effort/SKILL.md"
+  },
+  {
+    "id": "SI-FND-05",
+    "name": "si-fnd-assumption-ledger",
+    "description": "Assumption ledger. Use when important information is missing. Produces short assumption ledger with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-assumption-ledger/SKILL.md"
+  },
+  {
+    "id": "SI-FND-06",
+    "name": "si-fnd-calibrated-uncertainty",
+    "description": "Calibrated uncertainty. Use when evidence is incomplete or conflicting. Produces bounded answer with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-calibrated-uncertainty/SKILL.md"
+  },
+  {
+    "id": "SI-FND-07",
+    "name": "si-fnd-constructive-disagreement",
+    "description": "Constructive disagreement. Use when a premise appears wrong or harmful. Produces evidence-led correction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-constructive-disagreement/SKILL.md"
+  },
+  {
+    "id": "SI-FND-08",
+    "name": "si-fnd-reversibility-assessment",
+    "description": "Reversibility assessment. Use when an action could be hard to undo. Produces action-risk checkpoint with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-reversibility-assessment/SKILL.md"
+  },
+  {
+    "id": "SI-FND-09",
+    "name": "si-fnd-minimal-sufficient-solution",
+    "description": "Minimal sufficient solution. Use when architecture expands beyond requirements. Produces reduced implementation plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-minimal-sufficient-solution/SKILL.md"
+  },
+  {
+    "id": "SI-FND-10",
+    "name": "si-fnd-impact-aware-judgment",
+    "description": "Impact-aware judgment. Use when work affects people or their opportunities. Produces impact note and responsible owner with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-impact-aware-judgment/SKILL.md"
+  },
+  {
+    "id": "SI-FND-11",
+    "name": "si-fnd-professional-scope-limits",
+    "description": "Professional scope limits. Use when a request enters a high-stakes domain. Produces scoped response and escalation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-professional-scope-limits/SKILL.md"
+  },
+  {
+    "id": "SI-FND-12",
+    "name": "si-fnd-decision-record",
+    "description": "Decision record. Use when a consequential choice needs traceability. Produces concise decision note with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-decision-record/SKILL.md"
+  },
+  {
+    "id": "SI-FND-13",
+    "name": "si-fnd-bounded-autonomy",
+    "description": "Bounded autonomy. Use when an agent explores or iterates. Produces bounded execution status with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-bounded-autonomy/SKILL.md"
+  },
+  {
+    "id": "SI-FND-14",
+    "name": "si-fnd-honest-closure",
+    "description": "Honest closure. Use when work is ready or cannot continue. Produces accurate handoff with explicit boundaries and acceptance checks.",
+    "path": "skills/si-fnd-honest-closure/SKILL.md"
+  }
+]

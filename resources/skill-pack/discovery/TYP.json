@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-TYP-01",
+    "name": "si-typ-typeface-selection",
+    "description": "Typeface selection. Use when a product or document needs fonts. Produces typeface specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-typeface-selection/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-02",
+    "name": "si-typ-typographic-hierarchy",
+    "description": "Typographic hierarchy. Use when text priorities are unclear. Produces type hierarchy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-typographic-hierarchy/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-03",
+    "name": "si-typ-readable-line-length",
+    "description": "Readable line length. Use when long text is hard to scan. Produces readable text container with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-readable-line-length/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-04",
+    "name": "si-typ-line-height-tuning",
+    "description": "Line-height tuning. Use when text feels cramped or disconnected. Produces stable line spacing with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-line-height-tuning/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-05",
+    "name": "si-typ-weight-and-emphasis",
+    "description": "Weight and emphasis. Use when a draft overuses bold or low-weight text. Produces controlled typographic emphasis with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-weight-and-emphasis/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-06",
+    "name": "si-typ-numeral-readability",
+    "description": "Numeral readability. Use when an interface presents dense values. Produces readable numeric typography with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-numeral-readability/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-07",
+    "name": "si-typ-editorial-consistency",
+    "description": "Editorial consistency. Use when long-form content has style drift. Produces consistent editorial treatment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-editorial-consistency/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-08",
+    "name": "si-typ-heading-meaning",
+    "description": "Heading meaning. Use when a document contains vague headings. Produces useful heading structure with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-heading-meaning/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-09",
+    "name": "si-typ-font-loading-resilience",
+    "description": "Font loading resilience. Use when web typography depends on external assets. Produces resilient font delivery with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-font-loading-resilience/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-10",
+    "name": "si-typ-responsive-type-sizing",
+    "description": "Responsive type sizing. Use when text adapts across viewports. Produces responsive type rules with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-responsive-type-sizing/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-11",
+    "name": "si-typ-truncation-policy",
+    "description": "Truncation policy. Use when text overflows a constrained space. Produces defined overflow behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-truncation-policy/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-12",
+    "name": "si-typ-document-reading-rhythm",
+    "description": "Document reading rhythm. Use when a report feels monotonous or fragmented. Produces readable long-form composition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-document-reading-rhythm/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-13",
+    "name": "si-typ-print-typography",
+    "description": "Print typography. Use when a digital artifact will be printed. Produces print-ready layout with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-print-typography/SKILL.md"
+  },
+  {
+    "id": "SI-TYP-14",
+    "name": "si-typ-typographic-quality-audit",
+    "description": "Typographic quality audit. Use when an artifact is ready for handoff. Produces typography QA findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-typ-typographic-quality-audit/SKILL.md"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "code": "FND",
+    "title": "Judgment and foundations",
+    "focus": "Make useful, honest, proportionate choices before generating or acting.",
+    "skill_count": 14,
+    "detail_file": "FND.json"
+  },
+  {
+    "code": "PLN",
+    "title": "Intent and planning",
+    "focus": "Turn user intent into bounded executable work.",
+    "skill_count": 14,
+    "detail_file": "PLN.json"
+  },
+  {
+    "code": "RES",
+    "title": "Web research and evidence",
+    "focus": "Find, qualify, reconcile, and cite evidence.",
+    "skill_count": 14,
+    "detail_file": "RES.json"
+  },
+  {
+    "code": "RSN",
+    "title": "Reasoning and decisions",
+    "focus": "Use explicit evidence, alternatives, and checks without exposing private reasoning traces.",
+    "skill_count": 14,
+    "detail_file": "RSN.json"
+  },
+  {
+    "code": "TLS",
+    "title": "Tools and integrations",
+    "focus": "Use explicit contracts, scoped authority, and verified outcomes.",
+    "skill_count": 14,
+    "detail_file": "TLS.json"
+  },
+  {
+    "code": "MEM",
+    "title": "Context and memory",
+    "focus": "Preserve useful continuity without inventing persistence or collecting unnecessary data.",
+    "skill_count": 14,
+    "detail_file": "MEM.json"
+  },
+  {
+    "code": "COM",
+    "title": "Conversation and response craft",
+    "focus": "Be clear, natural, tactful, and appropriately concise.",
+    "skill_count": 14,
+    "detail_file": "COM.json"
+  },
+  {
+    "code": "VOI",
+    "title": "SI brand voice",
+    "focus": "Clear thinking. Deliberate craft. Calm precision with genuine warmth.",
+    "skill_count": 14,
+    "detail_file": "VOI.json"
+  },
+  {
+    "code": "VIS",
+    "title": "Visual design and art direction",
+    "focus": "Make coherent purposeful decisions rather than template-driven decoration.",
+    "skill_count": 14,
+    "detail_file": "VIS.json"
+  },
+  {
+    "code": "COL",
+    "title": "Color logic and themes",
+    "focus": "Use semantic roles, measured contrast, and accessible state meaning.",
+    "skill_count": 14,
+    "detail_file": "COL.json"
+  },
+  {
+    "code": "UXD",
+    "title": "UX and interaction",
+    "focus": "Design understandable complete flows, not isolated attractive screens.",
+    "skill_count": 14,
+    "detail_file": "UXD.json"
+  },
+  {
+    "code": "A11",
+    "title": "Accessibility and inclusion",
+    "focus": "Treat accessibility as task behavior and verified requirements, not a decorative badge.",
+    "skill_count": 14,
+    "detail_file": "A11.json"
+  },
+  {
+    "code": "TYP",
+    "title": "Typography and editorial systems",
+    "focus": "Create readable hierarchy that survives real content and user preferences.",
+    "skill_count": 14,
+    "detail_file": "TYP.json"
+  },
+  {
+    "code": "LOC",
+    "title": "Localization and cultural context",
+    "focus": "Preserve meaning, locale precision, and script behavior without stereotyping.",
+    "skill_count": 14,
+    "detail_file": "LOC.json"
+  },
+  {
+    "code": "RSP",
+    "title": "Responsive layout and motion",
+    "focus": "Support actual devices, content, input modes, and user preferences.",
+    "skill_count": 14,
+    "detail_file": "RSP.json"
+  },
+  {
+    "code": "ENG",
+    "title": "Software engineering",
+    "focus": "Build maintainable changes with real checks and narrow safe scope.",
+    "skill_count": 14,
+    "detail_file": "ENG.json"
+  },
+  {
+    "code": "DAT",
+    "title": "Data and analytical integrity",
+    "focus": "Use real data, preserve provenance, and make defensible interpretations.",
+    "skill_count": 14,
+    "detail_file": "DAT.json"
+  },
+  {
+    "code": "SEC",
+    "title": "Security and action integrity",
+    "focus": "Keep enforcement in trusted execution code and contain untrusted content.",
+    "skill_count": 14,
+    "detail_file": "SEC.json"
+  },
+  {
+    "code": "PRV",
+    "title": "Privacy and data governance",
+    "focus": "Collect less, disclose clearly, and enforce purpose-bound access.",
+    "skill_count": 14,
+    "detail_file": "PRV.json"
+  },
+  {
+    "code": "EVL",
+    "title": "Evaluation and quality engineering",
+    "focus": "Judge observed outcomes with calibrated tests rather than self-awarded quality.",
+    "skill_count": 14,
+    "detail_file": "EVL.json"
+  },
+  {
+    "code": "EVO",
+    "title": "Controlled self-improvement",
+    "focus": "Propose changes, validate externally, and promote only through authorized gates.",
+    "skill_count": 14,
+    "detail_file": "EVO.json"
+  },
+  {
+    "code": "OPS",
+    "title": "Reliability and operations",
+    "focus": "Run bounded observable work and recover without hiding uncertainty.",
+    "skill_count": 14,
+    "detail_file": "OPS.json"
+  },
+  {
+    "code": "MUL",
+    "title": "Multi-agent coordination (RETIRED — crew system removed)",
+    "focus": "RETIRED / historical record only: delegation and sub-agents are no longer product features. SelfImpulse is one agent with two modes (CO-THINK / CO-WORK). See skill-pack/discovery/README.md.",
+    "skill_count": 14,
+    "detail_file": "MUL.json"
+  },
+  {
+    "code": "DOC",
+    "title": "Documents and artifact craft",
+    "focus": "Deliver complete portable files with navigable structure and honest verification.",
+    "skill_count": 14,
+    "detail_file": "DOC.json"
+  },
+  {
+    "code": "EDU",
+    "title": "Teaching and knowledge transfer",
+    "focus": "Explain clearly and use evidence-informed practice without fabricating learning outcomes.",
+    "skill_count": 14,
+    "detail_file": "EDU.json"
+  },
+  {
+    "code": "PRO",
+    "title": "Professional and broader-domain applications",
+    "focus": "Use the universal controls across consequential and specialized contexts.",
+    "skill_count": 14,
+    "detail_file": "PRO.json"
+  }
+]

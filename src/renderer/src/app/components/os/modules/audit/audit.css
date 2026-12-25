@@ -1,0 +1,282 @@
+.si-audit {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 1100px) {
+  .si-audit {
+    grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+    gap: 40px;
+  }
+  .si-audit-left {
+    position: sticky;
+    top: 20px;
+  }
+}
+.si-audit-left {
+  display: grid;
+  align-content: start;
+  align-self: start;
+  gap: 16px;
+}
+
+.si-audit-tab {
+  height: 28px;
+  border-radius: 9px;
+  padding: 0 10px;
+  font-size: var(--t-12);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.si-audit-tab:hover {
+  color: var(--foreground);
+}
+.si-audit-tab[aria-pressed="true"] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+
+/* ——— the dial ——— */
+.si-dial {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+.si-dial::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 24% in oklch, color-mix(in oklch, var(--lumen-a) 9%, transparent), transparent 62%),
+    radial-gradient(circle at 70% 82% in oklch, color-mix(in oklch, var(--lumen-b) 7%, transparent), transparent 60%),
+    var(--card);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-dial svg {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.si-dial-ring {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 6%, transparent);
+  stroke-width: 0.8;
+  transition: stroke 160ms ease-out;
+}
+.si-dial-ring[data-held] {
+  stroke: color-mix(in oklab, var(--foreground) 26%, transparent);
+}
+.si-dial-hour {
+  fill: var(--muted-foreground);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.si-dial-mark {
+  fill: none;
+  stroke: var(--k);
+  stroke-linecap: round;
+  cursor: pointer;
+  opacity: 0.86;
+  transition: opacity 180ms ease-out, filter 180ms ease-out;
+  animation: si-mark-in var(--si-move-panel) var(--si-ease-settle) calc(var(--at) * 7ms) backwards;
+}
+@keyframes si-mark-in {
+  from {
+    opacity: 0;
+  }
+}
+.si-dial-mark[data-off] {
+  opacity: 0.09;
+}
+.si-dial-mark[data-held] {
+  opacity: 1;
+  stroke: color-mix(in oklch, var(--k), var(--foreground) 30%);
+}
+.si-dial-now line {
+  stroke: color-mix(in oklch, var(--lumen-a) 60%, transparent);
+  stroke-width: 1;
+}
+.si-dial-now circle {
+  fill: var(--lumen-a);
+  filter: drop-shadow(0 0 4px var(--lumen-a));
+}
+.si-dial-heart {
+  position: absolute;
+  inset: 36%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  pointer-events: none;
+}
+.si-dial-heart b {
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.si-dial-heart span {
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+
+/* ——— the seal ——— */
+.si-seal {
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  padding-top: 14px;
+}
+.si-seal-wax {
+  fill: color-mix(in oklab, var(--foreground) 16%, var(--card));
+}
+.si-seal[data-sealed] .si-seal-wax {
+  fill: var(--lumen-b);
+}
+.si-seal-press {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.si-seal[data-sealed] .si-seal-press {
+  stroke: oklch(0.99 0 0);
+}
+.si-seal-do {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+  text-underline-offset: 3px;
+}
+.si-seal-do:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ——— tools and picks ——— */
+.si-audit-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.si-audit-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 10px 0 2px -8px;
+}
+.si-audit-picks > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  border-radius: 9px;
+  padding: 0 9px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.si-audit-picks > button:hover {
+  color: var(--foreground);
+}
+.si-audit-picks > button[aria-pressed="true"] {
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--k) 17%, transparent);
+}
+.si-audit-picks > button i,
+.si-entry > i {
+  width: 5px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--k);
+}
+.si-audit-face {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  transition: opacity 160ms ease-out, background-color 140ms ease-out;
+}
+.si-audit-face[data-dim] {
+  opacity: 0.35;
+}
+.si-audit-face[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+/* ——— the entries ——— */
+.si-audit-list h2 {
+  padding: 22px 0 6px;
+  font-size: var(--t-12);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.si-audit-list > div:first-child h2 {
+  padding-top: 14px;
+}
+.si-entry {
+  display: flex;
+  width: calc(100% + 20px);
+  align-items: center;
+  gap: 13px;
+  margin: 0 -10px;
+  border-radius: 12px;
+  padding: 7px 10px;
+  text-align: left;
+  outline: none;
+  transition: background-color 120ms ease-out;
+}
+.si-entry[data-over] {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-entry:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+.si-entry time,
+.si-entry-took {
+  flex-shrink: 0;
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.si-entry > i {
+  height: 22px;
+  transition: box-shadow 160ms ease-out;
+}
+.si-entry[data-over] > i {
+  box-shadow: none;
+}
+.si-entry :is(b, span span) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-entry b {
+  font-size: var(--t-13);
+  font-weight: 500;
+  color: var(--foreground);
+}
+.si-entry span span {
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+
+html[data-motion-mode="reduced"] .si-dial-mark {
+  animation: none;
+  transition: none;
+}
+@media (forced-colors: active) {
+  .si-dial-mark {
+    stroke: CanvasText;
+  }
+}

@@ -1,0 +1,71 @@
+/* ============================================================================
+   ORGANIZATIONS — module styles
+   The chart's tree lines, the wallet meter and the journal scroll. Everything
+   else is utility classes at the call site, like the neighbouring modules.
+   ============================================================================ */
+
+.si-org-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  overflow: hidden;
+}
+
+.si-org-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ring);
+  transition: width var(--si-move-lift) var(--si-ease-out);
+}
+
+.si-org-meter[data-level="warn"] > span {
+  background: var(--warning);
+}
+
+.si-org-meter[data-level="paused"] > span {
+  background: var(--destructive);
+}
+
+html[data-motion-mode="reduced"] .si-org-meter > span {
+  transition: none;
+}
+
+.si-org-tree-line {
+  border-left: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+
+.si-org-journal {
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.si-org-input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--foreground);
+  outline: none;
+}
+
+.si-org-input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+
+.si-org-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+select.si-org-input {
+  width: auto;
+  max-width: min(100%, 26rem);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}

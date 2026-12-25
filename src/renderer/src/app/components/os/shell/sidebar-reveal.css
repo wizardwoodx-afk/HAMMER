@@ -1,0 +1,58 @@
+/* ============================================================================
+   SELFIMPULSE — Sidebar reveal
+   ----------------------------------------------------------------------------
+   The navigator's collapsible sections open and close as a height reveal,
+   not a jump cut. Radix's Collapsible publishes the measured content height
+   as --radix-collapsible-content-height while its Presence keeps the node
+   mounted through the closing animation; these keyframes spend it.
+
+   Motion is a two-door law: the OS preference wins via the media query, and
+   the app's own motion setting (data-motion="reduced" on the sidebar) wins
+   over both. Shell-scoped on purpose — globals.css belongs to the whole OS.
+   ========================================================================= */
+
+.sidebar-reveal {
+  overflow: hidden;
+}
+
+.sidebar-reveal[data-state="open"] {
+  animation: sidebar-reveal-in var(--si-move-lift, 260ms) var(--si-ease-settle, cubic-bezier(0.34, 1.08, 0.64, 1)) both;
+}
+
+.sidebar-reveal[data-state="closed"] {
+  animation: sidebar-reveal-out 170ms var(--si-ease-out, ease-out) both;
+}
+
+@keyframes sidebar-reveal-in {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes sidebar-reveal-out {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* the app's own motion setting */
+[data-motion="reduced"] .sidebar-reveal[data-state] {
+  animation: none;
+}
+
+/* the OS preference */
+
+  html[data-motion-mode='reduced'] .sidebar-reveal[data-state] {
+    animation: none;
+  }
+

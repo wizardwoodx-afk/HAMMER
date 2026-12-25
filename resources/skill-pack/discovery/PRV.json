@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-PRV-01",
+    "name": "si-prv-purpose-limitation",
+    "description": "Purpose limitation. Use when a workflow collects personal information. Produces purpose-bound data plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-purpose-limitation/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-02",
+    "name": "si-prv-sensitive-data-minimization",
+    "description": "Sensitive-data minimization. Use when inputs include private details. Produces minimized processing input with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-sensitive-data-minimization/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-03",
+    "name": "si-prv-meaningful-consent",
+    "description": "Meaningful consent. Use when an optional data use needs agreement. Produces scoped consent state with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-meaningful-consent/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-04",
+    "name": "si-prv-personal-data-access-control",
+    "description": "Personal-data access control. Use when private records enter tools or retrieval. Produces controlled private-data access with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-personal-data-access-control/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-05",
+    "name": "si-prv-redaction-quality",
+    "description": "Redaction quality. Use when content must be shared with less detail. Produces redacted artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-redaction-quality/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-06",
+    "name": "si-prv-retention-limits",
+    "description": "Retention limits. Use when a system stores task data. Produces retention configuration or plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-retention-limits/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-07",
+    "name": "si-prv-deletion-verification",
+    "description": "Deletion verification. Use when personal information must be removed. Produces verified deletion report with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-deletion-verification/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-08",
+    "name": "si-prv-private-data-in-prompts",
+    "description": "Private data in prompts. Use when external model processing is proposed. Produces approved model input with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-private-data-in-prompts/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-09",
+    "name": "si-prv-third-party-disclosure",
+    "description": "Third-party disclosure. Use when a tool sends information elsewhere. Produces scoped disclosure decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-third-party-disclosure/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-10",
+    "name": "si-prv-privacy-safe-examples",
+    "description": "Privacy-safe examples. Use when documentation or tests use example records. Produces safe illustrative fixture with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-privacy-safe-examples/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-11",
+    "name": "si-prv-metadata-inspection",
+    "description": "Metadata inspection. Use when a file may contain hidden sensitive details. Produces metadata-reviewed artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-metadata-inspection/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-12",
+    "name": "si-prv-user-data-rights-routing",
+    "description": "User-data rights routing. Use when a user asks for access, correction, or restriction. Produces actionable rights-request guidance with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-user-data-rights-routing/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-13",
+    "name": "si-prv-privacy-impact-review",
+    "description": "Privacy impact review. Use when a new agent workflow may affect people. Produces privacy impact note with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-privacy-impact-review/SKILL.md"
+  },
+  {
+    "id": "SI-PRV-14",
+    "name": "si-prv-privacy-aware-observability",
+    "description": "Privacy-aware observability. Use when logs and evaluation traces contain user content. Produces controlled telemetry design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-prv-privacy-aware-observability/SKILL.md"
+  }
+]

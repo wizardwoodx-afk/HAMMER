@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-EVO-01",
+    "name": "si-evo-feedback-triage",
+    "description": "Feedback triage. Use when users or evaluators report poor behavior. Produces improvement backlog item with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-feedback-triage/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-02",
+    "name": "si-evo-failure-derived-learning",
+    "description": "Failure-derived learning. Use when a completed task reveals a recurring problem. Produces evidence-linked improvement proposal with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-failure-derived-learning/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-03",
+    "name": "si-evo-change-hypothesis",
+    "description": "Change hypothesis. Use when a skill revision is proposed. Produces falsifiable change hypothesis with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-change-hypothesis/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-04",
+    "name": "si-evo-immutable-baseline",
+    "description": "Immutable baseline. Use when self-improvement experiments begin. Produces recoverable baseline record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-immutable-baseline/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-05",
+    "name": "si-evo-sandboxed-candidate-revision",
+    "description": "Sandboxed candidate revision. Use when an agent suggests improved instructions. Produces contained candidate change with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-sandboxed-candidate-revision/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-06",
+    "name": "si-evo-external-validation",
+    "description": "External validation. Use when a candidate claims it improved. Produces independent validation evidence with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-external-validation/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-07",
+    "name": "si-evo-regression-gate-for-evolution",
+    "description": "Regression gate for evolution. Use when a candidate improves one metric. Produces promotion gate decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-regression-gate-for-evolution/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-08",
+    "name": "si-evo-human-approved-promotion",
+    "description": "Human-approved promotion. Use when a revision is ready for deployment. Produces approved release decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-human-approved-promotion/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-09",
+    "name": "si-evo-canary-deployment",
+    "description": "Canary deployment. Use when an approved change needs cautious rollout. Produces controlled rollout record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-canary-deployment/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-10",
+    "name": "si-evo-rollback-readiness",
+    "description": "Rollback readiness. Use when an improved version may fail. Produces rollback runbook with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-rollback-readiness/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-11",
+    "name": "si-evo-versioned-skill-lifecycle",
+    "description": "Versioned skill lifecycle. Use when skills evolve across releases. Produces versioned skill record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-versioned-skill-lifecycle/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-12",
+    "name": "si-evo-drift-detection",
+    "description": "Drift detection. Use when a deployed agent changes over time. Produces drift investigation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-drift-detection/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-13",
+    "name": "si-evo-skill-retirement",
+    "description": "Skill retirement. Use when a skill is redundant, risky, or obsolete. Produces deprecation decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-skill-retirement/SKILL.md"
+  },
+  {
+    "id": "SI-EVO-14",
+    "name": "si-evo-no-unsupported-self-upgrade",
+    "description": "No unsupported self-upgrade. Use when a request asks an agent to evolve itself. Produces truthful improvement scope with explicit boundaries and acceptance checks.",
+    "path": "skills/si-evo-no-unsupported-self-upgrade/SKILL.md"
+  }
+]

@@ -1,0 +1,1075 @@
+/* ============================================================================
+   SELFIMPULSE — Materials
+   ----------------------------------------------------------------------------
+   Three physical states, used everywhere: a key is raised and can be pressed,
+   a well is recessed and can be filled, a sheet lies on the page. Light comes
+   from above in every theme. light-dark() follows each theme's color-scheme,
+   so no theme needs its own copy of these shadows.
+
+   They live in the components layer: a utility class on the element wins.
+   ========================================================================= */
+:root {
+  /* height off the page. Each step is contact, then body, then air: the first
+     shadow is tight and dark, the last is wide and soft. */
+  --si-lift-1:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 5%)),
+    0 1px 2px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 28%));
+  --si-lift-2:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 85%), oklch(1 0 0 / 5%)),
+    0 1px 1px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 34%)),
+    0 4px 8px -3px light-dark(oklch(0 0 0 / 7%), oklch(0 0 0 / 34%)),
+    0 16px 28px -16px light-dark(oklch(0 0 0 / 16%), oklch(0 0 0 / 62%));
+  --si-lift-3:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 8%)),
+    0 1px 1px light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 38%)),
+    0 8px 14px -5px light-dark(oklch(0 0 0 / 9%), oklch(0 0 0 / 42%)),
+    0 30px 44px -22px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 74%));
+}
+
+@layer components {
+  .si-key {
+    border-radius: var(--shape-control);
+    background: linear-gradient(
+      180deg,
+      light-dark(oklch(1 0 0), color-mix(in oklab, var(--foreground) 9%, var(--card))),
+      light-dark(
+        color-mix(in oklab, var(--foreground) 2%, oklch(1 0 0)),
+        color-mix(in oklab, var(--foreground) 5%, var(--card))
+      )
+    );
+    box-shadow:
+      inset 0 1px 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 9%)),
+      0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+      0 1px 1px light-dark(oklch(0 0 0 / 7%), oklch(0 0 0 / 40%)),
+      0 3px 6px -2px light-dark(oklch(0 0 0 / 9%), oklch(0 0 0 / 45%));
+    transition:
+      filter 150ms var(--ease-snappy),
+      box-shadow 150ms var(--ease-snappy),
+      transform 150ms var(--ease-snappy);
+  }
+  .si-key:hover {
+    filter: brightness(1.04);
+  }
+  .si-key:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 2px light-dark(oklch(0 0 0 / 12%), oklch(0 0 0 / 45%)),
+      0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+
+  /* the one filled action on a screen */
+  .si-key-primary {
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 22%),
+      inset 0 -1px 0 oklch(0 0 0 / 14%),
+      0 1px 2px light-dark(oklch(0 0 0 / 16%), oklch(0 0 0 / 50%)),
+      0 4px 10px -4px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 60%));
+  }
+  .si-key-primary:active {
+    box-shadow: inset 0 2px 4px oklch(0 0 0 / 24%);
+  }
+
+  .si-well {
+    border-radius: var(--shape-control);
+    background: light-dark(oklch(0 0 0 / 4%), oklch(0 0 0 / 24%));
+    box-shadow:
+      inset 0 1px 2px light-dark(oklch(0 0 0 / 7%), oklch(0 0 0 / 40%)),
+      0 1px 0 light-dark(oklch(1 0 0 / 70%), oklch(1 0 0 / 4%));
+  }
+
+  /* the name on an empty Home, pressed into the surface, with the light
+     catching its lower edge */
+  /* an app's mark on a small raised key */
+  .si-logo-key {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(
+          180deg,
+          light-dark(oklch(1 0 0), color-mix(in oklab, var(--foreground) 13%, var(--card))),
+          light-dark(oklch(0.965 0 0), color-mix(in oklab, var(--foreground) 5%, var(--card)))
+        )
+        padding-box,
+      linear-gradient(
+          180deg,
+          light-dark(oklch(0 0 0 / 8%), oklch(1 0 0 / 24%)),
+          light-dark(oklch(0 0 0 / 14%), oklch(1 0 0 / 4%))
+        )
+        border-box;
+    box-shadow: var(--si-lift-1);
+  }
+
+  /* lit by the agent's own colour (--agent is set by the caller) */
+  .si-agent-wash {
+    background:
+      radial-gradient(
+        120% 160% at 0% 0%,
+        color-mix(in oklab, var(--agent) 20%, transparent),
+        transparent 72%
+      ),
+      color-mix(in oklab, var(--foreground) 3%, transparent);
+    box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 6%));
+  }
+
+  /* an agent's card: its colour glows from the corner its face sits in, and
+     the card rises under the pointer */
+  .si-agent-card {
+    position: relative;
+    transition: transform 220ms var(--ease-pillow);
+  }
+  /* the taller shadow is always there and only fades in: cheaper than
+     animating the shadow itself */
+  .si-agent-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--si-lift-3);
+    opacity: 0;
+    transition: opacity 220ms var(--ease-pillow);
+    pointer-events: none;
+  }
+  .si-agent-card:active {
+    transform: translateY(0) scale(0.992);
+  }
+  .si-agent-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      90% 120% at 0% 0%,
+      color-mix(in oklab, var(--agent) 22%, transparent),
+      transparent 68%
+    );
+    opacity: 0.6;
+    transition: opacity 220ms var(--ease-pillow);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .si-agent-card:hover {
+      transform: translateY(-2px);
+    }
+    .si-agent-card:hover::after {
+      opacity: 1;
+    }
+    .si-agent-card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* stepping into an agent: the panel arrives from the side it was opened
+     toward, and its contents follow a beat later */
+  .si-drill-in {
+    animation: si-drill-in 240ms var(--ease-pillow) both;
+  }
+}
+
+/* waiting shapes. Each is pressed in: the content that replaces it sits on
+   top. */
+@layer components {
+  .si-bone {
+    --bone: color-mix(in oklab, var(--foreground) 9%, transparent);
+    border-radius: 6px;
+    background: linear-gradient(100deg in oklch, color-mix(in oklch, var(--foreground) 13%, transparent), var(--bone) 70%);
+    box-shadow:
+      inset 0 1px 1px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 22%)),
+      0 1px 0 light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 4%));
+    /* only opacity moves, so a page of these costs the page nothing. Each
+       one is a step behind the last: the wait runs down the page as a wave */
+    animation: si-skeleton-light 1.5s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--wave, 0) * 110ms) infinite alternate;
+  }
+  .si-bone:nth-child(2) { --wave: 1; }
+  .si-bone:nth-child(3) { --wave: 2; }
+  .si-bone:nth-child(n + 4) { --wave: 3; }
+  :nth-child(2) > .si-bone { --wave: 2; }
+  :nth-child(3) > .si-bone { --wave: 4; }
+  :nth-child(4) > .si-bone { --wave: 6; }
+  :nth-child(5) > .si-bone { --wave: 8; }
+  :nth-child(n + 6) > .si-bone { --wave: 10; }
+}
+@keyframes si-skeleton-light {
+  to {
+    opacity: 0.38;
+  }
+}
+html[data-motion-mode="reduced"] .si-bone {
+  animation: none;
+  background: var(--bone);
+}
+
+/* rows and cards land one after another, the first ones only: a long list
+   must not make its last row wait */
+@layer components {
+  .si-cascade > * {
+    animation: si-land 320ms var(--ease-pillow) backwards;
+  }
+  .si-cascade > :nth-child(2) { animation-delay: 28ms; }
+  .si-cascade > :nth-child(3) { animation-delay: 56ms; }
+  .si-cascade > :nth-child(4) { animation-delay: 84ms; }
+  .si-cascade > :nth-child(5) { animation-delay: 112ms; }
+  .si-cascade > :nth-child(6) { animation-delay: 140ms; }
+  .si-cascade > :nth-child(n + 7) { animation-delay: 160ms; }
+}
+@keyframes si-land {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+html[data-motion-mode="reduced"] .si-cascade > * {
+  animation: none;
+}
+
+/* ----------------------------------------------------------------------------
+   The open place in the sidebar.
+   The row is not marked, it is joined to the page: it takes the page's own
+   colour, runs into its edge and rounds outward where the two meet, like a
+   divider in a folder. Its icon turns to a lit white key.
+   ------------------------------------------------------------------------- */
+@layer components {
+  .si-place {
+    isolation: isolate;
+    color: var(--foreground);
+    font-weight: 500;
+    --page: var(--background);
+    --run: 8px; /* from the row's right edge to the page */
+  }
+  .si-place::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--run)) 0 0;
+    border-radius: 10px 0 0 10px;
+    background: var(--page);
+    box-shadow:
+      inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 7%)),
+      inset 1px 0 0 light-dark(transparent, oklch(1 0 0 / 4%));
+    transform-origin: right;
+    animation: si-place-join 300ms var(--ease-pillow) backwards;
+  }
+  .si-place::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -8px;
+    bottom: -8px;
+    right: calc(-1 * var(--run));
+    width: 8px;
+    background:
+      radial-gradient(circle at 0 0, transparent 7.5px, var(--page) 8px) 0 0 / 8px 8px no-repeat,
+      radial-gradient(circle at 0 100%, transparent 7.5px, var(--page) 8px) 0 100% / 8px 8px no-repeat;
+    pointer-events: none;
+    animation: si-place-corner 300ms var(--ease-pillow) backwards;
+  }
+
+  /* 20px in a 16px slot, so the label does not move when it lights */
+  .si-lit {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-inline: -2px;
+    border-radius: 6px;
+    color: var(--primary-foreground);
+    background: linear-gradient(
+      180deg,
+      var(--primary),
+      color-mix(in oklab, var(--primary) 84%, var(--primary-foreground))
+    );
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 55%),
+      0 1px 2px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 55%)),
+      0 0 14px -1px light-dark(transparent, oklch(1 0 0 / 26%));
+    animation: si-lit-on 320ms var(--ease-pillow) backwards;
+  }
+}
+@keyframes si-place-join {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+}
+@keyframes si-place-corner {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes si-lit-on {
+  from {
+    opacity: 0.3;
+    transform: scale(0.72);
+  }
+}
+html[data-motion-mode="reduced"] .si-lit {
+  animation: none;
+}
+
+@keyframes si-home-light {
+  from { mask-position: 0% 0; }
+  to { mask-position: -162.5% 0; }
+}
+@keyframes si-drill-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+html[data-motion-mode="reduced"] .si-drill-in {
+  animation: none;
+}
+html[data-motion-mode="reduced"] .si-key {
+  transition: none;
+}
+html[data-motion-mode="reduced"] .si-place::before,
+html[data-motion-mode="reduced"] .si-place::after {
+  animation: none;
+}
+html[data-motion-mode="reduced"] .si-agent-card {
+  transition: none;
+  transform: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Movement with weight.
+   Two real springs, sampled from the damped-spring equation. `settle` arrives
+   and stops, for anything that travels; `pop` goes slightly past and returns,
+   for small things that answer a press.
+   ------------------------------------------------------------------------- */
+:root {
+  --spring-settle: linear(0, 0.043, 0.141, 0.259, 0.378, 0.489, 0.586, 0.669, 0.738, 0.794, 0.84, 0.876, 0.904, 0.926, 0.944, 0.957, 0.967, 0.975, 0.981, 0.986, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 0.999, 1);
+  --spring-pop: linear(0, 0.041, 0.145, 0.285, 0.438, 0.59, 0.728, 0.846, 0.941, 1.013, 1.062, 1.091, 1.105, 1.106, 1.099, 1.086, 1.07, 1.054, 1.038, 1.024, 1.012, 1.003, 0.996, 0.992, 0.99, 0.989, 0.989, 0.99, 0.991, 0.993, 0.995, 0.997, 0.998, 0.999, 1, 1.001, 1);
+}
+
+/* A menu forms out of the key that opened it: small and soft, then sharp. The
+   panels' own exit is quicker and stays as it is. */
+html:not([data-motion-mode="reduced"])
+  :is([data-slot="dropdown-menu-content"], [data-slot="popover-content"], [data-slot="select-content"], [data-slot="context-menu-content"])[data-state="open"] {
+  animation: si-form 420ms var(--spring-settle) both;
+}
+@keyframes si-form {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(0.88);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Words arrive out of focus and settle, each a beat after the last. */
+.si-word {
+  display: inline-block;
+  max-width: 100%;
+  animation: si-word-in 420ms var(--ease-pillow) backwards;
+}
+@keyframes si-word-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(3px);
+  }
+}
+
+/* The rim of a card near the pointer. See lib/motion/pointer-light.ts */
+.si-cascade .panel-surface {
+  position: relative;
+}
+.si-cascade .panel-surface::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--lx, 50%) var(--ly, 50%),
+    light-dark(oklch(0 0 0 / 42%), oklch(1 0 0 / 72%)),
+    light-dark(oklch(0 0 0 / 8%), oklch(1 0 0 / 14%)) 46%,
+    transparent 74%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-smooth);
+  pointer-events: none;
+}
+.si-cascade .panel-surface.si-near::before {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+/* Home's nine beads. Lit from the side the pointer is on. */
+.si-beads {
+  --bead: light-dark(oklch(0.86 0 0), oklch(0.4 0.002 200));
+  display: grid;
+  grid-template-columns: repeat(3, 20px);
+  gap: 16px;
+}
+.si-beads > span {
+  --up: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  will-change: transform;
+  background:
+    radial-gradient(
+      circle at var(--sx, 38%) var(--sy, 28%),
+      oklch(1 0 0 / calc(34% + var(--up) * 62%)),
+      oklch(1 0 0 / calc(var(--up) * 44%)) 38%,
+      transparent 72%
+    ),
+    radial-gradient(circle at 50% 118%, oklch(0 0 0 / 46%), transparent 62%),
+    var(--bead);
+  box-shadow:
+    inset 0 1px 0.5px oklch(1 0 0 / 14%),
+    0 calc(2px + var(--up) * 9px) calc(4px + var(--up) * 16px) light-dark(oklch(0 0 0 / 16%), oklch(0 0 0 / 60%)),
+    0 0 calc(var(--up) * 26px) light-dark(transparent, oklch(1 0 0 / calc(var(--up) * 24%)));
+}
+
+/* A finished reply signs itself: the tick is drawn, not switched on. */
+.si-tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: si-tick 380ms var(--ease-pillow) 60ms backwards;
+}
+@keyframes si-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+html[data-motion-mode="reduced"] :is(.si-word, .si-tick path) {
+  animation: none;
+}
+
+/* The typing cursor sits after the last word, not on a line of its own. */
+[data-turn-answer]:has(> [data-streaming-caret]) > div:first-child {
+  display: contents;
+}
+
+/* ============================================================================
+   Round four · the context map, its chart and its rows
+   ----------------------------------------------------------------------------
+   Every part carries its category's colour in --cat and, while a category is
+   in hand, a stance: `lit` for the one in hand, `back` for the rest. Colour
+   is the only thing that moves, so sweeping the pointer across costs nothing.
+   ========================================================================= */
+@layer components {
+.si-map-tile {
+  position: absolute;
+  padding: 1.5px;
+  outline: none;
+  transition:
+    left 420ms var(--ease-glide),
+    top 420ms var(--ease-glide),
+    width 420ms var(--ease-glide),
+    height 420ms var(--ease-glide),
+    opacity 140ms ease-out;
+}
+.si-map-face {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: var(--t-12);
+  color: var(--foreground);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--cat) 20%, transparent),
+      color-mix(in oklab, var(--cat) 11%, transparent)
+    ),
+    color-mix(in oklab, var(--foreground) 3%, var(--card));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--cat) 26%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--cat) 12%, transparent);
+  transition:
+    box-shadow 140ms ease-out,
+    filter 140ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-map-tile[data-bare] {
+  padding: 1px;
+}
+.si-map-tile[data-bare] .si-map-face {
+  padding: 0;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--cat) 46%, var(--card));
+}
+.si-map-tile:active .si-map-face {
+  transform: scale(0.985);
+}
+.si-map-tile[data-stance="lit"] .si-map-face,
+.si-map-tile:focus-visible .si-map-face {
+  filter: brightness(1.22);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--cat) 60%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--cat) 55%, transparent);
+}
+.si-map-tile[data-stance="back"] {
+  opacity: 0.42;
+}
+
+.si-segment {
+  height: 100%;
+  min-width: 2px;
+  background: var(--cat);
+  cursor: pointer;
+  transition:
+    width 420ms var(--ease-glide),
+    opacity 140ms ease-out,
+    background-color 140ms ease-out;
+}
+.si-segment:first-child {
+  border-radius: 99px 0 0 99px;
+}
+.si-segment[data-stance="lit"] {
+  background: var(--foreground);
+}
+.si-segment[data-stance="back"] {
+  opacity: 0.35;
+}
+
+.si-chart {
+  background:
+    radial-gradient(color-mix(in oklab, var(--foreground) 9%, transparent) 0.6px, transparent 0.7px)
+      0 0 / 6px 6px,
+    color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-bar {
+  outline: none;
+}
+.si-bar-fill {
+  display: block;
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--cat, var(--muted-foreground));
+  transform-origin: bottom;
+  transition:
+    height 320ms var(--ease-glide),
+    background-color 140ms ease-out,
+    opacity 140ms ease-out;
+  animation: si-bar-up 360ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+/* the first bar is mostly what was there before anyone spoke */
+.si-bar-setup {
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+.si-bar[data-stance="lit"] .si-bar-fill {
+  background: var(--foreground);
+}
+.si-bar[data-stance="back"] .si-bar-fill {
+  opacity: 0.3;
+}
+@keyframes si-bar-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.si-rows {
+  overflow: hidden;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-row {
+  position: relative;
+  transition:
+    background-color 140ms ease-out,
+    opacity 140ms ease-out;
+}
+.si-row + .si-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 10px auto 34px;
+  height: 1px;
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-row[data-stance="lit"] {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-row[data-stance="back"]:not([data-open]) {
+  opacity: 0.55;
+}
+
+/* a drawer: its height follows its content, so it never needs measuring */
+.si-unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms ease-out;
+}
+.si-unfold[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.si-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  max-width: 260px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: var(--t-11);
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    0 8px 24px -8px var(--elev-shade);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 110ms ease-out;
+}
+.si-tip[data-on] {
+  opacity: 1;
+}
+
+/* what the last reading added: said once, then gone */
+.si-grew {
+  animation: si-grew 1900ms ease-out both;
+}
+@keyframes si-grew {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  14%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+}
+
+/* ============================================================================
+   Round four · making an agent
+   ========================================================================= */
+@layer components {
+/* the light it stands in is its own colour, thrown on the wall behind */
+.si-stage::before {
+  content: "";
+  position: absolute;
+  inset: -8% 4% 0;
+  z-index: -1;
+  background: radial-gradient(
+    46% 52% at 50% 46%,
+    color-mix(in oklab, var(--agent) 26%, transparent),
+    transparent
+  );
+  transition: background 300ms var(--ease-smooth);
+}
+/* a new colour or body lands with a small hop, squashing as it does */
+.si-hop {
+  transform-origin: 50% 92%;
+  animation: si-hop 420ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes si-hop {
+  0% {
+    transform: scale(1.05, 0.93);
+  }
+  38% {
+    transform: translateY(-7px) scale(0.98, 1.03);
+  }
+  72% {
+    transform: scale(1.02, 0.985);
+  }
+}
+
+/* a ball of dyed wool */
+.si-pigment {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 24%, oklch(1 0 0 / 38%), transparent 46%),
+    radial-gradient(circle at 50% 108%, oklch(0 0 0 / 40%), transparent 62%),
+    var(--pigment);
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-pigment[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 5px var(--pigment);
+}
+.si-pigment:active {
+  transform: scale(0.92);
+}
+
+.si-body-choice {
+  position: relative;
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  transition:
+    background-color 160ms ease-out,
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-body-choice > * {
+  opacity: 0.62;
+  transform: scale(0.86);
+  transition:
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms ease-out;
+}
+.si-body-choice[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--agent) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--agent) 34%, transparent);
+}
+.si-body-choice[aria-pressed="true"] > *,
+.si-body-choice:focus-visible > * {
+  opacity: 1;
+  transform: none;
+}
+.si-body-choice:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-pigment:hover {
+    transform: scale(1.12);
+  }
+  .si-body-choice:hover > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* one sheet of paper with rules on it, instead of a stack of boxes */
+.si-sheet {
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--foreground) 3.5%, var(--card));
+  box-shadow: var(--si-lift-1), inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-sheet-row {
+  position: relative;
+  padding: 12px 16px;
+}
+.si-sheet-row + .si-sheet-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto;
+  height: 1px;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-sheet-row:focus-within {
+  background: color-mix(in oklab, var(--foreground) 2.5%, transparent);
+}
+
+.si-door {
+  display: block;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 13px 15px;
+  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+  transition:
+    background-color 160ms ease-out,
+    box-shadow 160ms ease-out;
+}
+.si-door:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-door[data-on] {
+  background: color-mix(in oklab, var(--foreground) 7%, var(--card));
+  box-shadow:
+    var(--si-lift-2),
+    inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 60%, transparent);
+}
+.si-door:has(:focus-visible) {
+  outline: 3px solid color-mix(in oklab, var(--ring) 35%, transparent);
+}
+.si-door-mark {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--background);
+  background: var(--foreground);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 140ms ease-out,
+    transform 260ms var(--ease-pillow);
+}
+.si-door-mark[data-on] {
+  opacity: 1;
+  transform: none;
+}
+}
+html[data-motion-mode="reduced"]
+  :is(
+    .si-map-tile, .si-map-face, .si-segment, .si-bar-fill, .si-unfold, .si-grew, .si-hop,
+    .si-pigment, .si-body-choice, .si-body-choice > *, .si-door-mark
+  ) {
+  animation: none;
+  transition: none;
+}
+
+/* ============================================================================
+   Round four · the chat's frame: side button, field, floating lists
+   ========================================================================= */
+
+/* the leaf inside the "open beside" glyph slides in from the right edge: a
+   small preview of what the button does */
+.si-beside-leaf {
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: scaleX(0.55);
+  transition:
+    transform 220ms var(--ease-pillow),
+    opacity 160ms ease-out;
+}
+.si-beside[data-shown] .si-beside-leaf,
+.si-beside[data-state="open"] .si-beside-leaf {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-beside:hover .si-beside-leaf {
+    opacity: 0.8;
+    transform: scaleX(1);
+  }
+}
+
+/* the message field: lit from above, sitting slightly in the page. Focus lifts
+   it by one step of shadow, never by a ring */
+.si-field {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent),
+    0 1px 2px -1px var(--elev-shade),
+    0 14px 32px -24px var(--elev-shade);
+}
+.si-field:focus-within {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 2px 4px -2px var(--elev-shade),
+    0 22px 44px -26px var(--elev-shade);
+}
+
+/* a list or card that floats over the page */
+.si-sheet-float {
+  border: 1px solid color-mix(in oklch, var(--border) 85%, transparent);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent),
+    0 2px 6px -2px var(--elev-shade),
+    0 28px 60px -28px var(--elev-shade);
+}
+
+/* the model card travels to its row instead of jumping there */
+@media (min-width: 640px) {
+  .si-follow-card {
+    transform: translateY(var(--card-y, 0));
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+.si-pop-in {
+  animation: si-pop-in 180ms var(--ease-pillow) both;
+}
+@keyframes si-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+html[data-motion-mode="reduced"] :is(.si-beside-leaf, .si-follow-card) {
+  transition: none;
+}
+html[data-motion-mode="reduced"] .si-pop-in {
+  animation: none;
+}
+
+/* ============================================================================
+   Round four · the sidebar's agents
+   ========================================================================= */
+
+.si-view-glyph rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: x 200ms var(--ease-glide), width 200ms var(--ease-glide), opacity 140ms ease-out;
+}
+/* two become long lines, their neighbours step aside */
+.si-view-glyph[data-next="list"] rect:nth-child(odd) {
+  width: 12px;
+}
+.si-view-glyph[data-next="list"] rect:nth-child(even) {
+  opacity: 0;
+}
+
+.si-roster-tile {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-radius: 14px;
+  padding: 12px 6px 9px;
+  outline: none;
+  transition:
+    background-color 150ms ease-out,
+    transform 120ms ease-out;
+}
+.si-roster-tile:active {
+  transform: scale(0.97);
+}
+.si-roster-tile[aria-current] {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  box-shadow: inset 0 1px 0 light-dark(transparent, oklch(1 0 0 / 6%));
+}
+.si-roster-tile:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-roster-tile:hover {
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  }
+}
+
+html[data-motion-mode="reduced"] :is(.si-view-glyph rect, .si-roster-tile) {
+  transition: none;
+}
+
+/* ============================================================================
+   Round four · the agents: tiles, rows, an agent's room
+   ========================================================================= */
+
+.si-person-tile {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: 20px;
+  padding: 26px 14px 18px;
+  background:
+    radial-gradient(70% 55% at 50% 30%, color-mix(in oklab, var(--agent) 13%, transparent), transparent 75%),
+    color-mix(in oklab, var(--foreground) 3%, transparent);
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 70%), oklch(1 0 0 / 5%)),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition:
+    box-shadow 220ms ease-out,
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-person-tile:active {
+  transform: scale(0.985);
+}
+.si-person-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  padding: 9px 10px;
+  text-align: left;
+  transition: background-color 150ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .si-person-tile:not(:active) {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 light-dark(oklch(1 0 0 / 80%), oklch(1 0 0 / 9%)),
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+      0 22px 36px -26px var(--elev-shade);
+  }
+  .group:hover > .si-person-row {
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  }
+}
+
+/* the light an agent brings into its room: its own colour, from behind it */
+.si-room-head {
+  position: relative;
+}
+.si-room-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -90px;
+  top: -70px;
+  width: 420px;
+  height: 260px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--agent) 15%, transparent), transparent);
+}
+
+.si-chat-list {
+  margin-inline: 0;
+}
+.si-chat-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  border-radius: 12px;
+  padding: 9px 12px;
+  text-align: left;
+  transition: background-color 150ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-chat-row:hover {
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  }
+}
+
+/* the settings arrive from their own side */
+@media (min-width: 1280px) {
+  .si-room-side {
+    animation: si-room-side 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+@keyframes si-room-side {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+html[data-motion-mode="reduced"] .si-room-side {
+  animation: none;
+}
+html[data-motion-mode="reduced"] :is(.si-person-tile, .si-person-row, .si-chat-row) {
+  transition: none;
+}
+html[data-motion-mode="reduced"] .group:hover > .si-person-tile {
+  transform: none;
+}

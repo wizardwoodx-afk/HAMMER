@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="canvas" cx="50%" cy="38%" r="78%">
+      <stop offset="0%" stop-color="#2b1933"/>
+      <stop offset="55%" stop-color="#1c1124"/>
+      <stop offset="100%" stop-color="#120a18"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#e8a06a" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#e8a06a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#e8a06a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e3c2"/>
+      <stop offset="45%" stop-color="#d9b98a"/>
+      <stop offset="100%" stop-color="#b08c5e"/>
+    </linearGradient>
+    <!-- userSpaceOnUse: a vertical stem has a degenerate objectBoundingBox,
+         which would leave the impulse unpainted. -->
+    <linearGradient id="seed" gradientUnits="userSpaceOnUse" x1="256" y1="92" x2="256" y2="318">
+      <stop offset="0%" stop-color="#ffedcb"/>
+      <stop offset="100%" stop-color="#d9a35f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- canvas: deep plum-black squircle, warm under-glow -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#canvas)"/>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#glow)"/>
+  <rect x="8.75" y="8.75" width="494.5" height="494.5" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+
+  <!-- outer ring: four arcs, gates at the cardinals (C=992.8, period 248.2) -->
+  <circle cx="256" cy="256" r="158" fill="none" stroke="url(#stone)" stroke-width="15" stroke-linecap="round"
+    stroke-dasharray="214.2 34" transform="rotate(186.2 256 256)"/>
+
+  <!-- middle ring: gates at the diagonals (C=728.8, period 182.2) -->
+  <circle cx="256" cy="256" r="116" fill="none" stroke="url(#stone)" stroke-width="11" stroke-linecap="round" opacity="0.85"
+    stroke-dasharray="156.2 26" transform="rotate(231.4 256 256)"/>
+
+  <!-- inner ring: one gate at the top, where the impulse breaks out (C=490.1) -->
+  <circle cx="256" cy="256" r="78" fill="none" stroke="url(#stone)" stroke-width="9" stroke-linecap="round" opacity="0.74"
+    stroke-dasharray="452.1 38" transform="rotate(284 256 256)"/>
+
+  <!-- the impulse stem: from the seed up through the top gate -->
+  <line x1="256" y1="256" x2="256" y2="96" stroke="url(#seed)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- the seed: a cut diamond at the heart -->
+  <path d="M256 196 L298 256 L256 316 L214 256 Z" fill="url(#seed)"/>
+  <path d="M256 196 L298 256 L256 256 Z" fill="#fff4dd" opacity="0.55"/>
+  <circle cx="256" cy="256" r="11" fill="#2b1933"/>
+  <circle cx="256" cy="256" r="5.5" fill="#ffe9c4"/>
+
+  <!-- sparks resting in the outer gates -->
+  <g fill="url(#seed)">
+    <circle cx="256" cy="98" r="6"/>
+    <circle cx="414" cy="256" r="6"/>
+    <circle cx="256" cy="414" r="6"/>
+    <circle cx="98" cy="256" r="6"/>
+  </g>
+</svg>

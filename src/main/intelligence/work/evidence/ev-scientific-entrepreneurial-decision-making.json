@@ -1,0 +1,29 @@
+{
+  "kind": "evidence",
+  "id": "ev-scientific-entrepreneurial-decision-making",
+  "version": 1,
+  "source": {
+    "title": "A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial",
+    "authors": ["Arnaldo Camuffo", "Alessandro Cordova", "Alfonso Gambardella", "Chiara Spina"],
+    "year": 2020,
+    "doi": "10.1287/mnsc.2018.3249",
+    "url": "https://doi.org/10.1287/mnsc.2018.3249",
+    "licence": "Publisher/DOI landing page; verify full-text licence",
+    "publicationStatus": "unknown"
+  },
+  "design": "Randomized controlled trial involving 116 Italian startups, followed over approximately one year.",
+  "population": "Italian startups participating in the trial",
+  "sampleSize": 116,
+  "findings": "Not yet extracted. The corpus row identifies a randomized trial comparing a scientific, hypothesis-driven approach to entrepreneurial decision making with intuition-based training. No effect estimate is recorded in this repository, so no specific result is claimed here.",
+  "effectSizes": [],
+  "limitations": [
+    "Specific population and trial duration; the corpus warns this is not a universal guarantee of startup success.",
+    "The workbook selection tier (S) is a selection priority, not evidence strength.",
+    "Bibliographic metadata comes from the corpus row; the full text was not reviewed and no effect size was extracted."
+  ],
+  "replication": "unknown",
+  "extractedSummary": "Randomized trial with 116 Italian startups over about one year, testing a scientific, hypothesis-driven approach to entrepreneurial decisions. The corpus suggests stating hypotheses, predictions, tests, evidence thresholds and pivot conditions; those are author suggestions for agent use, not extracted findings.",
+  "strength": "weak",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

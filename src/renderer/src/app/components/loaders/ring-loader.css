@@ -1,0 +1,39 @@
+/* SelfImpulse motion system. All rights reserved. */
+
+[data-component="ring-loader"] {
+  --_duration: 900ms;
+  display: block;
+  flex-shrink: 0;
+  color: currentColor;
+  animation: ring-loader-spin var(--_duration) linear infinite;
+  transform-origin: center;
+}
+
+[data-component="ring-loader"] [data-slot="ring-loader-background"] {
+  stroke: currentColor;
+  opacity: 0.2;
+}
+
+[data-component="ring-loader"] [data-slot="ring-loader-progress"] {
+  stroke: currentColor;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Offscreen or hidden rings pause; the phase re-pins when they come back. */
+[data-component="ring-loader"][data-offscreen] {
+  animation-play-state: paused;
+}
+
+/* Reduced motion slows the ring instead of freezing it: it is the only sign
+   that work is in flight. */
+html[data-motion-mode='reduced'] [data-component="ring-loader"] {
+  --_duration: 2400ms;
+}
+
+@keyframes ring-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
