@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p14-effective-learning-techniques",
+  "version": 1,
+  "source": {
+    "title": "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology",
+    "authors": ["John Dunlosky", "Katherine A. Rawson", "Elizabeth J. Marsh", "Mitchell J. Nathan", "Daniel T. Willingham"],
+    "year": 2013,
+    "doi": "10.1111/j.1539-6053.2013.01007.x",
+    "url": "https://doi.org/10.1111/j.1539-6053.2013.01007.x",
+    "licence": "Publisher/DOI landing page; verify full-text licence"
+  },
+  "design": "Evidence review evaluating ten learning techniques and rating their generalizability and utility.",
+  "population": "Student learning in cognitive and educational psychology studies.",
+  "findings": "Evaluates ten common learning techniques on utility and generalizability; practice that requires retrieving and spacing material is rated more promising than passive rereading.",
+  "effectSizes": [],
+  "limitations": ["Originally evaluates student learning; adapt to adult, workplace and domain-specific contexts."],
+  "replication": "unknown",
+  "extractedSummary": "A comparative evidence review of ten learning techniques: retrieval and distributed practice are recommended over passive rereading.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

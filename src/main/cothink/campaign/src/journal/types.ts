@@ -1,0 +1,2 @@
+export interface CampaignCheckpoint { readonly id: string; readonly stepId: string; readonly at: number; readonly stateHash: string; readonly resumeNote: string; }
+export interface JournalRow { readonly campaignId: string; readonly lastCheckAt: number; readonly nextExpectedAt: number; readonly deadlineAt: number; readonly currentStep: string; readonly checkpointRef: string; readonly note: string; }

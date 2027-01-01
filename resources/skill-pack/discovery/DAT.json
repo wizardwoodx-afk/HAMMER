@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-DAT-01",
+    "name": "si-dat-data-provenance",
+    "description": "Data provenance. Use when a dataset enters a workflow. Produces provenance record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-data-provenance/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-02",
+    "name": "si-dat-schema-profiling",
+    "description": "Schema profiling. Use when a dataset is unfamiliar. Produces dataset profile with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-schema-profiling/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-03",
+    "name": "si-dat-missing-data-handling",
+    "description": "Missing-data handling. Use when values are absent. Produces missing-data policy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-missing-data-handling/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-04",
+    "name": "si-dat-deduplication",
+    "description": "Deduplication. Use when records may repeat. Produces deduplicated data and rules with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-deduplication/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-05",
+    "name": "si-dat-join-integrity",
+    "description": "Join integrity. Use when datasets must be combined. Produces validated joined dataset with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-join-integrity/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-06",
+    "name": "si-dat-metric-definition",
+    "description": "Metric definition. Use when a report uses KPIs. Produces metric specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-metric-definition/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-07",
+    "name": "si-dat-aggregation-integrity",
+    "description": "Aggregation integrity. Use when data is summarized. Produces defensible aggregate with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-aggregation-integrity/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-08",
+    "name": "si-dat-outlier-review",
+    "description": "Outlier review. Use when extreme observations influence results. Produces outlier disposition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-outlier-review/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-09",
+    "name": "si-dat-statistical-uncertainty",
+    "description": "Statistical uncertainty. Use when results come from variable or sampled data. Produces qualified statistical result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-statistical-uncertainty/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-10",
+    "name": "si-dat-visualization-choice",
+    "description": "Visualization choice. Use when data needs a chart. Produces truthful informative visualization with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-visualization-choice/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-11",
+    "name": "si-dat-reproducible-transformation",
+    "description": "Reproducible transformation. Use when analysis modifies source data. Produces reproducible analysis pipeline with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-reproducible-transformation/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-12",
+    "name": "si-dat-scenario-versus-forecast",
+    "description": "Scenario versus forecast. Use when a user asks what might happen. Produces clearly labelled projection with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-scenario-versus-forecast/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-13",
+    "name": "si-dat-analytical-claim-audit",
+    "description": "Analytical claim audit. Use when a report draws conclusions from data. Produces analysis-grounded narrative with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-analytical-claim-audit/SKILL.md"
+  },
+  {
+    "id": "SI-DAT-14",
+    "name": "si-dat-data-handoff",
+    "description": "Data handoff. Use when a dataset or analysis is delivered. Produces documented analytical deliverable with explicit boundaries and acceptance checks.",
+    "path": "skills/si-dat-data-handoff/SKILL.md"
+  }
+]

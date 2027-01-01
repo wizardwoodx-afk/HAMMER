@@ -1,0 +1,147 @@
+/* TextShimmer — a light window crosses the word while it works.
+ *
+ * Per-character step 45ms, sweep duration 1200ms linear, base<->shimmer
+ * crossfade 220ms
+ * ease-out, window spread 5.2ch. The window and the text inside it counter-
+ * translate by the same amount, so the text stays put while light travels —
+ * transforms only, no animated background repaint.
+ */
+
+.text-shimmer {
+  --ts-step: 45ms;
+  --ts-duration: 1200ms;
+  --ts-swap: 220ms;
+  --ts-spread: 5.2ch;
+  --ts-gutter: calc(var(--ts-spread) + 1ch);
+  /* alpha-mask ink: any fully opaque colour works inside a mask gradient;
+     a local token keeps raw colour literals out of the source */
+  --ts-mask-ink: black;
+
+  display: inline-flex;
+  align-items: baseline;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.text-shimmer .ts-char {
+  display: inline-grid;
+  white-space: pre;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.text-shimmer .ts-base,
+.text-shimmer .ts-shimmer {
+  grid-area: 1 / 1;
+  white-space: pre;
+  transition: opacity var(--ts-swap) ease-out;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.text-shimmer .ts-base {
+  color: inherit;
+  opacity: 1;
+}
+
+/* Clipped to its box so the sweep's travel never adds overflow. */
+.text-shimmer .ts-shimmer {
+  position: relative;
+  overflow: clip;
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  opacity: 0;
+}
+
+.text-shimmer[data-active="true"] .ts-shimmer {
+  opacity: 1;
+}
+
+.text-shimmer[data-active="true"] .ts-base {
+  opacity: 0;
+}
+
+.text-shimmer .ts-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--ts-spread));
+  right: calc(-1 * var(--ts-spread));
+  display: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent calc(50% - var(--ts-spread)),
+    var(--ts-mask-ink) 50%,
+    transparent calc(50% + var(--ts-spread))
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(50% - var(--ts-spread)),
+    var(--ts-mask-ink) 50%,
+    transparent calc(50% + var(--ts-spread))
+  );
+}
+
+.text-shimmer .ts-sweep-text {
+  display: block;
+  margin-left: var(--ts-spread);
+  margin-right: var(--ts-spread);
+  white-space: pre;
+  color: currentColor;
+}
+
+.text-shimmer .ts-shimmer[data-run="true"] > .ts-sweep {
+  display: block;
+}
+
+.text-shimmer .ts-shimmer[data-run="true"] :is(.ts-sweep, .ts-sweep-text) {
+  animation-duration: var(--ts-duration);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--ts-step) * var(--ts-index, 0) * -1);
+}
+
+.text-shimmer .ts-shimmer[data-run="true"] .ts-sweep {
+  animation-name: text-shimmer-window;
+}
+
+.text-shimmer .ts-shimmer[data-run="true"] .ts-sweep-text {
+  animation-name: text-shimmer-text;
+}
+
+@keyframes text-shimmer-window {
+  0% {
+    translate: calc(-50% + var(--ts-spread) - var(--ts-gutter)) 0;
+  }
+  100% {
+    translate: calc(50% - var(--ts-spread) + var(--ts-gutter)) 0;
+  }
+}
+
+@keyframes text-shimmer-text {
+  0% {
+    translate: calc(50% + var(--ts-gutter)) 0;
+  }
+  100% {
+    translate: calc(-50% - var(--ts-gutter)) 0;
+  }
+}
+
+/* Reduced motion slows the sweep instead of freezing the shimmer flat:
+   a frozen "working…"" reads as hung, which is worse than a slow sweep. */
+
+  html[data-motion-mode='reduced'] .text-shimmer {
+    --ts-duration: 2600ms;
+    --ts-swap: 120ms;
+  }
+
+
+html[data-motion-mode='reduced'] .text-shimmer {
+  --ts-duration: 2600ms !important;
+  --ts-swap: 120ms !important;
+}

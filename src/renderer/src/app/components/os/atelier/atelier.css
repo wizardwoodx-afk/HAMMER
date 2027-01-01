@@ -1,0 +1,11 @@
+/* ============================================================================
+   ATELIER — round seventeen, the beast layer, in four files:
+     depth.css      the 3D material law (shadows, bevels, light)
+     motion.css     the choreography law (arrivals, cascades, presses)
+     components.css the component surfaces (tilt, dock, orbit, bars)
+     this file      the order they load in — depth under motion under parts
+   React lives beside them: motion.tsx · data-viz.tsx · quick-dock.tsx
+   ========================================================================= */
+@import "./depth.css";
+@import "./motion.css";
+@import "./components.css";

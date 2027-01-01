@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-ENG-01",
+    "name": "si-eng-repository-orientation",
+    "description": "Repository orientation. Use when a coding task begins. Produces grounded change plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-repository-orientation/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-02",
+    "name": "si-eng-minimal-patch-design",
+    "description": "Minimal patch design. Use when a code change is required. Produces focused patch plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-minimal-patch-design/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-03",
+    "name": "si-eng-contract-first-apis",
+    "description": "Contract-first APIs. Use when an endpoint or tool interface is designed. Produces explicit interface contract with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-contract-first-apis/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-04",
+    "name": "si-eng-input-validation-code",
+    "description": "Input validation code. Use when software accepts external values. Produces validated input path with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-input-validation-code/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-05",
+    "name": "si-eng-test-design",
+    "description": "Test design. Use when a change needs verification. Produces relevant test suite with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-test-design/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-06",
+    "name": "si-eng-debugging-discipline",
+    "description": "Debugging discipline. Use when a defect is reported. Produces evidence-led bug repair with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-debugging-discipline/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-07",
+    "name": "si-eng-dependency-selection",
+    "description": "Dependency selection. Use when a task may add a package. Produces justified dependency choice with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-dependency-selection/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-08",
+    "name": "si-eng-refactoring-safety",
+    "description": "Refactoring safety. Use when code structure needs improvement. Produces behavior-preserving refactor with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-refactoring-safety/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-09",
+    "name": "si-eng-migration-planning",
+    "description": "Migration planning. Use when stored data or interfaces must change. Produces migration runbook with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-migration-planning/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-10",
+    "name": "si-eng-concurrency-correctness",
+    "description": "Concurrency correctness. Use when several operations share state. Produces concurrency-safe design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-concurrency-correctness/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-11",
+    "name": "si-eng-maintainable-code-structure",
+    "description": "Maintainable code structure. Use when generated code is difficult to own. Produces maintainable implementation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-maintainable-code-structure/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-12",
+    "name": "si-eng-secure-code-review",
+    "description": "Secure code review. Use when a patch crosses trust boundaries. Produces security-focused review findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-secure-code-review/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-13",
+    "name": "si-eng-executable-verification",
+    "description": "Executable verification. Use when code is ready for handoff. Produces verification record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-executable-verification/SKILL.md"
+  },
+  {
+    "id": "SI-ENG-14",
+    "name": "si-eng-engineering-handoff",
+    "description": "Engineering handoff. Use when implementation is complete or blocked. Produces useful code handoff with explicit boundaries and acceptance checks.",
+    "path": "skills/si-eng-engineering-handoff/SKILL.md"
+  }
+]

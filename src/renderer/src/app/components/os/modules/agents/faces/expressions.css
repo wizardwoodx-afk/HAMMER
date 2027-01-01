@@ -1,0 +1,319 @@
+/* ============================================================================
+   FACES - live expression states & 60fps GPU-only motion
+   ----------------------------------------------------------------------------
+   Every animation and transition uses compositor-only properties (transform,
+   translate, rotate, scale, opacity). No layout thrash, no filter animation,
+   no cartoon bounce. Each avatar reads per-seed --blink-dur / --blink-delay
+   and --breath-dur / --breath-delay so crowds never blink in lockstep.
+   Both OS `prefers-reduced-motion: reduce` and `html[data-motion-mode="reduced"]`
+   freeze all motion and tracking while preserving static expressive geometry.
+   ========================================================================= */
+
+/* — base face wrapper: expression head posture + subtle resting breath — */
+[data-avatar-face] {
+  transform-origin: 50% 80%;
+  will-change: transform;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+[data-avatar-face] [data-eyes] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: var(--expr-eye-transform, none);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+[data-avatar-face] [data-brows] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+/* Override fixed blink with smooth per-seed irregular cycles (large or explicit preview only —
+   avoids flickering tiny 18px-24px inline avatars inside pills, menus, and headers). */
+.agent-avatar-large [data-avatar-face] [data-eyes],
+[data-avatar-face][data-expression-explicit] [data-eyes] {
+  animation: si-avatar-blink var(--blink-dur, 5.7s) linear var(--blink-delay, 0s) infinite;
+}
+.agent-avatar-large [data-avatar-face][data-blink="double"] [data-eyes],
+[data-avatar-face][data-expression-explicit][data-blink="double"] [data-eyes] {
+  animation: si-avatar-blink-double var(--blink-dur, 6.9s) linear var(--blink-delay, 0s) infinite;
+}
+
+/* Never blink closed/smiling arcs */
+.agent-avatar-large [data-avatar-face][data-expression="happy"] [data-eyes],
+[data-avatar-face][data-expression="happy"] [data-eyes],
+.agent-avatar-large [data-avatar-face][data-expression="sleeping"] [data-eyes],
+[data-avatar-face][data-expression="sleeping"] [data-eyes] {
+  animation: none;
+}
+
+/* Keep expression eyes and tracked pupils steady on hover (block agents.css hover jerk) */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .agent-avatar-large [data-avatar-face][data-gaze-track] [data-eyes],
+  .agent-avatar-large:hover [data-avatar-face][data-gaze-track] [data-eyes],
+  .group:hover .agent-avatar-large [data-avatar-face][data-expression]:not([data-expression="idle"]) [data-eyes],
+  .agent-avatar-large:hover [data-avatar-face][data-expression]:not([data-expression="idle"]) [data-eyes] {
+    transform: var(--expr-eye-transform, none);
+  }
+}
+
+/* — blink keyframes (standalone GPU `scale`, never clashes with `transform`) — */
+@keyframes si-avatar-blink {
+  0%,
+  95.8%,
+  100% {
+    scale: 1 1;
+  }
+  97.6% {
+    scale: 1 0.08;
+  }
+  99.2% {
+    scale: 1 1;
+  }
+}
+
+@keyframes si-avatar-blink-double {
+  0%,
+  91.6%,
+  95.2%,
+  100% {
+    scale: 1 1;
+  }
+  93.2% {
+    scale: 1 0.08;
+  }
+  96.8% {
+    scale: 1 0.08;
+  }
+  98.6% {
+    scale: 1 1;
+  }
+}
+
+/* — subtle breath & rhythm keyframes (standalone `scale` & `translate`) — */
+@keyframes si-expr-breath-calm {
+  0%,
+  100% {
+    scale: 1 1;
+    translate: 0 0;
+  }
+  50% {
+    scale: 1.012 1.018;
+    translate: 0 -0.6px;
+  }
+}
+
+@keyframes si-expr-breath-working {
+  0%,
+  100% {
+    scale: 1 1;
+    translate: 0 0;
+  }
+  50% {
+    scale: 1.016 1.022;
+    translate: 0 -0.9px;
+  }
+}
+
+@keyframes si-expr-exhale {
+  0%,
+  100% {
+    scale: 1 0.992;
+    translate: 0 0.8px;
+    opacity: 0.9;
+  }
+  42% {
+    scale: 1.016 1.012;
+    translate: 0 -0.3px;
+    opacity: 0.96;
+  }
+}
+
+@keyframes si-expr-happy-settle {
+  0% {
+    scale: 0.99 1.015;
+    translate: 0 -2px;
+  }
+  60% {
+    scale: 1.01 0.995;
+    translate: 0 0.4px;
+  }
+  100% {
+    scale: 1 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes si-expr-thinking-gaze {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  18%,
+  40% {
+    translate: 1.5px -1.8px;
+  }
+  62%,
+  80% {
+    translate: -1.1px -1.5px;
+  }
+}
+
+@keyframes si-expr-brow-curious {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.7px;
+  }
+}
+
+/* — expression state mappings — */
+
+/* IDLE: calm blink + subtle resting breath on larger avatars */
+.agent-avatar-large [data-avatar-face][data-expression="idle"] {
+  animation: si-expr-breath-calm var(--breath-dur, 4.8s) ease-in-out var(--breath-delay, 0s) infinite;
+}
+
+/* LISTENING: wide attentive eyes, slight forward head tilt */
+[data-avatar-face][data-expression="listening"] {
+  --expr-eye-transform: scale(1.07, 1.12);
+  transform: rotate(-1.8deg) translateY(-0.8px);
+}
+.agent-avatar-large [data-avatar-face][data-expression="listening"],
+[data-avatar-face][data-expression="listening"][data-expression-explicit] {
+  animation: si-expr-breath-calm var(--breath-dur, 4.4s) ease-in-out var(--breath-delay, 0s) infinite;
+}
+
+/* THINKING: upward-diagonal gaze sweep, subtle brow tilt / contemplative blink */
+[data-avatar-face][data-expression="thinking"] {
+  --expr-eye-transform: scale(1.01, 0.96);
+  transform: rotate(3.2deg) translateY(-0.5px);
+}
+.agent-avatar-large [data-avatar-face][data-expression="thinking"] [data-eyes],
+[data-avatar-face][data-expression="thinking"][data-expression-explicit] [data-eyes] {
+  animation:
+    si-avatar-blink var(--blink-dur, 6.2s) linear var(--blink-delay, 0s) infinite,
+    si-expr-thinking-gaze 7.4s cubic-bezier(0.37, 0, 0.63, 1) var(--breath-delay, 0s) infinite;
+}
+.agent-avatar-large [data-avatar-face][data-expression="thinking"][data-blink="double"] [data-eyes],
+[data-avatar-face][data-expression="thinking"][data-expression-explicit][data-blink="double"] [data-eyes] {
+  animation:
+    si-avatar-blink-double var(--blink-dur, 6.9s) linear var(--blink-delay, 0s) infinite,
+    si-expr-thinking-gaze 7.4s cubic-bezier(0.37, 0, 0.63, 1) var(--breath-delay, 0s) infinite;
+}
+.agent-avatar-large [data-avatar-face][data-expression="thinking"],
+[data-avatar-face][data-expression="thinking"][data-expression-explicit] {
+  animation: si-expr-breath-calm var(--breath-dur, 5.2s) ease-in-out var(--breath-delay, 0s) infinite;
+}
+
+/* WORKING / RUNNING: focused slightly narrowed eyes, active steady rhythm */
+[data-avatar-face][data-expression="working"] {
+  --expr-eye-transform: scale(1.03, 0.85);
+  transform: translateY(-0.5px);
+}
+.agent-avatar-large [data-avatar-face][data-expression="working"],
+[data-avatar-face][data-expression="working"][data-expression-explicit] {
+  animation: si-expr-breath-working clamp(3.1s, calc(var(--breath-dur, 4.2s) * 0.78), 4.4s) ease-in-out var(--breath-delay, 0s) infinite;
+}
+
+/* WAITING / ATTENTION: curious raised brow / head cant asking for input */
+[data-avatar-face][data-expression="waiting"] {
+  --expr-eye-transform: scale(1.02, 1.05);
+  transform: rotate(-4.8deg) translateY(-0.6px);
+}
+.agent-avatar-large [data-avatar-face][data-expression="waiting"] [data-brows],
+[data-avatar-face][data-expression="waiting"][data-expression-explicit] [data-brows] {
+  animation: si-expr-brow-curious 3.8s ease-in-out var(--breath-delay, 0s) infinite;
+}
+
+/* HAPPY / DONE: joyful curved smile-eyes arc + soft settle (no repeat bounce) */
+[data-avatar-face][data-expression="happy"] {
+  --expr-eye-transform: translateY(-0.4px);
+  transform: translateY(-1px);
+  animation: si-expr-happy-settle 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* CONCERNED / ERROR: angled worried brows / slight droop */
+[data-avatar-face][data-expression="concerned"] {
+  --expr-eye-transform: scale(0.97, 0.91) translateY(0.8px);
+  transform: rotate(-1.2deg) translateY(1.2px);
+}
+
+/* SLEEPING: closed curved eyelids + slow exhale, no cursor tilt */
+[data-avatar-face][data-expression="sleeping"] {
+  --expr-eye-transform: translateY(0.6px);
+  transform: translateY(1.4px);
+  opacity: 0.92;
+}
+.agent-avatar-large [data-avatar-face][data-expression="sleeping"],
+[data-avatar-face][data-expression="sleeping"][data-expression-explicit] {
+  animation: si-expr-exhale clamp(5.4s, calc(var(--breath-dur, 4.8s) * 1.25), 7.2s) ease-in-out var(--breath-delay, 0s) infinite;
+}
+[data-avatar-face][data-expression="sleeping"][data-gaze-track] > svg {
+  transform: none;
+}
+
+/* — reduced motion: freeze every animation, transition, and gaze offset —
+     Static expression artwork (brows, smile-eyes, closed lids) remains clear. */
+@media (prefers-reduced-motion: reduce) {
+  [data-avatar-face],
+  [data-avatar-face] > svg,
+  [data-avatar-face] [data-eyes],
+  [data-avatar-face] [data-brows],
+  [data-avatar-face] .si-pupils {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-avatar-face],
+  [data-avatar-face][data-expression],
+  [data-avatar-face][data-gaze-track] > svg,
+  [data-avatar-face][data-gaze-track] .si-pupils,
+  [data-avatar-face] [data-eyes],
+  [data-avatar-face] [data-brows] {
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}
+
+html[data-motion-mode="reduced"] [data-avatar-face],
+html[data-motion-mode="reduced"] [data-avatar-face] > svg,
+html[data-motion-mode="reduced"] [data-avatar-face] [data-eyes],
+html[data-motion-mode="reduced"] [data-avatar-face] [data-brows],
+html[data-motion-mode="reduced"] [data-avatar-face] .si-pupils,
+[data-motion-mode="reduced"] [data-avatar-face],
+[data-motion-mode="reduced"] [data-avatar-face] > svg,
+[data-motion-mode="reduced"] [data-avatar-face] [data-eyes],
+[data-motion-mode="reduced"] [data-avatar-face] [data-brows],
+[data-motion-mode="reduced"] [data-avatar-face] .si-pupils {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion-mode="reduced"] [data-avatar-face],
+html[data-motion-mode="reduced"] [data-avatar-face][data-expression],
+html[data-motion-mode="reduced"] [data-avatar-face][data-gaze-track] > svg,
+html[data-motion-mode="reduced"] [data-avatar-face][data-gaze-track] .si-pupils,
+html[data-motion-mode="reduced"] [data-avatar-face] [data-eyes],
+html[data-motion-mode="reduced"] [data-avatar-face] [data-brows],
+[data-motion-mode="reduced"] [data-avatar-face],
+[data-motion-mode="reduced"] [data-avatar-face][data-expression],
+[data-motion-mode="reduced"] [data-avatar-face][data-gaze-track] > svg,
+[data-motion-mode="reduced"] [data-avatar-face][data-gaze-track] .si-pupils,
+[data-motion-mode="reduced"] [data-avatar-face] [data-eyes],
+[data-motion-mode="reduced"] [data-avatar-face] [data-brows] {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+}

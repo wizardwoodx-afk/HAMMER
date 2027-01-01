@@ -1,0 +1,96 @@
+.si-apps-title {
+  font-size: var(--t-14);
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-apps-list {
+  margin-top: 8px;
+}
+.si-apps-list[data-columns] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  column-gap: 36px;
+}
+.si-app {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  padding: 8px 0;
+}
+.si-app-name {
+  font-size: var(--t-14);
+  font-weight: 540;
+  color: var(--foreground);
+}
+.si-app-about {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--t-12);
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.si-app-about[data-tone="look"] {
+  color: color-mix(in oklch, var(--warning) 82%, var(--foreground));
+}
+.si-app-leave {
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+  transition: color 130ms ease-out;
+}
+.si-app-leave:hover {
+  color: var(--destructive);
+}
+.si-app-leave:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+.si-apps-search {
+  display: flex;
+  height: 34px;
+  width: 220px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 17px;
+  padding: 0 13px;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.si-apps-search:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+.si-apps-search input {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--t-13);
+  color: var(--foreground);
+  background: transparent;
+  outline: none;
+}
+.si-apps-none {
+  margin-top: 14px;
+  font-size: var(--t-13);
+  color: var(--muted-foreground);
+}
+.si-apps-key {
+  margin-top: 24px;
+  max-width: 640px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-apps-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: var(--t-13);
+  color: color-mix(in oklch, var(--warning) 82%, var(--foreground));
+}

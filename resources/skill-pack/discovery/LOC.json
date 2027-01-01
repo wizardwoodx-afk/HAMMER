@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-LOC-01",
+    "name": "si-loc-locale-discovery",
+    "description": "Locale discovery. Use when formatting or language depends on locale. Produces locale configuration with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-locale-discovery/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-02",
+    "name": "si-loc-meaning-preserving-translation",
+    "description": "Meaning-preserving translation. Use when text must move between languages. Produces faithful translation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-meaning-preserving-translation/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-03",
+    "name": "si-loc-multilingual-terminology",
+    "description": "Multilingual terminology. Use when a product uses repeated technical terms. Produces localized glossary with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-multilingual-terminology/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-04",
+    "name": "si-loc-language-metadata",
+    "description": "Language metadata. Use when web content contains multiple languages. Produces language-tagged content with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-language-metadata/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-05",
+    "name": "si-loc-bidirectional-layout",
+    "description": "Bidirectional layout. Use when content includes right-to-left scripts. Produces direction-aware layout with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-bidirectional-layout/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-06",
+    "name": "si-loc-date-ambiguity-control",
+    "description": "Date ambiguity control. Use when dates may be misread. Produces unambiguous date presentation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-date-ambiguity-control/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-07",
+    "name": "si-loc-number-and-currency-formatting",
+    "description": "Number and currency formatting. Use when values are shown across regions. Produces locale-appropriate values with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-number-and-currency-formatting/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-08",
+    "name": "si-loc-timezone-handling",
+    "description": "Timezone handling. Use when scheduling or timestamps cross regions. Produces clear time conversion with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-timezone-handling/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-09",
+    "name": "si-loc-plural-and-grammatical-variation",
+    "description": "Plural and grammatical variation. Use when uI strings include variable counts. Produces grammatically valid messages with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-plural-and-grammatical-variation/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-10",
+    "name": "si-loc-text-expansion-resilience",
+    "description": "Text expansion resilience. Use when translation changes text length. Produces expansion-tolerant interface with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-text-expansion-resilience/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-11",
+    "name": "si-loc-script-and-input-support",
+    "description": "Script and input support. Use when users type with varied scripts. Produces script-capable flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-script-and-input-support/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-12",
+    "name": "si-loc-cultural-assumption-review",
+    "description": "Cultural assumption review. Use when visuals or examples may exclude users. Produces culturally appropriate adaptation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-cultural-assumption-review/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-13",
+    "name": "si-loc-local-review-routing",
+    "description": "Local review routing. Use when translation has high stakes. Produces review-ready translation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-local-review-routing/SKILL.md"
+  },
+  {
+    "id": "SI-LOC-14",
+    "name": "si-loc-localization-regression",
+    "description": "Localization regression. Use when source text or UI changes. Produces localization change report with explicit boundaries and acceptance checks.",
+    "path": "skills/si-loc-localization-regression/SKILL.md"
+  }
+]

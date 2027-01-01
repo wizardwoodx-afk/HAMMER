@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1E1F"/>
+      <stop offset="100%" stop-color="#0E0E0F"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="bladeL" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#F5F3EF"/>
+      <stop offset="100%" stop-color="#BDBAB4"/>
+    </linearGradient>
+    <linearGradient id="bladeR" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#E6E3DD"/>
+      <stop offset="100%" stop-color="#8C8984"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <!-- Superellipse matte obsidian tile -->
+  <rect x="64" y="64" width="896" height="896" rx="224" fill="url(#bg)"/>
+  <rect x="66" y="66" width="892" height="892" rx="222" fill="none" stroke="url(#rim)" stroke-width="4"/>
+  <!-- The Split Aperture Monolith: PersonalSpace | WorkSpace separated by a clean diagonal void -->
+  <g filter="url(#drop)">
+    <!-- Left machined monolith blade -->
+    <path d="M256 764 L412 260 L548 260 L392 764 Z" fill="url(#bladeL)" rx="18"/>
+    <!-- Right offset counter-blade -->
+    <path d="M476 764 L632 260 L768 260 L612 764 Z" fill="url(#bladeR)"/>
+    <!-- Razor precision bridge notch (unified single instrument) -->
+    <polygon points="418,546 606,478 588,536 400,604" fill="#0E0E0F"/>
+    <!-- Subtle single micro-aperture dot of warm titanium light -->
+    <circle cx="512" cy="512" r="22" fill="#F5F3EF"/>
+  </g>
+</svg>

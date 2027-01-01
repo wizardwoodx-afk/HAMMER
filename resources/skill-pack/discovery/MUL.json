@@ -1,0 +1,100 @@
+[
+  {
+    "id": "SI-MUL-01",
+    "name": "si-mul-delegation-fit",
+    "description": "[OBSOLETE — retired multi-agent feature] Delegation fit. Use when a task might use several agents. Produces delegation decision with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-delegation-fit/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-02",
+    "name": "si-mul-subagent-brief",
+    "description": "[OBSOLETE — retired multi-agent feature] Subagent brief. Use when a worker receives delegated work. Produces bounded worker assignment with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-subagent-brief/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-03",
+    "name": "si-mul-authority-inheritance",
+    "description": "[OBSOLETE — retired multi-agent feature] Authority inheritance. Use when a parent delegates access or actions. Produces scoped delegated authority with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-authority-inheritance/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-04",
+    "name": "si-mul-shared-state-ownership",
+    "description": "[OBSOLETE — retired multi-agent feature] Shared-state ownership. Use when several workers produce related artifacts. Produces conflict-resistant collaboration plan with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-shared-state-ownership/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-05",
+    "name": "si-mul-evidence-preserving-handoff",
+    "description": "[OBSOLETE — retired multi-agent feature] Evidence-preserving handoff. Use when a worker returns findings. Produces reviewable worker result with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-evidence-preserving-handoff/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-06",
+    "name": "si-mul-independent-verification-roles",
+    "description": "[OBSOLETE — retired multi-agent feature] Independent verification roles. Use when one agent reviews another. Produces independent review findings with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-independent-verification-roles/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-07",
+    "name": "si-mul-agent-disagreement-resolution",
+    "description": "[OBSOLETE — retired multi-agent feature] Agent disagreement resolution. Use when workers recommend different conclusions. Produces disagreement disposition with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-agent-disagreement-resolution/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-08",
+    "name": "si-mul-parallel-research-synthesis",
+    "description": "[OBSOLETE — retired multi-agent feature] Parallel research synthesis. Use when several agents investigate domains. Produces unified research synthesis with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-parallel-research-synthesis/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-09",
+    "name": "si-mul-coordination-budget",
+    "description": "[OBSOLETE — retired multi-agent feature] Coordination budget. Use when a task can spawn workers. Produces bounded coordination plan with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-coordination-budget/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-10",
+    "name": "si-mul-cancellation-propagation",
+    "description": "[OBSOLETE — retired multi-agent feature] Cancellation propagation. Use when a user stops or changes work. Produces coordinated cancellation status with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-cancellation-propagation/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-11",
+    "name": "si-mul-worker-failure-recovery",
+    "description": "[OBSOLETE — retired multi-agent feature] Worker failure recovery. Use when a delegated task fails. Produces recovered or blocked subtask with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-worker-failure-recovery/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-12",
+    "name": "si-mul-supervisor-integration",
+    "description": "[OBSOLETE — retired multi-agent feature] Supervisor integration. Use when worker outputs are ready. Produces coherent final deliverable with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-supervisor-integration/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-13",
+    "name": "si-mul-role-separation-enforcement",
+    "description": "[OBSOLETE — retired multi-agent feature] Role-separation enforcement. Use when agents have different responsibilities. Produces enforced role model with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-role-separation-enforcement/SKILL.md"
+  },
+  {
+    "id": "SI-MUL-14",
+    "name": "si-mul-multi-agent-outcome-audit",
+    "description": "[OBSOLETE — retired multi-agent feature] Multi-agent outcome audit. Use when a coordinated task is complete. Produces coordination audit record with explicit boundaries and acceptance checks.",
+    "status": "obsolete",
+    "path": "skills/si-mul-multi-agent-outcome-audit/SKILL.md"
+  }
+]

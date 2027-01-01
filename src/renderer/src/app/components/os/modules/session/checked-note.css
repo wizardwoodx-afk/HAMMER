@@ -1,0 +1,87 @@
+.si-checked {
+  margin-left: 6px;
+  border-radius: 6px;
+  padding: 1px 4px;
+  font-weight: 520;
+  color: color-mix(in oklab, var(--foreground) 80%, var(--muted-foreground));
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 32%, transparent);
+  text-underline-offset: 3px;
+  transition: background-color 130ms ease-out;
+}
+.si-checked:is(:hover, [data-state="open"]) {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-checked:focus-visible,
+.si-checked-more:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+.si-checked[data-checked="good"] {
+  color: color-mix(in oklch, var(--success) 82%, var(--foreground));
+}
+.si-checked[data-checked="look"] {
+  color: color-mix(in oklch, var(--warning) 82%, var(--foreground));
+}
+.si-checked-panel {
+  width: min(360px, calc(100vw - 32px)) !important;
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+.si-checked-panel h4 {
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-checked-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.si-checked-panel li {
+  display: flex;
+  gap: 9px;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.si-checked-panel li i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--background);
+  background: var(--warning);
+}
+.si-checked-panel li[data-result="pass"] i {
+  background: var(--success);
+}
+.si-checked-panel li[data-result="fail"] i {
+  background: var(--destructive);
+}
+.si-checked-panel :is(small, code) {
+  display: block;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-checked-panel p {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+}
+.si-checked-more {
+  margin: 12px 0 0 -6px;
+  border-radius: 8px;
+  padding: 3px 6px;
+  font-weight: 540;
+  color: var(--foreground);
+}
+.si-checked-more:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-RES-01",
+    "name": "si-res-research-question-framing",
+    "description": "Research question framing. Use when a request needs external evidence. Produces research brief with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-research-question-framing/SKILL.md"
+  },
+  {
+    "id": "SI-RES-02",
+    "name": "si-res-query-decomposition",
+    "description": "Query decomposition. Use when a search contains several entities. Produces focused query set with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-query-decomposition/SKILL.md"
+  },
+  {
+    "id": "SI-RES-03",
+    "name": "si-res-primary-source-tracing",
+    "description": "Primary-source tracing. Use when a claim is attributed secondhand. Produces original-source evidence with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-primary-source-tracing/SKILL.md"
+  },
+  {
+    "id": "SI-RES-04",
+    "name": "si-res-authority-assessment",
+    "description": "Authority assessment. Use when sources differ in credibility. Produces source-quality judgment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-authority-assessment/SKILL.md"
+  },
+  {
+    "id": "SI-RES-05",
+    "name": "si-res-evidence-independence",
+    "description": "Evidence independence. Use when many pages repeat the same claim. Produces independence assessment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-evidence-independence/SKILL.md"
+  },
+  {
+    "id": "SI-RES-06",
+    "name": "si-res-freshness-verification",
+    "description": "Freshness verification. Use when facts can change over time. Produces as-of-qualified evidence with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-freshness-verification/SKILL.md"
+  },
+  {
+    "id": "SI-RES-07",
+    "name": "si-res-full-context-reading",
+    "description": "Full-context reading. Use when a snippet supports an important claim. Produces context-checked claim with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-full-context-reading/SKILL.md"
+  },
+  {
+    "id": "SI-RES-08",
+    "name": "si-res-conflict-resolution",
+    "description": "Conflict resolution. Use when credible sources disagree. Produces conflict disposition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-conflict-resolution/SKILL.md"
+  },
+  {
+    "id": "SI-RES-09",
+    "name": "si-res-claim-source-mapping",
+    "description": "Claim-source mapping. Use when a response contains researched facts. Produces grounded draft with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-claim-source-mapping/SKILL.md"
+  },
+  {
+    "id": "SI-RES-10",
+    "name": "si-res-negative-evidence",
+    "description": "Negative evidence. Use when search finds no confirmation. Produces qualified absence finding with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-negative-evidence/SKILL.md"
+  },
+  {
+    "id": "SI-RES-11",
+    "name": "si-res-quantitative-extraction",
+    "description": "Quantitative extraction. Use when a source reports numbers. Produces traceable quantitative fact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-quantitative-extraction/SKILL.md"
+  },
+  {
+    "id": "SI-RES-12",
+    "name": "si-res-research-saturation",
+    "description": "Research saturation. Use when research risks becoming endless. Produces research stopping decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-research-saturation/SKILL.md"
+  },
+  {
+    "id": "SI-RES-13",
+    "name": "si-res-evidence-preserving-synthesis",
+    "description": "Evidence-preserving synthesis. Use when several sources must become one explanation. Produces coherent evidence-led synthesis with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-evidence-preserving-synthesis/SKILL.md"
+  },
+  {
+    "id": "SI-RES-14",
+    "name": "si-res-citation-audit",
+    "description": "Citation audit. Use when a researched artifact is ready. Produces citation-clean artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-res-citation-audit/SKILL.md"
+  }
+]

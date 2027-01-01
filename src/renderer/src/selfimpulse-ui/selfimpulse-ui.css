@@ -1,0 +1,17 @@
+/**
+ * selfimpulse-ui - the single stylesheet entry for the selfimpulse-ui catalog.
+ *
+ * Imported once by the renderer entry (src/renderer/src/app/main.tsx),
+ * BEFORE app/globals.css, so the app's @theme declarations win the eight
+ * colliding keys:
+ *   --color-accent, --color-surface, --font-sans, --font-mono,
+ *   --radius-sm, --radius-md, --radius-lg, --radius-xl
+ *
+ * styles/fonts.css is intentionally NOT imported: its woff2 files are not
+ * bundled. The scope in styles/global.css maps --si-font-* onto the app's
+ * existing font stacks instead.
+ *
+ * The catalog's base layer is scoped to `.si-ui-scope`; mount selfimpulse-ui surfaces
+ * inside `<div className="si-ui-scope">`.
+ */
+@import './styles/global.css';

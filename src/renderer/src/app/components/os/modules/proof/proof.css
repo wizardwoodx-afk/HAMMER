@@ -1,0 +1,470 @@
+/* ——— the seal ——— */
+.si-seal {
+  --wax: var(--muted-foreground);
+  flex-shrink: 0;
+  overflow: visible;
+}
+.si-seal[data-standing="kept"] {
+  --wax: var(--success);
+}
+.si-seal:is([data-standing="missed"], [data-standing="broken"]) {
+  --wax: var(--destructive);
+}
+.si-seal[data-standing="unsure"] {
+  --wax: var(--warning);
+}
+.si-seal .wax {
+  fill: color-mix(in oklch, var(--wax) 20%, var(--card));
+  stroke: color-mix(in oklch, var(--wax) 62%, transparent);
+  stroke-width: 1;
+}
+.si-seal .rim {
+  fill: none;
+  stroke: color-mix(in oklch, var(--wax) 30%, transparent);
+  stroke-width: 0.9;
+}
+.si-seal .mark {
+  fill: none;
+  stroke: var(--wax);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.si-seal[data-standing="kept"] .wax {
+  fill: var(--wax);
+  stroke: none;
+}
+.si-seal[data-standing="kept"] :is(.mark, .rim) {
+  stroke: var(--card);
+}
+.si-seal[data-standing="kept"] .rim {
+  opacity: 0.4;
+}
+.si-seal[data-standing="unchecked"] .wax {
+  fill: none;
+  stroke-dasharray: 2.2 2;
+}
+.si-seal[data-standing="unchecked"] .rim {
+  display: none;
+}
+/* signed by hand: a second ring, drawn by the person */
+.si-seal[data-by="you"] .rim {
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.si-seal[data-live] .wax {
+  transform-origin: center;
+  animation: si-press 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-seal[data-live] .mark {
+  stroke-dasharray: 1;
+  animation: si-draw 360ms 120ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+@keyframes si-press {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+@keyframes si-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+html[data-motion-mode="reduced"] .si-seal :is(.wax, .mark) {
+  animation: none;
+}
+
+/* ——— every job, oldest to newest ——— */
+.si-ribbon {
+  display: flex;
+  height: 34px;
+  align-items: flex-end;
+  gap: 3px;
+  margin-top: 26px;
+}
+.si-ribbon i {
+  height: 34px;
+  max-width: 11px;
+  flex: 1;
+  border-radius: 3.5px;
+  background: none;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 24%, transparent);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-ribbon i[data-standing="kept"],
+.si-ribbon i[data-signed="accepted"] {
+  background: var(--success);
+  box-shadow: none;
+}
+.si-ribbon i:is([data-standing="missed"], [data-standing="broken"]):not([data-signed="accepted"]) {
+  height: 20px;
+  background: var(--destructive);
+  box-shadow: none;
+}
+.si-ribbon i[data-standing="unsure"]:not([data-signed]) {
+  background: linear-gradient(to top, var(--warning) 50%, transparent 0);
+  box-shadow: inset 0 0 0 1px var(--warning);
+}
+.si-ribbon i[data-on] {
+  transform: translateY(-5px);
+}
+
+.si-proof-live {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+}
+.si-proof-filter {
+  display: flex;
+  gap: 2px;
+  margin: 32px -10px 0;
+  overflow-x: auto;
+}
+.si-proof-filter button {
+  display: inline-flex;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  border-radius: 11px;
+  padding: 0 11px;
+  font-size: var(--t-13);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  outline: none;
+  transition: color 130ms ease-out, background-color 130ms ease-out;
+}
+.si-proof-filter button:hover {
+  color: var(--foreground);
+}
+.si-proof-filter button[aria-pressed="true"] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-proof-filter button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+.si-proof-filter span {
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.si-proof-row {
+  display: flex;
+  width: calc(100% + 24px);
+  min-height: 58px;
+  align-items: center;
+  gap: 14px;
+  margin-inline: -12px;
+  border-radius: 15px;
+  padding: 8px 12px;
+  text-align: left;
+  outline: none;
+  transition: background-color 130ms ease-out;
+}
+.si-proof-row:hover {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-proof-row[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-proof-row:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+.si-proof-row b,
+.si-proof-row b + span {
+  display: block;
+}
+.si-proof-row b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--t-14);
+  font-weight: 520;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.si-proof-row b + span,
+.si-proof-row time {
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-proof-row time {
+  width: 62px;
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.si-proof-word {
+  flex-shrink: 0;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--muted-foreground);
+}
+.si-proof-word[data-standing="kept"] {
+  color: var(--success);
+}
+.si-proof-word:is([data-standing="missed"], [data-standing="broken"]) {
+  color: var(--destructive);
+}
+.si-proof-word[data-standing="unsure"] {
+  color: var(--warning);
+}
+
+/* ——— one job, on paper ——— */
+.si-paper section {
+  margin-top: 22px;
+}
+.si-paper h3 {
+  margin-bottom: 6px;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--muted-foreground);
+}
+.si-paper blockquote {
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: var(--t-13);
+  line-height: 1.55;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  overflow-wrap: anywhere;
+}
+.si-paper footer {
+  margin-top: 26px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  padding-top: 18px;
+}
+.si-checks {
+  display: grid;
+  gap: 12px;
+}
+.si-checks li {
+  --r: var(--warning);
+  display: flex;
+  gap: 11px;
+}
+.si-checks [data-result="pass"] {
+  --r: var(--success);
+}
+.si-checks [data-result="fail"] {
+  --r: var(--destructive);
+}
+.si-checks i {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--r);
+  background: color-mix(in oklch, var(--r) 17%, transparent);
+}
+.si-checks b,
+.si-checks b + span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.si-checks b {
+  font-size: var(--t-13);
+  font-weight: 540;
+  color: var(--foreground);
+}
+.si-checks b + span,
+.si-checks summary {
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.si-checks summary {
+  cursor: pointer;
+}
+.si-checks code {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+
+/* --- ledgers: passports, proof records, playbooks --- */
+.si-ledger {
+  margin-top: 46px;
+  border-top: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  padding-top: 26px;
+}
+.si-ledger-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.si-ledger-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+.si-ledger-head p {
+  margin-top: 4px;
+  max-width: 58ch;
+  font-size: var(--t-12);
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.si-ledger-block {
+  margin-top: 30px;
+}
+.si-ledger-block > h3 {
+  margin-bottom: 10px;
+  font-size: var(--t-13);
+  font-weight: 560;
+  color: var(--foreground);
+}
+.si-ledger-list {
+  display: grid;
+  gap: 10px;
+}
+.si-ledger-group + .si-ledger-group {
+  margin-top: 18px;
+}
+.si-ledger-group > .si-ledger-row {
+  margin-bottom: 8px;
+}
+.si-ledger-card {
+  display: grid;
+  gap: 8px;
+  border-radius: 15px;
+  padding: 13px 14px;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-ledger-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.si-ledger-title {
+  display: block;
+  font-size: var(--t-14);
+  font-weight: 520;
+  line-height: 1.35;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.si-ledger-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.si-ledger-code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+.si-ledger-note {
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.si-ledger-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.si-ledger-warn {
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--destructive);
+  overflow-wrap: anywhere;
+}
+.si-ledger-badge,
+.si-ledger-verdict {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: var(--t-12);
+  font-weight: 560;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.si-ledger-badge[data-tone="good"],
+.si-ledger-verdict[data-tone="good"] {
+  color: var(--success);
+  background: color-mix(in oklch, var(--success) 16%, transparent);
+}
+.si-ledger-badge[data-tone="warn"] {
+  color: var(--warning);
+  background: color-mix(in oklch, var(--warning) 16%, transparent);
+}
+.si-ledger-badge[data-tone="bad"],
+.si-ledger-verdict[data-tone="bad"] {
+  color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 16%, transparent);
+}
+.si-ledger-verdict {
+  overflow-wrap: anywhere;
+}
+.si-ledger-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.si-ledger-chip {
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.si-ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.si-ledger-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  border-radius: 15px;
+  padding: 13px 14px;
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.si-ledger-form label {
+  display: grid;
+  gap: 5px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-ledger-cert {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  border-radius: 13px;
+  padding: 11px 13px;
+  font-size: var(--t-12);
+  line-height: 1.5;
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--success) 12%, transparent);
+  overflow-wrap: anywhere;
+}

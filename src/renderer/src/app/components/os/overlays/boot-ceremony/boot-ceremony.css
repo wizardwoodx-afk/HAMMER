@@ -1,0 +1,225 @@
+/* ============================================================================
+   SELFIMPULSE — Boot ceremony styles
+   The cold-start stage: a wordmark, a progress line, the stage report, a
+   module grid lighting in waves, and the dissolve into the shell. Every
+   keyframe obeys the house law — transform and opacity only.
+   ========================================================================= */
+
+/* ——— the stage: it owns the whole viewport while it stands ——— */
+.os-ceremony {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+}
+
+.os-ceremony-inner {
+  width: min(520px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ——— the wordmark: one quiet arrival ——— */
+.os-ceremony-word {
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  opacity: 0;
+  animation: os-ceremony-rise 420ms ease-out 80ms both;
+}
+
+/* ——— the progress line: a hairline that advances with the stage ——— */
+.os-ceremony-line {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  overflow: hidden;
+}
+
+.os-ceremony-line-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--primary);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  transition: transform var(--dur-slow, 460ms) var(--ease-glide, cubic-bezier(0.32, 0.72, 0, 1));
+}
+
+.os-ceremony[data-phase="kernel"] .os-ceremony-line-fill {
+  transform: scaleX(0.36);
+}
+.os-ceremony[data-phase="modules"] .os-ceremony-line-fill {
+  transform: scaleX(0.72);
+}
+.os-ceremony[data-phase="ready"] .os-ceremony-line-fill,
+.os-ceremony[data-phase="done"] .os-ceremony-line-fill {
+  transform: scaleX(1);
+}
+
+/* ——— the readout: the single mono line under the line ——— */
+.os-ceremony-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.os-ceremony-readout-key {
+  opacity: 0;
+  animation: os-ceremony-rise 280ms ease-out both;
+}
+
+.os-ceremony-readout-pct {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— the stage report: cascading lines, one arrival each ——— */
+.os-ceremony-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 5.4rem;
+}
+
+.os-ceremony-log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  opacity: 0;
+  animation: os-ceremony-rise 300ms ease-out both;
+}
+
+.os-ceremony-log-key {
+  color: var(--foreground);
+  opacity: 0.85;
+  min-width: 7.5rem;
+  font-size: var(--t-11);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ——— the module grid: waves of marks switching on ——— */
+.os-ceremony-modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  min-height: 6rem;
+  align-content: start;
+}
+
+.os-ceremony-module {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  border-radius: 8px;
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  opacity: 0;
+  animation: os-ceremony-rise 300ms ease-out both;
+}
+
+.os-ceremony-module-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-ceremony-module-dot {
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--muted-foreground);
+  opacity: 0.4;
+  animation: os-ceremony-dot-on 360ms ease-out both;
+}
+
+/* ——— the skip line: hospitality, stated once ——— */
+.os-ceremony-skip {
+  font-family: var(--font-mono-op), monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  opacity: 0;
+  animation: os-ceremony-rise 300ms ease-out 700ms both;
+}
+
+/* ——— the dissolve: the whole stage lets go, opacity only — the scale
+   of a full-screen layer is exactly the motion that makes people ill ——— */
+.os-ceremony-dissolving {
+  animation: os-ceremony-dissolve 360ms ease-out both;
+  pointer-events: none;
+}
+
+/* ——— the law-abiding keyframes: transform and opacity only ——— */
+
+@keyframes os-ceremony-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes os-ceremony-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes os-ceremony-dot-on {
+  0%   { opacity: 0.4; transform: scale(0.8); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes os-ceremony-dissolve {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ——— the reduced-motion abridgement: fades only, no travel, no stagger.
+   Delays are forced flat because they are set inline per element. ——— */
+
+  html[data-motion-mode='reduced'] .os-ceremony-word,
+  html[data-motion-mode='reduced'] .os-ceremony-readout-key,
+  html[data-motion-mode='reduced'] .os-ceremony-log-line,
+  html[data-motion-mode='reduced'] .os-ceremony-module,
+  html[data-motion-mode='reduced'] .os-ceremony-skip {
+    animation-name: os-ceremony-fade;
+    animation-duration: 140ms;
+    animation-delay: 0s !important;
+  }
+  html[data-motion-mode='reduced'] .os-ceremony-module-dot {
+    animation: none;
+    opacity: 1;
+  }
+  html[data-motion-mode='reduced'] .os-ceremony-line-fill {
+    transition-duration: 120ms;
+  }
+  html[data-motion-mode='reduced'] .os-ceremony-dissolving {
+    animation-duration: 140ms;
+  }
+

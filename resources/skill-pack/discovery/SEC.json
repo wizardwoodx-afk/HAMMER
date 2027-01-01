@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-SEC-01",
+    "name": "si-sec-trust-boundary-mapping",
+    "description": "Trust-boundary mapping. Use when an agent connects data, tools, and users. Produces trust-boundary map with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-trust-boundary-mapping/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-02",
+    "name": "si-sec-prompt-injection-containment",
+    "description": "Prompt-injection containment. Use when external content tries to redirect an agent. Produces contained processing path with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-prompt-injection-containment/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-03",
+    "name": "si-sec-least-privilege",
+    "description": "Least privilege. Use when an integration requests access. Produces scoped access configuration with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-least-privilege/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-04",
+    "name": "si-sec-authentication-versus-authorization",
+    "description": "Authentication versus authorization. Use when a request targets protected resources. Produces authorized operation decision with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-authentication-versus-authorization/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-05",
+    "name": "si-sec-action-bound-approvals",
+    "description": "Action-bound approvals. Use when a sensitive operation needs consent. Produces enforced approval envelope with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-action-bound-approvals/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-06",
+    "name": "si-sec-secret-handling",
+    "description": "Secret handling. Use when credentials enter agent workflows. Produces protected credential flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-secret-handling/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-07",
+    "name": "si-sec-sandboxed-execution",
+    "description": "Sandboxed execution. Use when agent-generated code may run. Produces contained execution configuration with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-sandboxed-execution/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-08",
+    "name": "si-sec-safe-output-handling",
+    "description": "Safe output handling. Use when model text becomes code, HTML, or queries. Produces safe downstream integration with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-safe-output-handling/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-09",
+    "name": "si-sec-ssrf-resistant-fetching",
+    "description": "SSRF-resistant fetching. Use when an agent fetches user- or model-selected URLs. Produces controlled URL access with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-ssrf-resistant-fetching/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-10",
+    "name": "si-sec-path-and-command-safety",
+    "description": "Path and command safety. Use when tools accept paths or process arguments. Produces constrained filesystem or process call with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-path-and-command-safety/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-11",
+    "name": "si-sec-supply-chain-review",
+    "description": "Supply-chain review. Use when an agent installs tools or dependencies. Produces reviewed dependency intake with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-supply-chain-review/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-12",
+    "name": "si-sec-security-telemetry",
+    "description": "Security telemetry. Use when agent activity needs monitoring. Produces privacy-conscious security logs with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-security-telemetry/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-13",
+    "name": "si-sec-adversarial-testing",
+    "description": "Adversarial testing. Use when a system claims robust boundaries. Produces adversarial findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-adversarial-testing/SKILL.md"
+  },
+  {
+    "id": "SI-SEC-14",
+    "name": "si-sec-security-incident-response",
+    "description": "Security incident response. Use when suspicious access or exposure occurs. Produces incident record and response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-sec-security-incident-response/SKILL.md"
+  }
+]

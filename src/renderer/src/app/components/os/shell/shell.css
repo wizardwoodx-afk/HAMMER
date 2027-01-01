@@ -1,0 +1,185 @@
+/* ============================================================================
+   The floor and the panel on it
+   ----------------------------------------------------------------------------
+   Two materials. The floor is the room: the darkest surface, and the
+   navigation column is simply part of it, full height, with no edge of its
+   own. One panel stands in the room — the page — raised on three shadows
+   (contact, key, ambient) under a half-pixel rim and a specular hairline
+   along its top edge. On a pure-black theme the cast sinks into the ground
+   and the rim and the specular carry the whole depth, like black anodised
+   metal.
+   ========================================================================= */
+:root {
+  --floor-gap: 8px;
+  --pane-r: 14px;
+  /* one beat for the column changing rooms */
+  --fold: 340ms;
+  /* the column's own corners: panel 14 less its 8 of inset */
+  --col-pad: 8px;
+  --col-row: 8px;
+}
+.si-floor {
+  /* the room's canvas, read once here so the panel can step up from it
+     without a custom property pointing at itself */
+  --si-ground: var(--background);
+  --si-card: var(--card);
+  --si-sidebar: var(--sidebar);
+  background: var(--sidebar);
+}
+
+/* the page panel. It re-grounds the opaque canvas tokens one step up for
+   everything it holds, so no module ever shows a black patch on a lifted
+   pane; the translucent tokens (secondary, muted, popover, border) stack on
+   whatever is under them and need nothing. Light themes keep their paper. */
+.si-panel {
+  --background: light-dark(var(--si-ground), color-mix(in srgb, var(--foreground) 6%, var(--si-ground)));
+  --card: light-dark(var(--si-card), color-mix(in srgb, var(--foreground) 9%, var(--si-card)));
+  --sidebar: light-dark(var(--si-sidebar), color-mix(in srgb, var(--foreground) 3%, var(--si-sidebar)));
+  --surface-float: light-dark(var(--si-ground), color-mix(in srgb, var(--foreground) 16%, var(--si-ground)));
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--pane-r);
+  background: var(--background);
+  box-shadow: var(--elev-panel);
+}
+/* the column is the floor itself: no plate, no shadow, no corner */
+.si-panel-nav {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* the third panel a page may put beside itself */
+.si-panel-side {
+  flex-shrink: 0;
+}
+
+/* the gap you can take hold of — stays completely transparent so panels split cleanly */
+.si-splitter {
+  position: relative;
+  z-index: 3;
+  width: var(--floor-gap);
+  flex-shrink: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.si-splitter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--foreground) 34%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%) scaleY(0.6);
+  transition: opacity 140ms ease-out, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.si-splitter:is(:hover, :focus-visible, [data-dragging])::after {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.si-splitter:is(:focus-visible, [data-dragging])::after {
+  height: 64px;
+  background: var(--ring);
+}
+html[data-motion-mode="reduced"] .si-splitter::after {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .si-panel {
+    outline: 1px solid CanvasText;
+  }
+}
+
+/* ——— a page arrives ——— the old one is simply gone; the new one settles in
+   from the side it lies on. Starts by itself whenever a kept page is shown. */
+[data-arrives] {
+  animation: si-arrive var(--si-move-lift) var(--si-ease-settle) both;
+}
+[data-arrives="right"] {
+  --from: 14px 0;
+}
+[data-arrives="left"] {
+  --from: -14px 0;
+}
+@keyframes si-arrive {
+  from {
+    opacity: 0;
+    translate: var(--from, 0 6px);
+  }
+}
+html[data-motion-mode="reduced"] [data-arrives] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-arrives] {
+    animation: none;
+  }
+}
+
+/* ——— the column folds, the page takes the room ———
+   lib/motion/sidebar-view.ts marks the document for the length of one View
+   Transition. The browser holds two photographs of the column and the page;
+   the rules below only move and clip those photographs (transform and the
+   group's own box), so nothing live is reflowed frame by frame and the width
+   law holds. Outside that transition nothing carries a name, and every
+   other view transition behaves exactly as before. */
+html[data-nav-transition] .si-column {
+  view-transition-name: si-nav;
+}
+html[data-nav-transition] .si-panel-page {
+  view-transition-name: si-page;
+}
+::view-transition-group(si-nav),
+::view-transition-group(si-page) {
+  z-index: 1;
+  animation-duration: var(--fold);
+  animation-timing-function: var(--ease-glide);
+}
+/* photographs keep their own size: the column's edge slides over them
+   instead of squeezing them */
+::view-transition-old(si-nav),
+::view-transition-new(si-nav),
+::view-transition-old(si-page),
+::view-transition-new(si-page) {
+  object-fit: none;
+  height: 100%;
+  overflow: clip;
+}
+/* folding: what was there rides out with the edge that closes over it */
+html[data-nav-fold="fold"]::view-transition-old(si-nav) {
+  animation: si-nav-out var(--fold) var(--ease-glide) both;
+}
+html[data-nav-fold="fold"]::view-transition-new(si-nav) {
+  animation: si-nav-in var(--fold) var(--ease-glide) 60ms both;
+}
+/* unfolding: the edge draws back and what is there is uncovered */
+html[data-nav-fold="unfold"]::view-transition-old(si-nav) {
+  animation: si-nav-away var(--si-move-fast) var(--si-ease-out) both;
+}
+html[data-nav-fold="unfold"]::view-transition-new(si-nav) {
+  animation: si-nav-in var(--fold) var(--ease-glide) both;
+}
+@keyframes si-nav-out {
+  to {
+    transform: translateX(-75%);
+    opacity: 0;
+  }
+}
+@keyframes si-nav-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes si-nav-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,23 @@
+/* ============================================================================
+   BONE MOTION FALLBACKS
+   ----------------------------------------------------------------------------
+   ShimmerBone decides motion in JS (useBoneMotion). This sheet is the CSS-only
+   safety net for what JS cannot see: when the operating system asks for
+   reduced motion and the app has not explicitly chosen full motion, every
+   skeleton surface holds its flat fill instead of breathing. The app's own
+   Motion setting always wins (data-motion-mode="full" keeps the calm breathe),
+   matching the motion contract in lib/use-app-reduced-motion.ts.
+
+   The house shimmer law itself is a 1.8s calm breathe on one light source
+   (globals.css `bone-calm`) — inside the 1.4–1.8s guidance, with no travelling
+   highlight and no second light.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-mode='full']) .bone-calm,
+  html:not([data-motion-mode='full']) .bone-aurora,
+  html:not([data-motion-mode='full']) .bone-tide,
+  html:not([data-motion-mode='full']) .shimmer-bg {
+    animation: none !important;
+  }
+}

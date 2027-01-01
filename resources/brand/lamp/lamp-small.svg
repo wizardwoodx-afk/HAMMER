@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- THE LAMP at 16 to 32 px: hood, light and foot only. No specular, no
+       shadow, no face: at this size those are dirty pixels. The ground is the
+       same ink as the master, one hue moved in lightness. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c23"/><stop offset="1" stop-color="#08080b"/></linearGradient>
+  </defs>
+  <path d="M16 0C28 0 32 4 32 16S28 32 16 32 0 28 0 16 4 0 16 0Z" fill="url(#g)"/>
+  <ellipse cx="16.5" cy="27" rx="11" ry="2.4" fill="#f0a63c" opacity=".5"/>
+  <g transform="rotate(-9 16 16)">
+    <path d="M12 17h8l1.1 7.3q.3 2.4-2.1 2.4h-6q-2.4 0-2.1-2.4Z" fill="#efe7d6"/>
+    <path d="M4.2 17.4h23.6q-.7 2.6-3.2 2.6H7.4q-2.5 0-3.2-2.6Z" fill="#f3ad48"/>
+    <path d="M15.4 3.2c7.9 0 12.8 6.2 12.8 12.3q0 2.2-2.2 2.2H4.8q-2.2 0-2.2-2.2C2.6 9.4 7.5 3.2 15.4 3.2Z" fill="#f7f3ea"/>
+  </g>
+</svg>

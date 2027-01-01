@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-VIS-01",
+    "name": "si-vis-visual-brief-translation",
+    "description": "Visual brief translation. Use when a vague design request needs direction. Produces actionable art direction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-visual-brief-translation/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-02",
+    "name": "si-vis-concept-differentiation",
+    "description": "Concept differentiation. Use when several design directions are requested. Produces distinct concept set with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-concept-differentiation/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-03",
+    "name": "si-vis-hierarchy-construction",
+    "description": "Hierarchy construction. Use when a screen lacks clear priority. Produces readable visual hierarchy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-hierarchy-construction/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-04",
+    "name": "si-vis-grid-and-alignment",
+    "description": "Grid and alignment. Use when layout feels inconsistent. Produces coherent layout system with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-grid-and-alignment/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-05",
+    "name": "si-vis-spacing-rhythm",
+    "description": "Spacing rhythm. Use when a design feels cramped or arbitrary. Produces consistent spatial rhythm with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-spacing-rhythm/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-06",
+    "name": "si-vis-density-tuning",
+    "description": "Density tuning. Use when an interface is too sparse or crowded. Produces purposeful density choice with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-density-tuning/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-07",
+    "name": "si-vis-component-consistency",
+    "description": "Component consistency. Use when similar elements look unrelated. Produces consistent component family with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-component-consistency/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-08",
+    "name": "si-vis-surface-and-depth-logic",
+    "description": "Surface and depth logic. Use when layering feels arbitrary. Produces coherent surface model with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-surface-and-depth-logic/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-09",
+    "name": "si-vis-imagery-purpose",
+    "description": "Imagery purpose. Use when a design includes visual assets. Produces purposeful visual asset choice with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-imagery-purpose/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-10",
+    "name": "si-vis-icon-semantics",
+    "description": "Icon semantics. Use when icons are used for actions or status. Produces clear icon system with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-icon-semantics/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-11",
+    "name": "si-vis-controlled-novelty",
+    "description": "Controlled novelty. Use when a design risks looking generic or chaotic. Produces distinctive usable design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-controlled-novelty/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-12",
+    "name": "si-vis-state-complete-design",
+    "description": "State-complete design. Use when only a happy-path screen is polished. Produces complete state set with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-state-complete-design/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-13",
+    "name": "si-vis-real-content-stress-test",
+    "description": "Real-content stress test. Use when a mockup relies on ideal content. Produces content-resilient design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-real-content-stress-test/SKILL.md"
+  },
+  {
+    "id": "SI-VIS-14",
+    "name": "si-vis-visual-rationale-handoff",
+    "description": "Visual rationale handoff. Use when a design needs implementation. Produces implementable design rationale with explicit boundaries and acceptance checks.",
+    "path": "skills/si-vis-visual-rationale-handoff/SKILL.md"
+  }
+]

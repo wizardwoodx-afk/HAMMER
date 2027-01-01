@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-A11-01",
+    "name": "si-a11-semantic-structure",
+    "description": "Semantic structure. Use when web content or documents need accessible structure. Produces semantically structured artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-semantic-structure/SKILL.md"
+  },
+  {
+    "id": "SI-A11-02",
+    "name": "si-a11-keyboard-completion",
+    "description": "Keyboard completion. Use when a flow must work without a pointer. Produces keyboard-tested flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-keyboard-completion/SKILL.md"
+  },
+  {
+    "id": "SI-A11-03",
+    "name": "si-a11-focus-management",
+    "description": "Focus management. Use when navigation or overlays change context. Produces predictable focus behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-focus-management/SKILL.md"
+  },
+  {
+    "id": "SI-A11-04",
+    "name": "si-a11-accessible-names",
+    "description": "Accessible names. Use when controls need understandable labels. Produces named and described controls with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-accessible-names/SKILL.md"
+  },
+  {
+    "id": "SI-A11-05",
+    "name": "si-a11-screen-reader-task-review",
+    "description": "Screen-reader task review. Use when an interface needs assistive-technology validation. Produces screen-reader review record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-screen-reader-task-review/SKILL.md"
+  },
+  {
+    "id": "SI-A11-06",
+    "name": "si-a11-text-alternatives",
+    "description": "Text alternatives. Use when images or media convey information. Produces purposeful alternatives with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-text-alternatives/SKILL.md"
+  },
+  {
+    "id": "SI-A11-07",
+    "name": "si-a11-accessible-form-errors",
+    "description": "Accessible form errors. Use when input validation fails. Produces accessible validation behavior with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-accessible-form-errors/SKILL.md"
+  },
+  {
+    "id": "SI-A11-08",
+    "name": "si-a11-live-update-announcements",
+    "description": "Live update announcements. Use when content changes without navigation. Produces proportionate live feedback with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-live-update-announcements/SKILL.md"
+  },
+  {
+    "id": "SI-A11-09",
+    "name": "si-a11-zoom-and-reflow",
+    "description": "Zoom and reflow. Use when content must survive magnification. Produces zoom-resilient layout with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-zoom-and-reflow/SKILL.md"
+  },
+  {
+    "id": "SI-A11-10",
+    "name": "si-a11-target-and-pointer-access",
+    "description": "Target and pointer access. Use when controls are difficult to activate. Produces reachable pointer controls with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-target-and-pointer-access/SKILL.md"
+  },
+  {
+    "id": "SI-A11-11",
+    "name": "si-a11-reduced-motion-support",
+    "description": "Reduced-motion support. Use when an experience uses animation. Produces motion-sensitive alternative with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-reduced-motion-support/SKILL.md"
+  },
+  {
+    "id": "SI-A11-12",
+    "name": "si-a11-media-accessibility",
+    "description": "Media accessibility. Use when audio or video is part of delivery. Produces accessible media plan or asset with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-media-accessibility/SKILL.md"
+  },
+  {
+    "id": "SI-A11-13",
+    "name": "si-a11-cognitive-accessibility",
+    "description": "Cognitive accessibility. Use when a task is confusing or overwhelming. Produces cognitively clearer flow with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-cognitive-accessibility/SKILL.md"
+  },
+  {
+    "id": "SI-A11-14",
+    "name": "si-a11-accessibility-conformance-scope",
+    "description": "Accessibility conformance scope. Use when a deliverable makes accessibility claims. Produces scoped accessibility statement with explicit boundaries and acceptance checks.",
+    "path": "skills/si-a11-accessibility-conformance-scope/SKILL.md"
+  }
+]

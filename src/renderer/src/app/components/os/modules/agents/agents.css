@@ -1,0 +1,330 @@
+/* ============================================================================
+   AGENTS module - material and motion
+   ----------------------------------------------------------------------------
+   Everything here is scoped to AgentAvatar and the agents surfaces: the soft
+   depth under large avatars, the in-place fade-glow for a running status, the
+   inset settings separators, and the subpage / flyout entrances. Reduced
+   motion keeps opacity and drops every transform and glow pulse, honouring
+   both the app's motion mode and the OS preference.
+   ========================================================================= */
+
+/* one soft shadow, under the large avatars only */
+.agent-avatar-large::before {
+  content: "";
+  position: absolute;
+  inset: 78% 16% -5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 60%)), transparent);
+}
+
+/* the eyes: they blink now and then, and turn to you when the pointer is near */
+[data-eyes] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.agent-avatar-large [data-eyes] {
+  animation: agent-blink 6.4s linear var(--blink-at, 0s) infinite;
+}
+@keyframes agent-blink {
+  0%,
+  96.4%,
+  100% {
+    scale: 1 1;
+  }
+  98% {
+    scale: 1 0.08;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .agent-avatar-large [data-eyes],
+  .agent-avatar-large:hover [data-eyes] {
+    transform: translate(-7px, 2px) rotate(11deg);
+  }
+}
+
+/* — running status: dot and label fade and glow in place, 1.6s alternate.
+     Never a wave, shimmer, sheen, sweep or travelling light. — */
+@keyframes agent-presence-fade-glow {
+  from {
+    opacity: 0.55;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 0%, transparent);
+  }
+  to {
+    opacity: 1;
+    box-shadow: 0 0 6px 1px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+}
+.agent-presence-glow {
+  animation: agent-presence-fade-glow 1600ms ease-in-out infinite alternate;
+}
+
+/* — settings rows: a hairline separator inset to the text, never full bleed — */
+.agent-settings-list > * + * {
+  position: relative;
+}
+.agent-settings-list > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 42px;
+  right: 12px;
+  height: 1px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--border) 55%, transparent);
+}
+
+/* — a subpage arrives from the right by 24px, fading; going back the list
+     returns from the left. Opacity only when motion is reduced. — */
+@keyframes agent-subpage-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes agent-subpage-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes agent-subpage-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.agent-subpage-in {
+  animation: agent-subpage-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.agent-subpage-back {
+  animation: agent-subpage-back 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* — the hover flyout: 180ms in from 4px below, opacity-first out — */
+@keyframes agent-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.agent-flyout-in {
+  animation: agent-flyout-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* — reduced motion: no glow pulse, no translate, no scale. Opacity stays. — */
+@media (prefers-reduced-motion: reduce) {
+  .agent-presence-glow {
+    animation: none;
+  }
+  .agent-subpage-in,
+  .agent-subpage-back {
+    animation-name: agent-subpage-fade;
+  }
+  .agent-flyout-in {
+    animation-name: agent-subpage-fade;
+  }
+}
+[data-motion-mode="reduced"] [data-eyes] {
+  animation: none;
+  transition: none;
+}
+[data-motion-mode="reduced"] .agent-presence-glow {
+  animation: none;
+}
+[data-motion-mode="reduced"] .agent-subpage-in,
+[data-motion-mode="reduced"] .agent-subpage-back,
+[data-motion-mode="reduced"] .agent-flyout-in {
+  animation-name: agent-subpage-fade;
+}
+
+/* ——— the settings of one agent: a dock of rooms, one open at a time ——— */
+.si-rooms {
+  display: flex;
+  gap: 2px;
+  border-radius: 14px;
+  padding: 3px;
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.si-rooms button {
+  display: flex;
+  height: 34px;
+  min-width: 34px;
+  flex: 1 1 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: var(--muted-foreground);
+  outline: none;
+  transition: color 140ms ease-out, background-color 140ms ease-out;
+}
+.si-rooms button:hover {
+  color: var(--foreground);
+}
+.si-rooms button:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.si-rooms span {
+  display: none;
+  margin-left: 7px;
+  white-space: nowrap;
+  font-size: var(--t-13);
+  font-weight: 540;
+}
+.si-rooms button[aria-expanded="true"] {
+  flex: 0 0 auto;
+  padding: 0 13px;
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--agent, var(--lumen-a)) 20%, var(--card));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 70%), oklch(1 0 0 / 8%)), 0 1px 3px -1px var(--elev-shade);
+}
+.si-rooms button[aria-expanded="true"] span {
+  display: inline;
+}
+.si-portrait {
+  padding: 6px 2px 14px;
+}
+.si-room-body {
+  animation: si-room-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes si-room-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.si-room-body .agent-settings-list > * {
+  padding: 11px 2px;
+}
+.si-room-body .agent-settings-list > * + *::before {
+  right: 0;
+  left: 0;
+}
+html[data-motion-mode="reduced"] .si-room-body {
+  animation: none;
+}
+
+/* ——— the agent's own stage ——— */
+.si-stage-band {
+  position: relative;
+  display: flex;
+  min-height: 196px;
+  align-items: flex-end;
+  gap: 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 22px 26px 48px;
+  background:
+    radial-gradient(58% 120% at 84% 62% in oklch, color-mix(in oklch, var(--agent) 46%, transparent), transparent 72%),
+    linear-gradient(105deg in oklch, color-mix(in oklch, var(--agent) 10%, var(--card)), color-mix(in oklch, var(--agent) 24%, var(--card)));
+}
+.si-stage-band::before {
+  content: "";
+  position: absolute;
+  right: -6%;
+  bottom: -74px;
+  width: 62%;
+  height: 130px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--agent) 30%, var(--card));
+  opacity: 0.75;
+}
+.si-stage-who {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1;
+}
+.si-stage-who h1 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.75rem, 4.2cqw, 2.625rem);
+  font-weight: var(--display-weight);
+  line-height: 1.06;
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+.si-stage-who p {
+  margin-top: 8px;
+  max-width: 44ch;
+  font-size: var(--t-13);
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--foreground) 80%, var(--muted-foreground));
+}
+.si-stage-face {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 168px;
+  height: 128px;
+  flex-shrink: 0;
+  place-items: center;
+}
+.si-stage-face > * {
+  scale: 1.5;
+}
+.si-stage-face::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  z-index: -1;
+  width: 116px;
+  height: 14px;
+  border-radius: 50%;
+  background: oklch(0 0 0 / 30%);
+  filter: blur(7px);
+  scale: 1;
+}
+.si-stage-field {
+  position: relative;
+  z-index: 2;
+  margin: -30px 16px 0;
+}
+@container (max-width: 560px) {
+  .si-stage-face {
+    width: 96px;
+    height: 96px;
+  }
+  .si-stage-face > * {
+    scale: 0.92;
+  }
+}
+
+/* ——— cursor-following gaze ————————————————————————————————
+   A face drawn with gaze="track" carries its moving parts in .si-pupils;
+   the shared tracker (faces/gaze-track) writes --gx/--gy onto the face
+   span and these rules steer pupils a few units inside their eyes while
+   the whole head tilts a whisper toward the cursor. Travels are in SVG
+   user units (CSS px on SVG children), sized to stay inside the smallest
+   whites. Reduced motion parks every gaze ahead. */
+[data-gaze-track] .si-pupils {
+  transform: translate(calc(var(--gx, 0) * 2.4px), calc(var(--gy, 0) * 1.7px));
+}
+[data-gaze-track] > svg {
+  transform: rotate(calc(var(--gx, 0) * 2.2deg));
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-gaze-track] .si-pupils,
+  [data-gaze-track] > svg {
+    transform: none;
+  }
+}
+html[data-motion-mode="reduced"] [data-gaze-track] .si-pupils,
+html[data-motion-mode="reduced"] [data-gaze-track] > svg {
+  transform: none;
+}

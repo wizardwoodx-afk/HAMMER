@@ -1,0 +1,78 @@
+/* ============================================================================
+   PROGRESS LOADER
+   ----------------------------------------------------------------------------
+   The track is a fixed-height token surface; the fill only ever moves by
+   transform - scaleX for real progress, translateX for the indeterminate
+   segment - never width / left / top, so an update can never trigger layout.
+   Every animation is gated on the app's motion mode; the reduced tier parks
+   the segment as a static sliver and drops the determinate transition.
+   ========================================================================= */
+
+.progress-loader {
+  position: relative;
+  width: 100%;
+  height: var(--progress-loader-h, 6px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+}
+
+.progress-loader[data-size="sm"] {
+  --progress-loader-h: 4px;
+}
+
+.progress-loader__fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transform-origin: left center;
+  transition: transform var(--si-motion-dur-normal, 200ms)
+    var(--si-ease-swift-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.progress-loader__fill[data-indeterminate="true"] {
+  width: 40%;
+  transition: none;
+}
+
+.progress-loader__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-loader__row .progress-loader {
+  flex: 1 1 auto;
+}
+
+.progress-loader__value {
+  flex: none;
+  font-size: var(--t-11, 12px);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+html:not([data-motion-mode='reduced']) .progress-loader__fill[data-indeterminate="true"] {
+  animation: progress-loader-slide var(--si-motion-progress-dur, 2s)
+    cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes progress-loader-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+html[data-motion-mode='reduced'] .progress-loader__fill {
+  transition: none;
+}
+
+html[data-motion-mode='reduced'] .progress-loader__fill[data-indeterminate="true"] {
+  animation: none;
+  transform: translateX(0);
+}

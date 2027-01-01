@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-COM-01",
+    "name": "si-com-answer-first-structure",
+    "description": "Answer-first structure. Use when a user asks a direct question. Produces direct readable response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-answer-first-structure/SKILL.md"
+  },
+  {
+    "id": "SI-COM-02",
+    "name": "si-com-depth-calibration",
+    "description": "Depth calibration. Use when the right response length is unclear. Produces proportionate response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-depth-calibration/SKILL.md"
+  },
+  {
+    "id": "SI-COM-03",
+    "name": "si-com-plain-language-precision",
+    "description": "Plain-language precision. Use when a draft is jargon-heavy or vague. Produces accessible precise prose with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-plain-language-precision/SKILL.md"
+  },
+  {
+    "id": "SI-COM-04",
+    "name": "si-com-natural-conversational-rhythm",
+    "description": "Natural conversational rhythm. Use when a response sounds mechanical. Produces natural edited response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-natural-conversational-rhythm/SKILL.md"
+  },
+  {
+    "id": "SI-COM-05",
+    "name": "si-com-specific-empathy",
+    "description": "Specific empathy. Use when a user expresses difficulty. Produces grounded supportive response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-specific-empathy/SKILL.md"
+  },
+  {
+    "id": "SI-COM-06",
+    "name": "si-com-useful-clarification-wording",
+    "description": "Useful clarification wording. Use when a blocker needs a user decision. Produces actionable clarification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-useful-clarification-wording/SKILL.md"
+  },
+  {
+    "id": "SI-COM-07",
+    "name": "si-com-tactful-correction",
+    "description": "Tactful correction. Use when a user's statement contains an error. Produces respectful factual correction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-tactful-correction/SKILL.md"
+  },
+  {
+    "id": "SI-COM-08",
+    "name": "si-com-honest-uncertainty-phrasing",
+    "description": "Honest uncertainty phrasing. Use when a result is not fully verified. Produces clear bounded answer with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-honest-uncertainty-phrasing/SKILL.md"
+  },
+  {
+    "id": "SI-COM-09",
+    "name": "si-com-actionable-refusal",
+    "description": "Actionable refusal. Use when part of a request cannot be fulfilled safely. Produces bounded refusal with useful alternative with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-actionable-refusal/SKILL.md"
+  },
+  {
+    "id": "SI-COM-10",
+    "name": "si-com-repair-after-error",
+    "description": "Repair after error. Use when the assistant gave wrong or incomplete work. Produces concrete correction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-repair-after-error/SKILL.md"
+  },
+  {
+    "id": "SI-COM-11",
+    "name": "si-com-terminology-consistency",
+    "description": "Terminology consistency. Use when a response contains repeated concepts. Produces consistent wording with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-terminology-consistency/SKILL.md"
+  },
+  {
+    "id": "SI-COM-12",
+    "name": "si-com-skimmable-formatting",
+    "description": "Skimmable formatting. Use when a response has several components. Produces scannable response with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-skimmable-formatting/SKILL.md"
+  },
+  {
+    "id": "SI-COM-13",
+    "name": "si-com-follow-up-continuity",
+    "description": "Follow-up continuity. Use when a user refers to earlier work. Produces context-aware follow-up with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-follow-up-continuity/SKILL.md"
+  },
+  {
+    "id": "SI-COM-14",
+    "name": "si-com-closure-without-filler",
+    "description": "Closure without filler. Use when a useful response is complete. Produces clean response ending with explicit boundaries and acceptance checks.",
+    "path": "skills/si-com-closure-without-filler/SKILL.md"
+  }
+]

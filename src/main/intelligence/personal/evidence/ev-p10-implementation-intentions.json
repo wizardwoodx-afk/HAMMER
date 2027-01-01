@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p10-implementation-intentions",
+  "version": 1,
+  "source": {
+    "title": "Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes",
+    "authors": ["Peter M. Gollwitzer", "Paschal Sheeran"],
+    "year": 2006,
+    "doi": "10.1016/S0065-2601(06)38002-1",
+    "url": "https://doi.org/10.1016/S0065-2601(06)38002-1",
+    "licence": "Publisher/DOI landing page; verify full-text licence"
+  },
+  "design": "Meta-analysis of 94 independent tests.",
+  "population": "Experimental studies of implementation intentions (if-then plans) and goal achievement across contexts.",
+  "findings": "Synthesizes 94 independent tests of implementation intentions - plans that specify a situational cue and the response it should trigger - and examines their effects on goal achievement and the processes behind them.",
+  "effectSizes": [],
+  "limitations": ["Effects depend on goal commitment, context and execution opportunities."],
+  "replication": "unknown",
+  "extractedSummary": "If-then planning links a concrete cue to an intended action; this meta-analysis synthesizes 94 independent tests of the approach.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

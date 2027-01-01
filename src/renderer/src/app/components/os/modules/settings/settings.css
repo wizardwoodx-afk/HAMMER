@@ -1,0 +1,20 @@
+/* ============================================================================
+   SETTINGS surface
+   ----------------------------------------------------------------------------
+   One quiet ambient wash behind the two-pane panel and the panel's own lift.
+   Scoped to the Settings module; the shell's tokens do the rest.
+   ========================================================================= */
+
+.settings-ambient {
+  background: radial-gradient(
+    110% 70% at 50% -18%,
+    color-mix(in oklch, var(--ring) 6%, transparent),
+    transparent 64%
+  );
+}
+
+.settings-panel {
+  box-shadow:
+    0 24px 64px -38px rgb(0 0 0 / 0.5),
+    0 1px 0 0 color-mix(in oklch, var(--foreground) 4%, transparent) inset;
+}

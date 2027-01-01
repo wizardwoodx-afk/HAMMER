@@ -1,0 +1,56 @@
+.si-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 56px;
+}
+.si-figures dd {
+  font-family: var(--font-display), serif;
+  font-size: 2.25rem;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.si-figures dt {
+  margin-top: 3px;
+  font-size: var(--t-12);
+  color: var(--muted-foreground);
+}
+.si-figures > div {
+  display: flex;
+  flex-direction: column;
+}
+.si-overview-pair {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 1080px) {
+  .si-overview-pair {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 52px;
+  }
+}
+.si-kinds {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 148px;
+}
+.si-kinds span {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: 2px;
+  border-radius: 7px;
+  background: linear-gradient(to top, color-mix(in oklab, var(--foreground) 4%, transparent), transparent 40%);
+}
+.si-kinds i {
+  min-height: 3px;
+  border-radius: 5px;
+  transition: opacity 160ms ease-out;
+}
+.si-kinds i[data-dim] {
+  opacity: 0.2;
+}

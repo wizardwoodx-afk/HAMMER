@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p15-distributed-practice",
+  "version": 1,
+  "source": {
+    "title": "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis",
+    "authors": ["Nicholas J. Cepeda", "Harold Pashler", "Edward Vul", "John T. Wixted", "Doug Rohrer"],
+    "year": 2006,
+    "doi": "10.1111/j.1467-9280.2006.01684.x",
+    "url": "https://doi.org/10.1111/j.1467-9280.2006.01684.x",
+    "licence": "Publisher/DOI landing page; verify full-text licence"
+  },
+  "design": "Quantitative review/meta-analysis of distributed-practice experiments.",
+  "population": "Verbal recall experiments.",
+  "findings": "Quantitative synthesis of distributed-practice experiments in verbal recall, examining how spacing repetitions over time relates to retention.",
+  "effectSizes": [],
+  "limitations": ["Spacing intervals depend on desired retention duration and material difficulty."],
+  "replication": "unknown",
+  "extractedSummary": "Spacing study sessions over time supports verbal recall better than concentrating them; the appropriate gap depends on how long the material must be retained.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

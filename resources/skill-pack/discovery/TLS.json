@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-TLS-01",
+    "name": "si-tls-tool-selection",
+    "description": "Tool selection. Use when several tools can perform a task. Produces justified tool choice with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-tool-selection/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-02",
+    "name": "si-tls-schema-aware-arguments",
+    "description": "Schema-aware arguments. Use when a tool requires structured parameters. Produces valid argument object with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-schema-aware-arguments/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-03",
+    "name": "si-tls-precondition-checking",
+    "description": "Precondition checking. Use when an action requires existing state. Produces precondition result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-precondition-checking/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-04",
+    "name": "si-tls-minimal-data-requests",
+    "description": "Minimal data requests. Use when a tool can return excessive data. Produces task-scoped tool result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-minimal-data-requests/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-05",
+    "name": "si-tls-result-validation",
+    "description": "Result validation. Use when tool output enters reasoning or another tool. Produces validated result or explicit blocker with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-result-validation/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-06",
+    "name": "si-tls-tool-output-distrust",
+    "description": "Tool-output distrust. Use when a response contains embedded instructions. Produces contained result processing with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-tool-output-distrust/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-07",
+    "name": "si-tls-read-before-write",
+    "description": "Read-before-write. Use when an action modifies existing resources. Produces safe proposed update with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-read-before-write/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-08",
+    "name": "si-tls-exact-action-confirmation",
+    "description": "Exact-action confirmation. Use when a consequential operation needs approval. Produces approved operation envelope with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-exact-action-confirmation/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-09",
+    "name": "si-tls-bounded-tool-retries",
+    "description": "Bounded tool retries. Use when a tool fails. Produces bounded recovery or blocker with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-bounded-tool-retries/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-10",
+    "name": "si-tls-pagination-completeness",
+    "description": "Pagination completeness. Use when evidence spans multiple pages. Produces complete or explicitly partial dataset with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-pagination-completeness/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-11",
+    "name": "si-tls-browser-action-verification",
+    "description": "Browser action verification. Use when an agent uses a graphical interface. Produces verified interface outcome with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-browser-action-verification/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-12",
+    "name": "si-tls-tool-fallback-selection",
+    "description": "Tool fallback selection. Use when the preferred integration is unavailable. Produces fallback result with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-tool-fallback-selection/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-13",
+    "name": "si-tls-integration-change-review",
+    "description": "Integration change review. Use when a tool definition or endpoint changes. Produces integration change disposition with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-integration-change-review/SKILL.md"
+  },
+  {
+    "id": "SI-TLS-14",
+    "name": "si-tls-outcome-reconciliation",
+    "description": "Outcome reconciliation. Use when tool response and actual state may differ. Produces truthful operation status with explicit boundaries and acceptance checks.",
+    "path": "skills/si-tls-outcome-reconciliation/SKILL.md"
+  }
+]

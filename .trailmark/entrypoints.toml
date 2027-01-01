@@ -1,0 +1,113 @@
+# Trailmark declared entrypoints — audit finding F-13.
+#
+# Trailmark 0.7.1 only auto-detects web-framework handlers (NestJS/Next.js/AWS
+# Lambda), pyproject `[project.scripts]` and language `main()` functions. This
+# is an Electron desktop app whose real attack surface is exposed through IPC
+# registration, a contextBridge preload API, loopback HTTP servers, an agent
+# tool registry and cron jobs. Those boundaries are declared here so that
+# `trailmark entrypoints` and the taint/attack-surface passes see them.
+#
+# Schema is the "repo-local override file" format from trailmark 0.7.1
+# (trailmark/analysis/entrypoints.py::_load_override_file). `file_glob` is a
+# slash-bounded, suffix-matched glob relative to the repo root (this file's
+# directory); inside one [[entrypoint]] conditions are ANDed; later entries
+# override earlier ones for the same node.
+#
+# Valid enums: kind = user_input|api|database|file_system|third_party
+#             trust = untrusted_external|semi_trusted_external|trusted_internal
+#             asset_value = high|medium|low
+
+# 1. Main-process IPC registration functions. Every ipcMain.handle/on listener
+#    is reachable from a renderer-controlled channel name + payload.
+[[entrypoint]]
+file_glob = "src/main/**/*.ts"
+name_regex = "^register[A-Za-z0-9]*Ipc$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "ipcMain handler registration (renderer-controlled channel payload)"
+
+# The cothink app-info listener uses ipcMain.on but is not named *Ipc.
+[[entrypoint]]
+file_glob = "src/main/cothinkEngine/service.ts"
+name_regex = "^registerCoThinkAppInfo$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "medium"
+description = "ipcMain.on app-info listener (renderer-controlled)"
+
+# 2. Preload bridge: everything exposed to the renderer via
+#    contextBridge.exposeInMainWorld('selfimpulse', api).
+[[entrypoint]]
+file_glob = "src/preload/index.ts"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "contextBridge API exposed to the untrusted renderer"
+
+# 3. Local loopback HTTP/.socket API request handlers. The name_regex keeps
+#    these to real request handlers / public API methods (not data getters).
+[[entrypoint]]
+file_glob = "src/main/services/table.ts"
+name_regex = "^(handleHostRequest|handleJoin|hostTable|joinTable|getState|setGoal|propose|turnKey|withdraw|publish|markDone|leave|guestPost|readJson|reply|bearer|listen)$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "Loopback table HTTP API request handler"
+
+[[entrypoint]]
+file_glob = "src/main/services/channels.ts"
+name_regex = "^(handleHttp|handleTelegram|startServer|startTelegram|pollTelegram|authorized|deliver|sendTelegram|broadcastNotification|upsert|remove)$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "Webhook/channel inbound HTTP handler"
+
+[[entrypoint]]
+file_glob = "src/main/auth/betterAuth.ts"
+name_regex = "^(performPkceFlow|connect|getStatus|generatePkce)$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "OAuth loopback callback HTTP handler"
+
+[[entrypoint]]
+file_glob = "src/main/engine/supervisor.ts"
+name_regex = "^(start|launch|status|stop)$"
+kind = "api"
+trust = "semi_trusted_external"
+asset_value = "medium"
+description = "Engine supervisor socket listener"
+
+[[entrypoint]]
+file_glob = "src/main/engine/bridge.ts"
+name_regex = "^(accept|handle|start|callTool|listTools)$"
+kind = "api"
+trust = "semi_trusted_external"
+asset_value = "medium"
+description = "Engine bridge socket listener"
+
+[[entrypoint]]
+file_glob = "src/main/selfimpulse/engine/cowork-engine.ts"
+name_regex = "^(handleInbound|route|initialize|startConfiguredChannels|configureChannel|registerChannel|channelStatus|createCoworkSession|cancelCoworkSession)$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "CoWork engine loopback HTTP request handler"
+
+# 4. Agent tool registry — tool implementations consume model/user input.
+[[entrypoint]]
+file_glob = "src/main/**/*.ts"
+name_regex = "^(registerAll|registerHostTools|registerTool|registerProbeTool)$"
+kind = "api"
+trust = "untrusted_external"
+asset_value = "high"
+description = "Agent/host tool registry registration (tool input is model-controlled)"
+
+# 5. Scheduled jobs — cron callbacks run with store-controlled definitions.
+[[entrypoint]]
+file_glob = "src/main/services/scheduler.ts"
+kind = "third_party"
+trust = "semi_trusted_external"
+asset_value = "medium"
+description = "Cron-scheduled job execution"

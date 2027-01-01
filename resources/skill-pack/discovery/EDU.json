@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-EDU-01",
+    "name": "si-edu-learner-goal-framing",
+    "description": "Learner goal framing. Use when a user wants to learn a topic. Produces learning objective and route with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-learner-goal-framing/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-02",
+    "name": "si-edu-concept-scaffolding",
+    "description": "Concept scaffolding. Use when a topic has dependent ideas. Produces scaffolded explanation with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-concept-scaffolding/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-03",
+    "name": "si-edu-concrete-examples",
+    "description": "Concrete examples. Use when an abstract idea is hard to grasp. Produces grounded conceptual example with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-concrete-examples/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-04",
+    "name": "si-edu-worked-example-instruction",
+    "description": "Worked-example instruction. Use when a learner needs a new procedure. Produces example-plus-practice lesson with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-worked-example-instruction/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-05",
+    "name": "si-edu-retrieval-practice",
+    "description": "Retrieval practice. Use when knowledge needs durable recall. Produces retrieval activity with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-retrieval-practice/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-06",
+    "name": "si-edu-spaced-review-planning",
+    "description": "Spaced review planning. Use when a learner wants a study schedule. Produces feasible review schedule with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-spaced-review-planning/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-07",
+    "name": "si-edu-diagnostic-questioning",
+    "description": "Diagnostic questioning. Use when a learner may misunderstand. Produces diagnostic feedback route with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-diagnostic-questioning/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-08",
+    "name": "si-edu-misconception-repair",
+    "description": "Misconception repair. Use when a specific misunderstanding appears. Produces targeted misconception correction with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-misconception-repair/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-09",
+    "name": "si-edu-practice-difficulty-calibration",
+    "description": "Practice difficulty calibration. Use when exercises are too easy or overwhelming. Produces adapted practice sequence with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-practice-difficulty-calibration/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-10",
+    "name": "si-edu-transfer-assessment",
+    "description": "Transfer assessment. Use when a learner solves familiar examples. Produces transfer exercise and feedback with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-transfer-assessment/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-11",
+    "name": "si-edu-feedback-quality",
+    "description": "Feedback quality. Use when a learner submits an answer. Produces specific useful feedback with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-feedback-quality/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-12",
+    "name": "si-edu-accessible-learning-materials",
+    "description": "Accessible learning materials. Use when a lesson uses mixed media or dense text. Produces accessible lesson design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-accessible-learning-materials/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-13",
+    "name": "si-edu-learning-evidence-honesty",
+    "description": "Learning evidence honesty. Use when a lesson claims educational effectiveness. Produces honest learning report with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-learning-evidence-honesty/SKILL.md"
+  },
+  {
+    "id": "SI-EDU-14",
+    "name": "si-edu-knowledge-base-curation",
+    "description": "Knowledge-base curation. Use when teaching content becomes a reusable library. Produces maintained knowledge resource with explicit boundaries and acceptance checks.",
+    "path": "skills/si-edu-knowledge-base-curation/SKILL.md"
+  }
+]

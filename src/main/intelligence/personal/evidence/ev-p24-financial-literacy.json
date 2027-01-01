@@ -1,0 +1,23 @@
+{
+  "kind": "evidence",
+  "id": "ev-p24-financial-literacy",
+  "version": 1,
+  "source": {
+    "title": "The Economic Importance of Financial Literacy: Theory and Evidence",
+    "authors": ["Annamaria Lusardi", "Olivia S. Mitchell"],
+    "year": 2014,
+    "doi": "10.1257/jel.52.1.5",
+    "url": "https://www.aeaweb.org/articles?id=10.1257/jel.52.1.5",
+    "licence": "Publisher/DOI landing page; verify full-text licence"
+  },
+  "design": "Research review.",
+  "population": "Households and individuals; theoretical and empirical literature on financial literacy.",
+  "findings": "Reviews theoretical and empirical evidence on financial literacy and how it relates to economic decisions, covering core household-finance concepts such as compounding.",
+  "effectSizes": [],
+  "limitations": ["Financial education effects vary; do not treat general education as individualized financial advice."],
+  "replication": "unknown",
+  "extractedSummary": "Financial literacy is reviewed as a determinant of economic decision-making; general education is not the same as individualized financial advice.",
+  "strength": "weak",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00Z"
+}

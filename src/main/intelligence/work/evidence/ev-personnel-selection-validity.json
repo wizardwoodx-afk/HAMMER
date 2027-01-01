@@ -1,0 +1,27 @@
+{
+  "kind": "evidence",
+  "id": "ev-personnel-selection-validity",
+  "version": 1,
+  "source": {
+    "title": "Revisiting Meta-Analytic Estimates of Validity in Personnel Selection: Addressing Systematic Overcorrection for Restriction of Range",
+    "authors": ["Paul R. Sackett", "Charlene Zhang", "Christopher M. Berry", "Filip Lievens"],
+    "year": 2022,
+    "doi": "10.1037/apl0000994",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34968080/",
+    "licence": "Publisher/DOI landing page; verify full-text licence",
+    "publicationStatus": "unknown"
+  },
+  "design": "Reanalysis of prior validity meta-analyses; critiques range-restriction corrections.",
+  "findings": "Not yet extracted. The corpus row identifies a reanalysis of meta-analytic validity estimates in personnel selection that addresses systematic overcorrection for range restriction. No validity coefficient is recorded in this repository.",
+  "effectSizes": [],
+  "limitations": [
+    "The corpus warns that job analysis and local validation are still required and fairness must be audited in the actual hiring context.",
+    "The workbook selection tier (S) is a selection priority, not evidence strength.",
+    "No effect size was extracted in this repository; validity estimates must be read from the paper before use."
+  ],
+  "replication": "unknown",
+  "extractedSummary": "Reanalysis of personnel-selection validity meta-analyses that corrects systematic range-restriction overcorrection. The corpus suggests preferring job-specific structured interviews, job-knowledge tests and work samples, and examining predictive validity together with adverse impact; those are suggestions, not extracted findings.",
+  "strength": "moderate",
+  "reviewStatus": "candidate",
+  "createdAt": "2026-12-23T00:00:00.000Z"
+}

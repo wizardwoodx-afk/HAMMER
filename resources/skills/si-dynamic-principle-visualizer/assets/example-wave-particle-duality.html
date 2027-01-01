@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波粒二象性完全图解 · 动静结合认知法</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#1F1E1A;font-family:"Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.page{max-width:920px;margin:0 auto;padding:0 20px 80px}
+.hero{padding:52px 0 26px;border-bottom:1px solid #ECEAE2}
+.hero .kicker{font-size:13px;color:#C46A0A;font-weight:500;letter-spacing:2px}
+.hero h1{font-size:29px;font-weight:600;margin:8px 0 10px;line-height:1.4}
+.hero p{color:#6B695F;margin:0;max-width:680px}
+.method-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.method-chain .mnode{display:block;width:100%;text-align:center;background:#1F1E1A;color:#F5F4EF;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:500}
+@media (max-width:560px){.method-chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab{background:#ffffff;padding:12px 0 10px;border-bottom:1px solid #ECEAE2}
+.lab .frame{background:#FBFAF6;border:1px solid #ECEAE2;border-radius:14px;padding:6px 10px 2px}
+.subview{margin:8px 0 4px;background:#ffffff;border:1px dashed #D3D1C7;border-radius:10px;padding:8px 10px}
+.subview .viewtitle{font-size:12px;font-weight:600;color:#854F0B;margin-bottom:4px}
+.labhead{padding:6px 6px 2px;text-align:center}
+.labhead b{display:block;font-size:15px;font-weight:500;color:#1F1E1A}
+.labhead span{display:block;font-size:12px;color:#6B695F;margin-top:2px}
+svg{width:100%;height:auto;display:block}
+.th{font-size:15px;font-weight:500;fill:#1F1E1A}
+.ts{font-size:12px;fill:#6B695F}
+.tb{font-size:12px;fill:#3B3A34}
+.tn{font-size:13px;font-weight:500;fill:#1F1E1A}
+.tl{paint-order:stroke;stroke:#FBFAF6;stroke-width:3.6px;stroke-linejoin:round}
+.ctrl{display:flex;align-items:center;gap:14px;margin:6px 4px 2px;font-size:13px;color:#6B695F;flex-wrap:wrap}
+.btn{padding:5px 16px;border-radius:8px;border:1px solid #D3D1C7;background:#ffffff;color:#1F1E1A;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#888780}
+.btn.warn{background:#FFF6E8;border-color:#EF9F27;color:#854F0B}
+.spd{display:flex;align-items:center;gap:8px}
+.spd input{width:96px;accent-color:#C46A0A}
+.chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#3B3A34}
+.chk input{accent-color:#C46A0A;width:15px;height:15px}
+.rpm{margin-left:auto;font-variant-numeric:tabular-nums}
+.stepbar{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:8px 4px 0}
+.stepnode{flex:1;min-width:62px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;background:none;border:none;font-family:inherit;padding:0}
+.stepnode .dot{width:26px;height:26px;border-radius:50%;border:1.5px solid #B4B2A9;background:#fff;color:#6B695F;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:2}
+.stepnode .lab2{font-size:11px;color:#8A877C;margin-top:4px;white-space:nowrap}
+.stepnode:not(:last-child)::after{content:'';position:absolute;top:13px;left:calc(50% + 14px);right:calc(-50% + 14px);height:1.5px;background:#D3D1C7;z-index:1}
+.stepnode.on .dot{background:#EF9F27;border-color:#D97E06;color:#1F1E1A;font-weight:600}
+.stepnode.on .lab2{color:#854F0B;font-weight:600}
+.steppanel{display:flex;align-items:center;gap:12px;margin:8px 4px 2px;background:#FFF6E8;border:1px solid #F2D9A7;border-radius:10px;padding:8px 14px;font-size:13px}
+.steppanel .st{flex:none;font-weight:600;color:#854F0B;white-space:nowrap}
+.steppanel .sx{color:#3B3A34}
+.steppanel .snav{margin-left:auto;flex:none;display:flex;gap:8px}
+.steppanel .snav button{padding:3px 12px;font-size:12px}
+section{padding:36px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-num{flex:none;width:30px;height:30px;border-radius:50%;background:#1F1E1A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.sec-head h2{font-size:21px;font-weight:600;margin:0}
+.sec-sub{color:#6B695F;font-size:14px;margin:0 0 16px 42px}
+.quote{border-left:3px solid #EF9F27;background:#FBFAF6;padding:10px 16px;margin:0 0 18px 42px;font-size:13px;color:#6B695F;border-radius:0 8px 8px 0}
+.figure{margin:14px 0 16px;background:#FBFAF6;border:1px solid #ECEAE2;border-radius:12px;padding:12px 14px}
+.figure .figtitle{font-size:13px;font-weight:600;color:#854F0B;margin-bottom:6px}
+.figure svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#6B695F;margin:8px 2px 0;line-height:1.6}
+.legend{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:8px 6px 0;font-size:12px;color:#6B695F}
+.legend .li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .sw{flex:none;width:20px;height:10px;border-radius:3px;display:inline-block}
+.legend .sw-crest{background:none;border-top:1.5px solid #C46A0A;height:0}
+.legend .sw-trough{background:none;border-top:1.5px dashed #B4B2A9;height:0}
+.legend .sw-dot{background:#EF9F27;border:1px solid #D97E06;width:10px;height:10px;border-radius:50%}
+.legend .sw-fence{background:#EF9F27;border:1px solid #D97E06;width:6px;height:14px;border-radius:1px}
+.legend .sw-det-on{background:#FCEBEB;border:1px solid #E24B4A}
+.legend .sw-det{background:#F5F4EF;border:1px solid #A5A297}
+.legend .lnote{margin-left:8px;color:#8A877C}
+.readout{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:8px 4px 0;background:#FFF6E8;border:1px solid #F2D9A7;border-radius:10px;padding:7px 12px;font-size:13px;color:#6B695F}
+.readout .ro{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+.readout .ro b{color:#854F0B;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 4px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #D3D1C7;background:#FBFAF6;border-radius:999px;padding:2px 10px;font-size:12px;color:#3B3A34}
+.chip b{font-weight:600;color:#1F1E1A}
+.chip.on{background:#EAF3DE;border-color:#639922}
+.chip.off{background:#F5F4EF}
+.part b .no{color:#C46A0A;margin-right:6px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FBFAF6;border:1px solid #ECEAE2;border-radius:12px;padding:16px}
+.flow .node{background:#fff;border:1px solid #D3D1C7;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:500}
+.flow .node.box{border-style:dashed;border-color:#C46A0A;background:#FFF6E8}
+.flow .outbranch{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+.flow .outline{display:inline-flex;align-items:center;gap:8px}
+.flow .arr{color:#C46A0A;font-weight:600}
+.partgroup{margin-bottom:16px}
+.partgroup .gname{font-size:13px;font-weight:600;color:#854F0B;margin-bottom:8px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.part{border:1px solid #ECEAE2;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff;transition:border-color .15s;text-align:left;font-family:inherit;font-size:14px}
+.part:hover{border-color:#C46A0A}
+.part b{display:block;font-weight:600;margin-bottom:2px}
+.part span{color:#6B695F;font-size:13px;line-height:1.5;display:block}
+.hint{font-size:13px;color:#C46A0A;margin:10px 0 0}
+.tablewrap{overflow-x:auto}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid td,table.grid th{border:1px solid #ECEAE2;padding:9px 10px;text-align:center}
+table.grid th{background:#FBFAF6;font-weight:600}
+table.grid td:first-child{font-weight:600;text-align:left;background:#FBFAF6}
+table.grid td.hot{background:#FFF1D6;color:#854F0B;font-weight:600}
+table.grid td.act{background:#FAEEDA}
+table.terms{width:100%;border-collapse:collapse;font-size:14px}
+table.terms td{border-bottom:1px solid #ECEAE2;padding:10px 8px;vertical-align:top}
+table.terms td:first-child{font-weight:600;white-space:nowrap;width:150px}
+.envcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.env{border:1px solid #ECEAE2;border-radius:10px;padding:12px 14px;background:#fff}
+.env b{display:block;font-weight:600;margin-bottom:2px;font-size:14px}
+.env span{color:#6B695F;font-size:13px;line-height:1.5;display:block}
+.q{border:1px solid #ECEAE2;border-radius:12px;padding:16px;margin-bottom:14px;background:#fff}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .opt{display:block;width:100%;text-align:left;border:1px solid #ECEAE2;background:#FBFAF6;border-radius:8px;padding:9px 14px;margin:6px 0;cursor:pointer;font-size:14px;font-family:inherit}
+.q .opt:hover{border-color:#888780}
+.q .opt.right{background:#EAF3DE;border-color:#639922}
+.q .opt.wrong{background:#FCEBEB;border-color:#E24B4A}
+.q .exp{display:none;font-size:13px;color:#6B695F;margin-top:8px;border-top:1px dashed #ECEAE2;padding-top:8px}
+.q.done .exp{display:block}
+.summary{background:#1F1E1A;color:#F5F4EF;border-radius:14px;padding:26px 28px;margin-top:40px}
+.summary h2{margin:0 0 10px;font-size:19px}
+.summary p{margin:6px 0;color:#D3D1C7;font-size:14px}
+.summary .chant{font-size:17px;color:#FAC775;font-weight:600;letter-spacing:1px}
+.backtop{position:fixed;right:22px;bottom:22px;z-index:20}
+@media (max-width:560px){.stepnode:not(:last-child)::after{display:none}
+.stepnode{min-width:25%;margin-bottom:6px}.stepnode .lab2{white-space:normal;font-size:10px;text-align:center;line-height:1.25}
+.steppanel{flex-wrap:wrap;gap:6px}.steppanel .st{white-space:normal;flex:1 1 100%}.steppanel .snav{margin-left:0}}
+@media (max-width:640px){.rpm{margin-left:0}}
+#eng .hl,#eng .hl *{stroke:#D96C06 !important}
+#ringsA,#ringsB,#ringsT,#pkA,#pkB,#rayA,#rayB,#hero,#flash,#hitMark{transition:opacity .28s}
+#detA,#detB{transition:fill .28s,stroke .28s}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="kicker">INTERACTIVE LESSON · 动静结合认知法</div>
+<h1>波粒二象性：一发电子只打出一个点，一万发却长出明暗条纹</h1>
+<p>这套装置的诡异之处在于：<b>静态结构</b>里没有任何「既像波又像粒」的零件，<b>动态行为</b>却同时给出两种互斥的表现——单发局域成一个点（粒性），大量落点的分布却由波动的振幅决定（波性）。本页按「表象 → 结构 → 流程 → 融合 → 环境 → 复盘」的认知链组织，动画支持<b>自动运转</b>与<b>分步点击</b>两种模式，还配了一个能真的把条纹毁掉的开关。</p>
+<div class="method-chain">
+<span class="mnode">① 表象观察（黑盒）</span>
+<span class="mnode">② 静态分解（结构）</span>
+<span class="mnode">③ 动态分析（流程）</span>
+<span class="mnode">④ 动静融合（协同）</span>
+<span class="mnode">⑤ 环境场景（关系）</span>
+<span class="mnode">⑥ 复盘自测（闭环）</span>
+</div>
+</header>
+
+<div class="lab" id="lab">
+<div class="frame">
+<div class="labhead">
+<b>双缝干涉装置 · 单电子发射运转示意</b>
+<span>缝距 d = 250 px · 缝宽 a = 40 px · 缝到屏 L = 420 px · 波长 λ = 30 px × 缩放（图内数值自洽，比例经示意放大）</span>
+</div>
+<svg id="eng" viewBox="0 0 1000 575" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>双缝实验单电子发射运转动画</title>
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="8" stroke="#B4B2A9" stroke-width="0.7"/>
+</pattern>
+<clipPath id="field"><rect x="447" y="40" width="403" height="500"/></clipPath>
+<marker id="flw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#C46A0A" stroke-width="1.5" stroke-linecap="round"/>
+</marker>
+</defs>
+
+<!-- ① 电子枪 -->
+<g id="pGun">
+<rect x="46" y="266" width="104" height="68" rx="10" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.4"/>
+<rect x="60" y="286" width="34" height="28" rx="5" fill="#fff" stroke="#3B3A34" stroke-width="1.2"/>
+<text class="ts" x="77" y="305" text-anchor="middle">阴极</text>
+<text class="ts tl" x="46" y="256">① 电子枪（热阴极）</text>
+</g>
+<!-- ② 加速栅极 -->
+<g id="pAnode">
+<line x1="210" y1="252" x2="210" y2="348" stroke="#3B3A34" stroke-width="1.6"/>
+<g stroke="#3B3A34" stroke-width="1.2">
+<line x1="202" y1="264" x2="218" y2="264"/><line x1="202" y1="288" x2="218" y2="288"/>
+<line x1="202" y1="312" x2="218" y2="312"/><line x1="202" y1="336" x2="218" y2="336"/>
+</g>
+<text class="ts tl" x="210" y="244" text-anchor="middle">② 加速栅 V</text>
+<text class="ts tl" x="210" y="366" text-anchor="middle">锁死 λ = h / p</text>
+</g>
+<!-- ③ 准直光阑 -->
+<g id="pColl">
+<rect x="268" y="240" width="14" height="48" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.3"/>
+<rect x="268" y="312" width="14" height="48" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.3"/>
+<text class="ts tl" x="275" y="232" text-anchor="middle">③ 准直</text>
+</g>
+<line x1="150" y1="300" x2="858" y2="300" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="7 6"/>
+<text class="ts tl" x="162" y="281">光轴 y = 300（中央零级）</text>
+
+<!-- ④ 挡板 + ⑤⑥ 双缝 -->
+<g id="pBar">
+<rect x="430" y="40" width="16" height="118" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.4"/>
+<rect x="430" y="197" width="16" height="206" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.4"/>
+<rect x="430" y="447" width="16" height="93" fill="url(#hatch)" stroke="#3B3A34" stroke-width="1.4"/>
+<text class="ts tl" x="422" y="66" text-anchor="end">④ 挡板</text>
+</g>
+<text class="tb tl" id="lblA" x="424" y="171" text-anchor="end">⑤ 缝 A（y = 175）</text>
+<text class="tb tl" id="lblB" x="424" y="434" text-anchor="end">⑥ 缝 B（y = 425）</text>
+<g id="pDim" stroke="#854F0B" stroke-width="1" fill="none">
+<line x1="400" y1="175" x2="400" y2="425"/>
+<line x1="394" y1="175" x2="406" y2="175"/><line x1="394" y1="425" x2="406" y2="425"/>
+<text class="ts tl" x="392" y="304" text-anchor="end" fill="#854F0B">缝距 d = 250</text>
+</g>
+
+<!-- ⑦ which-path 探测器 -->
+<g id="pDetA">
+<rect id="detA" x="452" y="100" width="58" height="28" rx="6" fill="#F5F4EF" stroke="#A5A297" stroke-width="1.2"/>
+<text class="ts tl" x="481" y="118" text-anchor="middle">探测 A</text>
+<path d="M470 128 L470 150 L446 168" fill="none" stroke="#A5A297" stroke-width="1.1" stroke-dasharray="4 3"/>
+</g>
+<g id="pDetB">
+<rect id="detB" x="452" y="472" width="58" height="28" rx="6" fill="#F5F4EF" stroke="#A5A297" stroke-width="1.2"/>
+<text class="ts tl" x="481" y="490" text-anchor="middle">探测 B</text>
+<path d="M470 472 L470 452 L446 432" fill="none" stroke="#A5A297" stroke-width="1.1" stroke-dasharray="4 3"/>
+</g>
+
+<!-- ⑨ 概率幅的波前（JS 生成圆环） -->
+<g id="pField" clip-path="url(#field)">
+<g id="ringsB" fill="none" stroke="#B4B2A9" stroke-width="0.9" stroke-dasharray="5 5" opacity="0.5"></g>
+<g id="ringsT" fill="none" stroke="#B4B2A9" stroke-width="0.8" stroke-dasharray="4 5" opacity="0.42"></g>
+<g id="ringsA" fill="none" stroke="#C46A0A" stroke-width="1" opacity="0.62"></g>
+</g>
+<text class="ts tl" x="632" y="52" text-anchor="middle">⑨ 波前：实环 = 波峰，虚环 = 波谷</text>
+
+<!-- ⑧ 探测屏 -->
+<g id="pScreen">
+<rect x="850" y="60" width="18" height="480" rx="3" fill="#fff" stroke="#3B3A34" stroke-width="1.4"/>
+<text class="ts tl" x="840" y="52" text-anchor="end">⑧ 探测屏</text>
+</g>
+<g id="theory"></g>
+<g id="hits"></g>
+<text class="ts tl" id="lblN" x="859" y="556" text-anchor="middle">屏上已记录 0 个点</text>
+
+<!-- 飞行标记 -->
+<g id="moving">
+<line id="rayA" x1="438" y1="175" x2="858" y2="300" stroke="#D96C06" stroke-width="1.1" stroke-dasharray="6 5" opacity="0"/>
+<line id="rayB" x1="438" y1="425" x2="858" y2="300" stroke="#D96C06" stroke-width="1.1" stroke-dasharray="6 5" opacity="0"/>
+<g id="pkA" opacity="0"><circle r="5.5" fill="#FFF1D6" stroke="#D97E06" stroke-width="1.2"/></g>
+<g id="pkB" opacity="0"><circle r="5.5" fill="#FFF1D6" stroke="#D97E06" stroke-width="1.2"/></g>
+<circle id="flash" cx="858" cy="300" r="12" fill="none" stroke="#D96C06" stroke-width="2" opacity="0"/>
+<g id="hero" opacity="0">
+<circle r="10" fill="#EF9F27" opacity="0.22"/>
+<circle r="4.6" fill="#D96C06"/>
+</g>
+</g>
+
+<!-- 标尺与尺寸 -->
+<g id="pScale">
+<line id="scaleBar" x1="60" y1="500" x2="90" y2="500" stroke="#854F0B" stroke-width="1.4"/>
+<line x1="60" y1="493" x2="60" y2="507" stroke="#854F0B" stroke-width="1.4"/>
+<line id="scaleTick" x1="90" y1="493" x2="90" y2="507" stroke="#854F0B" stroke-width="1.4"/>
+<text class="ts tl" x="98" y="504" id="scaleTxt">λ = 30 px</text>
+</g>
+<g stroke="#854F0B" stroke-width="1" fill="none">
+<line x1="438" y1="562" x2="858" y2="562" marker-start="url(#flw)" marker-end="url(#flw)"/>
+<line x1="438" y1="556" x2="438" y2="568"/><line x1="858" y1="556" x2="858" y2="568"/>
+<text class="ts tl" x="648" y="556" text-anchor="middle" fill="#854F0B">缝到屏 L = 420 px</text>
+</g>
+</svg>
+
+<div class="subview" id="subview">
+<div class="viewtitle">第二视图 · 屏上分布：逐点累积的直方图 vs 理论 |ψ|²（与主图同一相位、同一开关）</div>
+<svg id="eng2" viewBox="0 0 1000 250" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>屏上概率分布与累积计数</title>
+<g id="scene2">
+<rect x="90" y="42" width="810" height="128" fill="#ffffff"/>
+<g id="histG"></g>
+<path id="ghostPath" fill="none" stroke="#B4B2A9" stroke-width="1.3" stroke-dasharray="5 4"/>
+<path id="pdfPath" fill="none" stroke="#C46A0A" stroke-width="1.9"/>
+<line id="hitMark" x1="450" y1="42" x2="450" y2="170" stroke="#D96C06" stroke-width="1.6" opacity="0.16"/>
+<line x1="90" y1="170" x2="900" y2="170" stroke="#3B3A34" stroke-width="1.1"/>
+<g id="tickG"></g>
+<g id="dyG" stroke="#854F0B" stroke-width="1.2">
+<line id="dyL1" x1="450" y1="200" x2="450" y2="210"/>
+<line id="dyL2" x1="503" y1="200" x2="503" y2="210"/>
+<line id="dySeg" x1="450" y1="205" x2="503" y2="205"/>
+</g>
+<text class="ts" id="dyTxt" x="476" y="222" text-anchor="middle" fill="#854F0B">Δy</text>
+<text class="ts" id="paraTxt" x="90" y="222">近轴式 λL/d</text>
+<text class="ts" x="82" y="174" text-anchor="end">0</text>
+<text class="ts" x="82" y="48" text-anchor="end">峰值</text>
+<text class="ts" x="90" y="244">屏上端 y = 60</text>
+<text class="ts" x="900" y="244" text-anchor="end">屏下端 y = 540</text>
+<text class="ts" x="495" y="26" text-anchor="middle" id="modeTxt">干涉开</text>
+</g>
+</svg>
+</div>
+
+<div class="legend">
+<span class="li"><i class="sw sw-crest"></i>实线圆环 = 波峰（同相）</span>
+<span class="li"><i class="sw sw-trough"></i>虚线圆环 = 波谷</span>
+<span class="li"><i class="sw sw-dot"></i>橙点 = 一发电子的命中</span>
+<span class="li"><i class="sw sw-fence"></i>屏右短条 = 理论 |ψ|²</span>
+<span class="li"><i class="sw sw-det-on"></i>探测器亮红 = 已取到哪条缝的信息</span>
+<span class="lnote">①–⑨ 编号见第 2 节静态标注图</span>
+</div>
+<div class="readout">
+<span class="ro">相位 <b id="ro1">0°</b></span>
+<span class="ro">本发落点 <b id="ro2">—</b></span>
+<span class="ro">路径差 Δ <b id="ro3">—</b></span>
+<span class="ro">条纹间距 Δy <b id="ro4">—</b></span>
+<span class="ro">已发射 <b id="ro5">0</b></span>
+</div>
+<div class="chips" id="stateChips"></div>
+<div class="ctrl">
+<button class="btn" id="engBtn">暂停</button>
+<span class="spd"><span>速度</span><input type="range" id="engSpd" min="0.25" max="3" step="0.25" value="1"><span id="engSpdV">1×</span></span>
+<span class="spd"><span>λ 缩放</span><input type="range" id="lamSpd" min="0.6" max="1.8" step="0.1" value="1"><span id="lamV">30 px</span></span>
+<label class="chk"><input type="checkbox" id="wpChk"><span>装 which-path 探测器（观测走哪条缝）</span></label>
+<span class="rpm" id="engNote">1 发 / 4.80 s</span>
+</div>
+<div class="stepbar" id="stepBar"></div>
+<div class="steppanel">
+<span class="st" id="stepT">自动运转模式</span>
+<span class="sx" id="stepX">点下方步骤点可切换到分步演示：一发电子的完整行程被切成 8 个关键时刻，随你点击定格。</span>
+<span class="snav">
+<button class="btn" onclick="prevStep()">‹ 上一步</button>
+<button class="btn warn" onclick="nextStep()">下一步 ›</button>
+</span>
+</div>
+<p class="figcap">读法：主图看一发电子怎么走——第一遍只盯橙色标记点（180° 起它变成两个），第二遍同时看两族圆环的交点连成的射线，那条射线就是副图里亮纹的方向。两图共用同一相位与同一开关，分步定格时同步冻结。①–⑨ 编号见第 2 节静态标注图。数据口径：屏上分布用<b>精确几何</b>路径差 Δ = r<sub>B</sub> − r<sub>A</sub> 计算（不是近轴近似），Δy 由曲线上的亮纹实测平均得到；λ = 30 px 是把真实实验里 λ/d ≈ 10⁻⁵ 放大到示意用的 0.12，因此圆环画得开、可见条纹数比真实实验少；自动模式每周期只画一个「主角」电子的完整行程，另按同一 |ψ|² 分布折算补记 5 发历史命中（真实实验每秒上万亿发），屏上点上限 420；改 λ 或开关探测器都会清空累积，条纹从 0 重新长。另有一处讲解用的取舍必须说清：读数条从 0° 起就把「本发抽样点」显示出来，真实实验里这个数在命中之前是不可知的——提前公布只是为了让你能在分步模式下对照 Δ 与曲线；请把它当作「答案先写在黑板上」的教具，而不是实验的一部分。</p>
+</div>
+</div>
+
+<section>
+<div class="sec-head"><span class="sec-num">1</span><h2>表象观察：先把它当黑盒</h2></div>
+<p class="sec-sub">第一步不解释量子力学，只看这台机器对外表现出什么。</p>
+<div class="quote">「对事物的观察包括了静态结构 + 动态生命周期 + 环境场景三个方面的内容。」</div>
+<p>从外面看，装置只做一件事：<b>一份一份地送进电子，屏上却长出连续的明暗条纹</b>。再把电子流调到「任意时刻只有一发在飞」，条纹照样长出来——这个结论在黑盒层面就足够颠覆直觉：</p>
+<div class="flow">
+<span class="node">单能电子束（输入：动能 eV）</span><span class="arr">→</span>
+<span class="node box">双缝装置（黑盒）</span>
+<span class="outbranch">
+<span class="outline"><span class="arr">→</span><span class="node">明暗相间的条纹（主输出：图样）</span></span>
+<span class="outline"><span class="arr">↳</span><span class="node">每发一个局域亮点 + 屏被加热（副产物：读数）</span></span>
+</span>
+</div>
+<p>黑盒结论：这台机器的<b>最小事件是粒子</b>（整发出现的一个点），<b>统计规律是波</b>（由振幅平方决定的条纹分布）。带着这个矛盾打开黑盒。</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">2</span><h2>静态分解：它由什么组成</h2></div>
+<p class="sec-sub">沿空间维度拆解。编号与静态标注图、动画一致；点部件卡片，动画里对应零件会亮成琥珀色。</p>
+<div class="quote">「它由什么构成？核心方法是分解、分类、结构化——分解需符合 MECE 法则，同层必须粒度一致。」</div>
+<figure class="figure">
+<div class="figtitle">静态标注图 · 双缝装置侧视（编号与部件卡、动画一致）</div>
+<svg viewBox="0 0 760 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>双缝干涉装置静态结构标注</title>
+<defs>
+<pattern id="hatch2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="8" stroke="#B4B2A9" stroke-width="0.7"/>
+</pattern>
+<marker id="flw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#C46A0A" stroke-width="1.5" stroke-linecap="round"/>
+</marker>
+</defs>
+<line x1="60" y1="165" x2="660" y2="165" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="7 6"/>
+<rect x="52" y="132" width="76" height="50" rx="9" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.4"/>
+<rect x="64" y="146" width="26" height="22" rx="4" fill="#fff" stroke="#3B3A34" stroke-width="1.1"/>
+<line x1="186" y1="122" x2="186" y2="208" stroke="#3B3A34" stroke-width="1.5"/>
+<line x1="178" y1="134" x2="194" y2="134" stroke="#3B3A34" stroke-width="1.1"/>
+<line x1="178" y1="164" x2="194" y2="164" stroke="#3B3A34" stroke-width="1.1"/>
+<line x1="178" y1="196" x2="194" y2="196" stroke="#3B3A34" stroke-width="1.1"/>
+<rect x="240" y="118" width="10" height="34" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.2"/>
+<rect x="240" y="178" width="10" height="34" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.2"/>
+<rect x="356" y="60" width="12" height="72" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.3"/>
+<rect x="356" y="150" width="12" height="30" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.3"/>
+<rect x="356" y="240" width="12" height="62" fill="url(#hatch2)" stroke="#3B3A34" stroke-width="1.3"/>
+<rect x="374" y="96" width="44" height="22" rx="5" fill="#F5F4EF" stroke="#A5A297" stroke-width="1.1"/>
+<rect x="374" y="212" width="44" height="22" rx="5" fill="#F5F4EF" stroke="#A5A297" stroke-width="1.1"/>
+<path d="M392 118 L392 132 L368 141" fill="none" stroke="#A5A297" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M392 212 L392 198 L368 189" fill="none" stroke="#A5A297" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="430" cy="112" r="16" fill="none" stroke="#C46A0A" stroke-width="1" opacity="0.7"/>
+<circle cx="430" cy="112" r="28" fill="none" stroke="#C46A0A" stroke-width="1" opacity="0.5"/>
+<circle cx="430" cy="218" r="16" fill="none" stroke="#C46A0A" stroke-width="1" opacity="0.7"/>
+<circle cx="430" cy="218" r="28" fill="none" stroke="#C46A0A" stroke-width="1" opacity="0.5"/>
+<rect x="636" y="70" width="14" height="190" rx="3" fill="#fff" stroke="#3B3A34" stroke-width="1.4"/>
+<g stroke="#854F0B" stroke-width="1" fill="none">
+<line x1="340" y1="112" x2="340" y2="218"/><line x1="334" y1="112" x2="346" y2="112"/><line x1="334" y1="218" x2="346" y2="218"/>
+<line x1="362" y1="284" x2="643" y2="284" marker-start="url(#flw2)" marker-end="url(#flw2)"/>
+<line x1="362" y1="278" x2="362" y2="290"/><line x1="643" y1="278" x2="643" y2="290"/>
+</g>
+<g class="ts" fill="#854F0B">
+<text x="336" y="168" text-anchor="end">d = 250</text>
+<text x="500" y="278" text-anchor="middle">L = 420</text>
+</g>
+<g stroke="#B4B2A9" stroke-width="1" fill="none">
+<path d="M90 132 L90 46"/><path d="M186 122 L186 34"/><path d="M245 118 L245 16"/>
+<path d="M362 60 L362 34"/><path d="M430 84 L470 44"/><path d="M396 96 L396 54"/><path d="M650 70 L650 40"/>
+</g>
+<g class="ts">
+<text x="90" y="42" text-anchor="middle">① 电子枪</text>
+<text x="186" y="30" text-anchor="middle">② 加速栅</text>
+<text x="250" y="20" text-anchor="start">③ 准直光阑</text>
+<text x="362" y="30" text-anchor="middle">④ 挡板</text>
+<text x="474" y="42">⑨ 波前（实环峰 / 虚环谷）</text>
+<text x="396" y="50" text-anchor="middle">⑦ 探测器 ×2</text>
+<text x="650" y="36" text-anchor="middle">⑧ 探测屏</text>
+</g>
+<g class="tb">
+<text x="330" y="112" text-anchor="end">⑤ 缝 A</text>
+<text x="330" y="222" text-anchor="end">⑥ 缝 B</text>
+</g>
+<text class="ts" x="60" y="316">斜影线 = 剖切面；横虚线 = 光轴；关键几何 d : a : L = 250 : 40 : 420，与顶部动画同比例</text>
+</svg>
+<figcaption class="figcap">读法：先按编号认零件，再核对三条关键几何——缝距 d、缝宽 a、缝屏距 L；后面所有条纹位置都由这三个数配上 λ 算出。<br>数据口径：图上尺寸是示意像素。真实电子双缝常用 d ≈ 数十微米、λ ≈ 0.1 纳米，两者相差 5 个量级，无法按真比例作图。</figcaption>
+</figure>
+
+<div class="partgroup">
+<div class="gname">源与整形：把「一份是多少、跑多快」定下来</div>
+<div class="parts">
+<button class="part" data-part="gun"><b><span class="no">①</span>电子枪（热阴极）</b><span>一次放出一发；发射间隔远大于飞行时间，保证屏上任意时刻只有一发在飞。</span></button>
+<button class="part" data-part="anode"><b><span class="no">②</span>加速栅 V</b><span>把动能锁成 eV，动量 p 随之唯一，德布罗意波长 λ = h/p 也唯一。</span></button>
+<button class="part" data-part="coll"><b><span class="no">③</span>准直光阑</b><span>只留轴向那束。方向一杂，各级条纹互相错位，累积起来就被糊平。</span></button>
+</div>
+</div>
+<div class="partgroup">
+<div class="gname">分幅与观测：矛盾发生的地方</div>
+<div class="parts">
+<button class="part" data-part="bar"><b><span class="no">④</span>挡板</b><span>不透电子的屏，只留两个缺口；它唯一的角色是「强制给出两条可能路径」。</span></button>
+<button class="part" data-part="slitA"><b><span class="no">⑤</span>缝 A（y = 175）</b><span>宽 a = 40 px，与 λ 同量级才明显衍射；它是概率幅的第一条出口。</span></button>
+<button class="part" data-part="slitB"><b><span class="no">⑥</span>缝 B（y = 425）</b><span>与 A 相距 d = 250 px；两缝到屏上同一点的<b>路程差</b>就是相位差的来源。</span></button>
+<button class="part" data-part="detA"><b><span class="no">⑦</span>which-path 探测器 ×2</b><span>装在缝旁，专门回答「这发走了哪条缝」。一拿到答案，条纹当场消失。</span></button>
+</div>
+</div>
+<div class="partgroup">
+<div class="gname">接收与场：把看不见的东西显形</div>
+<div class="parts">
+<button class="part" data-part="screen"><b><span class="no">⑧</span>探测屏</b><span>像素阵列：每发电子只在<b>一个</b>像素留下点，整发出现，不会有半个点；点会累加成图样。</span></button>
+<button class="part" data-part="field"><b><span class="no">⑨</span>波前（概率幅）</b><span>不是介质，是「同相位幅值」的连线；它只决定下一发点亮在<b>哪里</b>的概率。</span></button>
+</div>
+</div>
+<table class="terms">
+<tr><td>粒性（particle）</td><td>事件<b>整发出现</b>、位置局域、可计数：探测器读到「1 个」，永远读不到「0.4 个」。</td></tr>
+<tr><td>波性（wave）</td><td>幅值<b>可叠加可抵消</b>、带相位与波长：大量事件的分布呈明暗条纹，服从波动方程。</td></tr>
+<tr><td>概率幅（amplitude）</td><td>复数 ψ，物理量是它的平方 |ψ|²（概率密度）。相干时相加的是幅值，不是概率。</td></tr>
+<tr><td>德布罗意波长</td><td>λ = h / p。电子经 V 伏加速后 λ ≈ 1.226 / √V 纳米（V = 100 → 0.123 nm）。</td></tr>
+<tr><td>互补原理</td><td>「走哪条缝」与「条纹」是同一套装置里互斥的两组信息：取一个必失另一个。</td></tr>
+</table>
+<p class="hint">静态图里没有一个是「又波又粒」的零件——每个零件都很老实。矛盾只能从「它怎么运转」里长出来：接着往下走。</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">3</span><h2>动态分析：一发电子走完 720°</h2></div>
+<p class="sec-sub">动画下方 8 个步骤点；相位零点 = 电子离开枪口，一个循环 = 一发电子的完整行程。</p>
+<div class="quote">「它如何演变与运作？关注时间轴上的发展规律、行为模式和内部流程。核心方法是流程分析、行为追溯。」</div>
+<figure class="figure">
+<div class="figtitle">相位时间轴 · 一发电子的行程（0° = 刚离开枪口）</div>
+<svg viewBox="0 0 760 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>单电子行程的相位时间轴</title>
+<rect x="70" y="40" width="115" height="30" rx="5" fill="#EAF3DE" stroke="#639922"/>
+<rect x="185" y="40" width="58" height="30" fill="#EAF3DE" stroke="#639922"/>
+<rect x="243" y="40" width="192" height="30" fill="#FFF1D6" stroke="#EF9F27"/>
+<rect x="435" y="40" width="43" height="30" fill="#FAEEDA" stroke="#D97E06"/>
+<rect x="478" y="40" width="45" height="30" rx="0" fill="#FAEEDA" stroke="#D97E06"/>
+<rect x="523" y="40" width="117" height="30" rx="5" fill="#F5F4EF" stroke="#B4B2A9"/>
+<g class="ts" text-anchor="middle">
+<text x="128" y="59">① 发射 · ② 入射</text>
+<text x="339" y="59">③ 分幅 ④ 两路 ⑤ 交叠 ⑥ 相位差</text>
+<text x="457" y="59">⑦ 命中</text>
+<text x="500" y="59">记录</text>
+<text x="581" y="59">⑧ 累积 / 复位</text>
+</g>
+<line x1="70" y1="90" x2="640" y2="90" stroke="#3B3A34" stroke-width="1"/>
+<g stroke="#3B3A34" stroke-width="1.2">
+<line x1="70" y1="84" x2="70" y2="96"/><line x1="185" y1="84" x2="185" y2="96"/>
+<line x1="243" y1="84" x2="243" y2="96"/><line x1="523" y1="84" x2="523" y2="96"/><line x1="640" y1="84" x2="640" y2="96"/>
+</g>
+<g class="ts" text-anchor="middle">
+<text x="70" y="112">0°</text><text x="185" y="112">95°</text><text x="243" y="112">180°</text>
+<text x="523" y="112">540°</text><text x="640" y="112">720°</text>
+</g>
+<g stroke="#C46A0A" stroke-width="1.4" stroke-dasharray="5 4">
+<line x1="283" y1="30" x2="283" y2="100"/><line x1="478" y1="30" x2="478" y2="100"/><line x1="508" y1="30" x2="508" y2="100"/>
+</g>
+<g class="ts" fill="#854F0B">
+<text x="283" y="26" text-anchor="middle">180° 衍射开始</text>
+<text x="462" y="140" text-anchor="middle">命中相位：451°（落点正中）→ 540°（落点屏边）</text>
+<text x="508" y="26" text-anchor="middle">点落下</text>
+</g>
+<text class="ts" x="70" y="158">横轴 = 相位（1 循环 720°，演示周期 4.8 s ⇒ 1° ≈ 6.7 ms）。</text>
+<text class="ts" x="70" y="178">命中不是固定时刻：它等于子波走完实际路程所需的相位，落点越靠屏边越晚。</text>
+</svg>
+<figcaption class="figcap">读法：先看三段大区间（入射 / 衍射叠加 / 记录复位），再看三条琥珀竖线上的事件——衍射开始、命中、点落下。<br>相位零点：0° = 电子离开枪口，与顶部动画同一个零点；单实例（一发电子）无相位差问题。命中相位 451°–540° 由 r<sub>B</sub> − r<sub>A</sub> 的实际路程差算出，非近轴近似。</figcaption>
+</figure>
+
+<p><b>操作：</b>第一遍只盯主图那个橙色标记点——它从 180° 起变成<b>两个</b>，各走一条缝；这一发电子被探测到之前，你无法说它走了哪条。第二遍同时看副图：标记点触屏的那一刻，直方图哪根柱子长了一格，以及它是不是落在理论曲线的峰上。</p>
+<div class="tablewrap">
+<table class="grid">
+<tr><th>阶段</th><th>相位</th><th>标记点（粒性）</th><th>波前（波性）</th><th>探测器</th><th>屏 / 直方图</th><th>这一步在干什么</th></tr>
+<tr><td>① 发射</td><td>0°</td><td class="hot">局域一点</td><td>包宽 ≈ 2λ</td><td>关</td><td>不动</td><td>枪放出一发，电荷与能量都是「一整份」</td></tr>
+<tr><td>② 入射</td><td>95°</td><td>沿光轴飞</td><td>尚未分幅</td><td class="act">待命</td><td>不动</td><td>包宽 &lt; d，同一个波包同时够到两条缝</td></tr>
+<tr><td>③ 抵达双缝</td><td>180°</td><td class="hot">分成两半</td><td>两族圆环启动</td><td class="act">待命</td><td>不动</td><td>概率幅分裂：A、B 各得 1/√2，不是电荷被劈开</td></tr>
+<tr><td>④ 两路子波</td><td>290°</td><td>两个子标记点</td><td class="hot">峰距 = λ</td><td>关</td><td>不动</td><td>各自衍射、同速向屏扫过去</td></tr>
+<tr><td>⑤ 交叠区</td><td>400°</td><td>两点同行</td><td class="hot">峰×峰加强</td><td>关</td><td>不动</td><td>峰遇谷抵消；加强方向连成射线 = 亮纹方向</td></tr>
+<tr><td>⑥ 相位差</td><td>470°</td><td>接近屏</td><td>Δ = r<sub>B</sub> − r<sub>A</sub></td><td>关</td><td>不动</td><td>Δ = mλ 亮、Δ = (m+½)λ 暗；|ψ|² = 包络 × cos²(πΔ/λ)</td></tr>
+<tr><td>⑦ 命中</td><td>451°–540°</td><td class="hot">收成一点</td><td>两路在同点汇合</td><td class="act">（若开：180° 处已亮）</td><td class="hot">+1 点</td><td>坍缩：这发按 |ψ|² 抽中一点，别处同时消失</td></tr>
+<tr><td>⑧ 累积 / 复位</td><td>650°</td><td>已记录</td><td>连续场继续存在</td><td>关</td><td class="hot">条纹更清楚</td><td>N 大了才显出条纹——波性是分布的属性</td></tr>
+</table>
+</div>
+<p>两个容易错过、值得分步细看的点。一是 <b>290°–400°</b> 之间：数一数两族圆环交点连成的射线有几条，它必须等于副图亮纹的条数——同一条公式在两张图上的两种画法。二是 <b>λ 缩放</b>滑块：把 λ 拉到 1.8×，圆环变疏、射线变少、副图 Δy 实测值同步变大，三处一起改，说明它们不是各自调参，而是 Δ = mλ 这一条关系的不同表现。</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">4</span><h2>动静融合：点与条纹怎么共存</h2></div>
+<p class="sec-sub">把零件和阶段叠起来看——谁在什么时候决定什么。</p>
+<div class="quote">「动静融合的关键是建立映射：将组成部件与操作步骤一一对应，理解各部件如何协同产生外在行为。」</div>
+<div class="tablewrap">
+<table class="grid">
+<tr><th>部件 ＼ 阶段</th><th>① 发射</th><th>② 入射</th><th>③ 分幅</th><th>④⑤ 传播叠加</th><th>⑥ 相位差</th><th>⑦ 命中</th><th>⑧ 累积</th></tr>
+<tr><td>① 电子枪</td><td class="hot">放出整发</td><td class="act">已脱手</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="act">准备下一发</td></tr>
+<tr><td>② 加速栅 V</td><td class="hot">定 p ⇒ 定 λ</td><td class="act">维持</td><td class="act">维持</td><td class="act">λ 定峰距</td><td class="hot">λ 进 cos²</td><td>—</td><td class="act">下一发同 λ</td></tr>
+<tr><td>⑤⑥ 双缝</td><td>—</td><td>—</td><td class="hot">给出两条路径</td><td class="hot">各发一族波</td><td class="hot">给出 r<sub>A</sub>、r<sub>B</sub></td><td>—</td><td>—</td></tr>
+<tr><td>⑦ 探测器</td><td>—</td><td>—</td><td class="act">只让一路带信息</td><td class="hot">另一路不参与叠加</td><td class="hot">cos² 项消失</td><td class="act">读数已定</td><td class="hot">条纹变双峰</td></tr>
+<tr><td>⑧ 探测屏</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="hot">记一个点</td><td class="hot">点 → 分布</td></tr>
+<tr><td>副图 |ψ|² 曲线</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="hot">算权重</td><td class="hot">决定抽中谁</td><td class="act">对照直方图</td></tr>
+</table>
+</div>
+
+<figure class="figure">
+<div class="figtitle">协同图 · 一条 cos²(πΔ/λ) 怎么同时决定「这发落在哪」与「条纹长什么样」</div>
+<svg viewBox="0 -6 900 222" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>路径差到强度再到落点的接力</title>
+<line x1="150" y1="10" x2="150" y2="176" stroke="#D3D1C7" stroke-width="0.8"/>
+<g class="ts" text-anchor="end">
+<text x="146" y="24">y = 190 · m = −2</text>
+<text x="146" y="48">y = 220 · 暗</text>
+<text x="146" y="72">y = 247 · m = −1</text>
+<text x="146" y="96">y = 274 · 暗</text>
+<text x="146" y="120">y = 300 · m = 0</text>
+<text x="146" y="144">y = 353 · m = +1</text>
+<text x="146" y="168">y = 409 · m = +2</text>
+</g>
+<g stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3">
+<line x1="330" y1="16" x2="330" y2="176"/><line x1="510" y1="16" x2="510" y2="176"/><line x1="690" y1="16" x2="690" y2="176"/>
+</g>
+<g class="ts" text-anchor="middle" fill="#854F0B">
+<text x="240" y="12">路径差 Δ = r<sub>B</sub> − r<sub>A</sub></text><text x="420" y="12">cos²(πΔ/λ)</text><text x="600" y="12">× 单缝包络 = |ψ|²</text><text x="760" y="12">被抽中的机会</text>
+</g>
+<g fill="#FAC775">
+<rect x="226" y="14" width="30" height="14" rx="3"/><rect x="256" y="38" width="30" height="14" rx="3"/>
+<rect x="286" y="62" width="30" height="14" rx="3"/><rect x="315" y="86" width="30" height="14" rx="3"/>
+<rect x="340" y="110" width="30" height="14" rx="3"/>
+<rect x="370" y="134" width="30" height="14" rx="3"/><rect x="400" y="158" width="30" height="14" rx="3"/>
+</g>
+<g>
+<rect x="440" y="14" width="60" height="14" rx="3" fill="#FDF3E3" stroke="#EF9F27" stroke-width="0.8"/>
+<rect x="440" y="38" width="3" height="14" rx="1.5" fill="#F5F4EF" stroke="#B4B2A9"/>
+<rect x="440" y="62" width="64" height="14" rx="3" fill="#FDF3E3" stroke="#EF9F27" stroke-width="0.8"/>
+<rect x="440" y="86" width="3" height="14" rx="1.5" fill="#F5F4EF" stroke="#B4B2A9"/>
+<rect x="440" y="110" width="66" height="14" rx="3" fill="#EF9F27"/>
+<rect x="440" y="134" width="64" height="14" rx="3" fill="#EF9F27"/>
+<rect x="440" y="158" width="60" height="14" rx="3" fill="#EF9F27"/>
+</g>
+<g>
+<rect x="620" y="14" width="39" height="14" rx="3" fill="#EF9F27"/>
+<rect x="620" y="38" width="2" height="14" rx="1" fill="#F5F4EF" stroke="#B4B2A9"/>
+<rect x="620" y="62" width="41" height="14" rx="3" fill="#EF9F27"/>
+<rect x="620" y="86" width="2" height="14" rx="1" fill="#F5F4EF" stroke="#B4B2A9"/>
+<rect x="620" y="110" width="42" height="14" rx="3" fill="#EF9F27"/>
+<rect x="620" y="134" width="41" height="14" rx="3" fill="#EF9F27"/>
+<rect x="620" y="158" width="39" height="14" rx="3" fill="#EF9F27"/>
+</g>
+<g class="ts">
+<text x="694" y="24">Δ = −60 = −2λ → 亮</text><text x="694" y="48">Δ = −45 = −1.5λ → 暗</text>
+<text x="694" y="72">Δ = −30 = −1λ → 亮</text><text x="694" y="96">Δ = −15 = −0.5λ → 暗</text>
+<text x="694" y="120">Δ = 0 → 最亮</text><text x="694" y="144">Δ = +30 = +1λ → 亮</text>
+<text x="694" y="168">Δ = +60 = +2λ → 亮</text>
+</g>
+<rect x="150" y="184" width="650" height="14" rx="3" fill="#1F1E1A"/>
+<text class="ts" x="150" y="212">合成输出（N 发之后）：<tspan fill="#854F0B" font-weight="600">亮 — 暗 — 亮 — 暗 — 最亮 —— 暗纹处归零</tspan>　每一发只抽中一个点，但「抽中谁」由这条曲线决定</text>
+</svg>
+<figcaption class="figcap">读法：从左到右是一发电子「命运」被定下来的顺序：屏上位置 y → 路径差 Δ → cos² 权重 → 乘单缝包络得 |ψ|² → 抽中概率。Δ 用主图精确几何量出（近轴式 λL/d 只给中心区 ≈ 50 px 的估计，实测 ≈ 53 px）。<br>点题：<b>条纹是分布属性</b>——任何单发电子都不具备「明暗相间」，它只具备「落在某点」；单缝包络决定条纹整体胖瘦，开干涉时它是背景，毁掉干涉后它变成全部。涌现关系也在这里：挡板只会挡、缝只会漏、屏只会记，「干涉」不属于其中任何一个零件，只出现在两路幅值同时到达同一点的区间。② 加速栅锁死 λ 抵消了「不同波长条纹互相错开糊平」的副作用，这是<b>一阶</b>补偿——它管色纯，不管相位漂移；真正保住对比度的是真空与隔振（第 5 节）。</figcaption>
+</figure>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">5</span><h2>环境场景：条纹依赖什么才存在</h2></div>
+<p class="sec-sub">主体之外这一圈不是背景板，它们决定「条纹能不能出现」。</p>
+<div class="quote">「对事物的认识 = 空间属性 + 时间属性 + 环境属性（外在关系和依赖）。」</div>
+<figure class="figure">
+<div class="figtitle">环境边界图 · 干涉装置的外部依赖</div>
+<svg viewBox="0 0 760 320" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>双缝干涉装置的环境与依赖</title>
+<defs>
+<marker id="flw3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#C46A0A" stroke-width="1.5" stroke-linecap="round"/>
+</marker>
+</defs>
+<rect x="252" y="120" width="256" height="92" rx="14" fill="#FBFAF6" stroke="#3B3A34" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text class="tn" x="380" y="158" text-anchor="middle">主体：枪 → 双缝 → 屏</text>
+<text class="ts" x="380" y="180" text-anchor="middle">虚线内才是要拆的部件</text>
+<g stroke="#C46A0A" stroke-width="1.4" fill="none" marker-end="url(#flw3)">
+<line x1="140" y1="76" x2="243" y2="130"/>
+<line x1="380" y1="56" x2="380" y2="114"/>
+<line x1="620" y1="76" x2="517" y2="130"/>
+<line x1="140" y1="250" x2="243" y2="200"/>
+<line x1="380" y1="272" x2="380" y2="218"/>
+<line x1="620" y1="250" x2="517" y2="200"/>
+</g>
+<g class="ts" text-anchor="middle">
+<rect x="48" y="46" width="150" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="123" y="68">真空腔 10⁻⁵ Pa</text>
+<rect x="300" y="16" width="160" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="380" y="38">稳压器 / 单能电源</text>
+<rect x="562" y="46" width="150" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="637" y="68">机械隔振台</text>
+<rect x="48" y="228" width="150" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="123" y="250">低温 / 电磁屏蔽</text>
+<rect x="300" y="266" width="160" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="380" y="288">数据采集与计数</text>
+<rect x="562" y="228" width="150" height="36" rx="8" fill="#fff" stroke="#D3D1C7"/>
+<text x="637" y="250">双缝加工精度</text>
+</g>
+</svg>
+<figcaption class="figcap">读法：箭头标的就是「环境往里送什么」——分子平均自由程、能量确定性、几何稳定性、热扰动抑制、计数能力、两缝一致性。<br>每条依赖都要能说出失效后果：断掉任何一个，屏上照旧有点，但<b>条纹</b>会糊掉或不见。</figcaption>
+</figure>
+
+<div class="envcards">
+<div class="env"><b>真空腔</b><span>让电子中途不与气体分子相撞。撞一次就等于环境读到了路径信息，条纹随之消失。</span></div>
+<div class="env"><b>稳压 / 单能电源</b><span>λ = h/√(2m<sub>e</sub>eV) 必须锁死。V 漂 1%，各级条纹互相错开，累积后糊成一片。</span></div>
+<div class="env"><b>机械隔振</b><span>d 与 L 直接进 cos² 的自变量；缝距抖 λ/2，条纹就抖一整个间距。</span></div>
+<div class="env"><b>低温与屏蔽</b><span>压低热辐射散射与杂散场——它们是「不情愿的 which-path 探测器」。</span></div>
+<div class="env"><b>计数与采集</b><span>把逐点事件攒成分布。N 不够时肉眼只见乱点，条纹要等统计量长出来。</span></div>
+<div class="env"><b>双缝加工一致性</b><span>两缝宽窄或平行度不等，两路幅值的幅度与相位就不干净，对比度下降。</span></div>
+</div>
+
+<h3 style="font-size:16px;margin:24px 0 8px">λ 到底有多小：为什么宏观世界只剩粒性</h3>
+<div class="tablewrap">
+<table class="grid">
+<tr><th>客体</th><th>动量 p</th><th>λ = h / p</th><th>与可用狭缝 d 之比</th><th>观测结果</th></tr>
+<tr><td>电子，加速 100 V</td><td>5.4×10⁻²⁴ kg·m/s</td><td class="hot">0.123 nm</td><td>d = 1 μm → 1.2×10⁻⁴</td><td>须用纳米缝 / 晶体，条纹极密</td></tr>
+<tr><td>可见光光子，500 nm</td><td>1.3×10⁻²⁷ kg·m/s</td><td class="hot">500 nm</td><td>d = 0.25 mm → 2×10⁻³</td><td>L = 1 m 时 Δy ≈ 2 mm，好做</td></tr>
+<tr><td>C₆₀ 分子，200 m/s</td><td>2×10⁻²² kg·m/s</td><td>0.33 pm</td><td>光栅 d = 100 nm → 3×10⁻⁶</td><td>靠衍射光栅攒出干涉 ✓ 已实验</td></tr>
+<tr><td>垒球 0.145 kg，40 m/s</td><td>5.8 kg·m/s</td><td class="hot">1.1×10⁻³⁴ m</td><td>比普朗克长度还小 19 个量级</td><td class="act">无法观测 → 只显粒性</td></tr>
+</table>
+</div>
+<p>所以「波粒二象性」不是微观物体的魔法属性，而是<b>一条随 λ/d 连续衰减的规律</b>：本页把 λ/d 从真实的 10⁻⁵ 量级放大到示意用的 0.12，才让圆环与条纹同时画进一张图。</p>
+<p>再看环境的作用方式，它精确地打在「信息」上：干涉要求两路幅值不可区分；真空、低温、屏蔽这些条件，本质都是在阻止路径信息泄漏到环境里去。拆掉任一项，<b>点</b>照旧出现（粒性不靠环境），消失的只是<b>条纹</b>（波性靠环境）——这就是画系统边界的理由。</p>
+</section>
+
+<section>
+<div class="sec-head"><span class="sec-num">6</span><h2>复盘自测：学习-实践-复盘的闭环</h2></div>
+<p class="sec-sub">先自己回答，再点开看解析。</p>
+<div id="quiz"></div>
+<p class="hint">答错的题回第 3 节，把步骤条分别停在 400° 与 470°：圆环交点的射线和 cos² 权重柱，是同件事的两种画法。</p>
+</section>
+
+<div class="summary">
+<h2>一页带走</h2>
+<p class="chant">一点一粒，千点成纹；不问则干涉，一问就坍缩。</p>
+<p>· 方法：结构里全是老实零件，矛盾只在行为里出现——所以「静态分解」和「动态追溯」必须各自走一遍再合并。</p>
+<p>· 结构：枪保证「一整份」，加速栅锁死 λ = h/p，双缝强制出两条路径，屏只能整点记录，探测器专门抢「走哪条」的信息。</p>
+<p>· 行为：0°–180° 是一个局域点；180° 起概率幅分裂成两路、各 1/√2；两路按 Δ = r<sub>B</sub> − r<sub>A</sub> 加权；451°–540° 之间整发坍缩成一点，别处同时归零。</p>
+<p>· 协同：|ψ|² = 单缝包络 × cos²(πΔ/λ) 决定「抽中哪一点」，逐点累积决定「长成什么分布」——条纹属于分布，任何单发都不具备。</p>
+<p>· 边界与简化：① λ/d 由真实的 10⁻⁵ 量级放大到示意的 0.12，屏距与缝距同量级，故路径差用精确几何、Δy 由亮纹实测（≈53 px，近轴式给 50 px）；② 「分成两路」是概率幅分裂，不是电荷被劈开；③ 用的是非相对论、横向一维、忽略自旋与电子间库仑作用的模型；④ 屏取理想分辨率（真实约 1 像素扩散）；⑤ 只演示人工 which-path 这一种退相干，环境散射导致的退相干更一般，未展开；⑥ 自动模式按 6:1 折算补记历史命中，不代表同时有六个电子在飞。</p>
+</div>
+
+</div>
+<a class="btn backtop" href="#lab">↑ 回到动画</a>
+
+<script>
+(function(){
+// ============ 几何与物理参数（全页唯一数据源） ============
+var PERIOD=4800, PHASE_MAX=720;
+var GUNX=150, AX=300, SLX=438, SAY=175, SBX=425, SCRX=858;
+var YTOP=60, YBOT=540, YC=300, D=250, AA=40, LAM0=30;
+var WMAX=Math.hypot(SCRX-SLX,YBOT-SAY);       // 556：最长的子波路程
+var PLOTMAX=0.7, BIN=40, HBIN=(YBOT-YTOP)/BIN;
+var EXTRA=5, HITCAP=420, BARH=2;              // 每计 1 点柱高 2 px
+
+var STEPS=[
+{d:0,  t:'发射',     x:'电子枪放出一发。此刻它是局域的一粒：屏上最多只会多出一个点，绝不会多出「半条条纹」。'},
+{d:95, t:'入射',     x:'波包沿光轴飞向挡板，包宽约 2λ，小于缝距 d。这时问「它走哪条缝」是没有答案的。'},
+{d:180,t:'抵达双缝', x:'波包同时铺开在 A、B 两缝上，两缝各衍射出一族子波。是概率幅分裂，电荷没有被劈成两半。'},
+{d:290,t:'两路子波', x:'两族圆环从缝出发，相邻实环（波峰）之间正好差一个 λ；两路幅值各为原来的 1/√2。'},
+{d:400,t:'交叠区',   x:'波峰遇波峰加强，波峰遇波谷抵消。加强的方向连成射线——射线的条数就是副图亮纹的条数。'},
+{d:470,t:'相位差',   x:'屏上任一点的路径差 Δ = rB − rA 决定权重 cos²(πΔ/λ)：Δ = mλ 亮，Δ = (m+½)λ 暗。'},
+{d:540,t:'坍缩记录', x:'两路幅值走完各自路程后，整发电子在抽中的点出现，别处同时消失；屏记 1 点，直方图长 1 格。'},
+{d:650,t:'累积复位', x:'点留在屏上，枪准备下一发。N 足够大，点的分布才显出条纹——波性是从粒性里长出来的。'}
+];
+var PARTS={
+gun:['pGun'],anode:['pAnode'],coll:['pColl'],bar:['pBar'],
+slitA:['pBar','lblA'],slitB:['pBar','lblB'],
+detA:['pDetA','pDetB'],screen:['pScreen','hits'],field:['pField','ringsA']
+};
+var CHIPS=[{k:'gun',l:'电子枪'},{k:'pk',l:'波包'},{k:'sA',l:'缝 A'},{k:'sB',l:'缝 B'},
+{k:'wp',l:'which-path'},{k:'scr',l:'探测屏'}];
+var QUIZ=[
+{q:'本页把「静态分解」和「动态分析」拆成两节做，最主要的理由是什么？',
+ opts:['因为零件太多，一节画不下','因为干涉不属于任何一个零件，只能在流程里出现','因为动画要分阶段加载','因为静态图比动态图更难画'],
+ a:1,exp:'答案是干涉不属于任何单个零件。挡板只会挡、缝只会漏、屏只会记，谁都不具备「明暗相间」；条纹是两路幅值在同一点叠加的分布结果，必须沿流程才看得到。'},
+{q:'一发电子飞到屏上「只留下一个点」，这件事证明了什么？',
+ opts:['电子体积很小','粒性：事件整发出现、位置局域','电子之间互相排斥','屏的分辨率不够'],
+ a:1,exp:'答案是粒性＝整发出现。哪怕波包摊得很开，探测时也只在一个点收到完整的一份能量与电荷——这才是「粒子」在这里的确切含义。'},
+{q:'两路概率幅到屏上某点的路程分别是 456 px 与 486 px，λ = 30 px。这一点大概率亮还是暗？',
+ opts:['暗：Δ = 30 px 是半波长的奇数倍','亮：Δ = 30 px = 1λ，波峰遇波峰','无法判断：还要知道发射时刻','亮：因为两路路程都不等于光轴'],
+ a:1,exp:'答案是波峰遇波峰。Δ = 486 − 456 = 30 px = 1λ，cos²(πΔ/λ) = 1，属 m = 1 级亮纹；判暗的条件是 Δ = (m+½)λ。'},
+{q:'打开 which-path 探测器后，屏上的点仍一个一个出现，但条纹没了。最准确的解释是？',
+ opts:['探测器把电子撞偏了','两路幅值不再同点相干叠加，相加的变成概率而不是幅值','电子速度变慢了','屏被探测器的电场干扰'],
+ a:1,exp:'答案是不再相干叠加。有路径信息时规则从 |ψA+ψB|² 换成 |ψA|²+|ψB|²，cos² 交叉项消失，条纹退化成两条单缝包络之和——不需要「撞偏」也会发生。'},
+{q:'垒球同样满足 λ = h/p，为什么日常看不到它的干涉？',
+ opts:['因为它内部的分子会自我退相干','因为 λ ≈ 10⁻³⁴ m，比任何可做的狭缝小几十个量级，Δy 趋于零','因为垒球不带电，不能被衍射','因为宏观物体不服从量子力学'],
+ a:1,exp:'答案是 λ 小到无法。Δy = λL/d 与 λ 成正比，而 d 已被原子尺度卡住；λ 再小几十个量级时各级亮纹重合成同一点，分布退化成几何投影。'}
+];
+
+// ============ 运行状态 ============
+var el=function(id){return document.getElementById(id);};
+var svg=function(tag,a){var n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  if(a)for(var k in a)n.setAttribute(k,a[k]);return n;};
+var btn=el('engBtn'),spd=el('engSpd'),spdV=el('engSpdV');
+var lamIn=el('lamSpd'),lamV=el('lamV'),wpChk=el('wpChk');
+var stepBar=el('stepBar'),stepT=el('stepT'),stepX=el('stepX');
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mode='auto',run=!reduced,speed=1,phase=0,last=performance.now();
+var stepFrom=0,stepTo=null,stepStart=0,STEP_DUR=700;
+var lScale=1,which=false,lam=LAM0;
+var cyc=0,committed=-1,shotN=0,counts=[],dyMeas=null,maxList=[];
+var cache={};
+
+// ============ 公式层 ============
+function sinc(x){return Math.abs(x)<1e-9?1:Math.sin(x)/x;}
+function rA(y){return Math.hypot(SCRX-SLX,y-SAY);}
+function rB(y){return Math.hypot(SCRX-SLX,y-SBX);}
+function pdf(y,wh){
+  wh=(wh===undefined)?which:wh;
+  var eA=sinc(Math.PI*AA*(y-SAY)/(lam*rA(y))),eB=sinc(Math.PI*AA*(y-SBX)/(lam*rB(y)));
+  var e=0.5*(eA*eA+eB*eB);
+  if(wh)return e;
+  var c=Math.cos(Math.PI*(rB(y)-rA(y))/lam);
+  return e*c*c;
+}
+var _pmax=null;
+function pmax(){
+  if(_pmax!==null)return _pmax;
+  var m=0;for(var y=YTOP;y<=YBOT;y+=1){var v=pdf(y);if(v>m)m=v;}
+  _pmax=m||1;return _pmax;
+}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296;};}
+function shot(k){                          // 第 k 发：落点 + （若观测）所走缝 —— 确定可复现
+  var key=k+'|'+lScale.toFixed(2)+'|'+(which?1:0);
+  if(cache[key])return cache[key];
+  var r=mulberry((k*2654435761>>>0)^0x9E3779B9),y=YC,g=0;
+  while(g++<600){var cand=YTOP+r()*(YBOT-YTOP);
+    if(r()*pmax()<pdf(cand)){y=cand;break;}}
+  var v={y:y,slit:r()<0.5?'A':'B'};cache[key]=v;return v;
+}
+function hitPhase(y){return 180+360*Math.max(rA(y),rB(y))/WMAX;}
+
+// ============ 静态结构 ============
+var ringsA=el('ringsA'),ringsB=el('ringsB'),ringsT=el('ringsT');
+var NCREST=Math.ceil(WMAX/(LAM0*0.6))+1, NTROUGH=NCREST+1;
+for(var i=0;i<NCREST;i++){ringsA.appendChild(svg('path'));ringsB.appendChild(svg('path'));}
+for(var i=0;i<NTROUGH;i++){ringsT.appendChild(svg('path'));}
+function arc(cx,cy,r){return 'M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 1 '+cx+' '+(cy+r);}
+
+var histG=el('histG'),bars=[];
+for(var i=0;i<BIN;i++){
+  counts.push(0);
+  var b=svg('rect',{x:90+i*(810/BIN),y:170,width:810/BIN-1.4,height:0,
+    fill:'#FAC775',stroke:'#D97E06','stroke-width':0.6});
+  histG.appendChild(b);bars.push(b);
+}
+var theoryG=el('theory'),fence=[];
+var NFENCE=80, FH=(YBOT-YTOP)/NFENCE;
+for(var i=0;i<NFENCE;i++){
+  var rb=svg('rect',{x:872,y:YTOP+i*FH,width:2,height:FH-1,fill:'#EF9F27',opacity:0.5});
+  theoryG.appendChild(rb);fence.push(rb);
+}
+
+function measure(){                        // 由曲线实测亮纹与间距
+  maxList=[];
+  for(var y=YTOP+6;y<=YBOT-6;y+=0.5){
+    var a=pdf(y-0.5),b=pdf(y),c=pdf(y+0.5);
+    if(b>a&&b>=c)maxList.push(y);
+  }
+  dyMeas=maxList.length>2?(maxList[maxList.length-1]-maxList[0])/(maxList.length-1):null;
+}
+function drawTicks(){
+  var g=el('tickG');while(g.firstChild)g.removeChild(g.firstChild);
+  setT('paraTxt','近轴式 λL/d = '+(lam*420/D).toFixed(0)+' px');
+  if(which||!dyMeas){el('dyG').setAttribute('opacity','0.25');
+    el('dyTxt').textContent='干涉已毁 → 无 Δy';el('dyTxt').setAttribute('x','495');return;}
+  el('dyG').setAttribute('opacity','1');
+  var zero=0,best=1e9;
+  for(var i=0;i<maxList.length;i++){var d=Math.abs(maxList[i]-YC);if(d<best){best=d;zero=i;}}
+  for(var i=0;i<maxList.length;i++){
+    var m=i-zero,y=maxList[i];
+    var x=90+(y-YTOP)/(YBOT-YTOP)*810;
+    g.appendChild(svg('line',{x1:x,y1:170,x2:x,y2:178,stroke:'#854F0B','stroke-width':1}));
+    if(Math.abs(m)>2)continue;                    // 只给中央三级编号，边缘只留刻度
+    var t=svg('text',{x:x,y:190,'text-anchor':'middle','class':'ts',fill:'#854F0B'});
+    t.textContent='m='+(m>0?'+':'')+m;g.appendChild(t);
+  }
+  var x0=90+(YC-YTOP)/(YBOT-YTOP)*810, x1=90+(YC+dyMeas-YTOP)/(YBOT-YTOP)*810;
+  el('dyL1').setAttribute('x1',x0);el('dyL1').setAttribute('x2',x0);
+  el('dyL2').setAttribute('x1',x1);el('dyL2').setAttribute('x2',x1);
+  el('dySeg').setAttribute('x1',x0);el('dySeg').setAttribute('x2',x1);
+  el('dyTxt').setAttribute('x',(x0+x1)/2);
+  el('dyTxt').textContent='实测 Δy ≈ '+dyMeas.toFixed(0)+' px';
+}
+function drawCurve(){
+  var d='',g='';
+  for(var i=0;i<=120;i++){
+    var y=YTOP+i*(YBOT-YTOP)/120, x=90+i*810/120;
+    d+=(i?' L':'M')+x.toFixed(1)+' '+(170-Math.min(1,pdf(y,false)/PLOTMAX)*128).toFixed(1);
+    g+=(i?' L':'M')+x.toFixed(1)+' '+(170-Math.min(1,pdf(y,true)/PLOTMAX)*128).toFixed(1);
+  }
+  el('pdfPath').setAttribute('d',d);el('ghostPath').setAttribute('d',g);
+  for(var i=0;i<NFENCE;i++){
+    var yy=YTOP+i*FH;
+    fence[i].setAttribute('width',(2+Math.min(1,pdf(yy)/PLOTMAX)*34).toFixed(1));
+  }
+  el('modeTxt').textContent=which
+    ?'干涉毁：只剩两路各自概率相加 |ψA|²+|ψB|² → 双峰、无条纹（灰虚线是「关上探测器」的样子）'
+    :'干涉开：|ψA+ψB|² = 包络 × cos²(πΔ/λ) → 明暗条纹（灰虚线是「打开探测器」的样子）';
+  el('scaleBar').setAttribute('x2',60+lam);
+  el('scaleTick').setAttribute('x1',60+lam);el('scaleTick').setAttribute('x2',60+lam);
+  el('scaleTxt').textContent='λ = '+lam.toFixed(0)+' px（相邻波峰间距；d = 250 px）';
+  measure();drawTicks();
+}
+function resetRun(){                       // λ 或观测方式改变：曲线重画，累积作废（屏被擦干净）
+  lam=LAM0*lScale;_pmax=null;cache={};shotN=0;cyc=0;committed=-1;
+  var hs=el('hits');while(hs.firstChild)hs.removeChild(hs.firstChild);
+  for(var i=0;i<BIN;i++){counts[i]=0;bars[i].setAttribute('height',0);bars[i].setAttribute('y',170);}
+  drawCurve();
+}
+
+// ============ 记录 ============
+function commit(y){
+  if(shotN>=HITCAP)return;
+  el('hits').appendChild(svg('circle',{cx:858,cy:y.toFixed(1),r:1.7,fill:'#EF9F27',
+    stroke:'#D97E06','stroke-width':0.5}));
+  shotN++;
+  var bi=Math.max(0,Math.min(BIN-1,Math.floor((y-YTOP)/HBIN)));
+  counts[bi]++;
+  var h=Math.min(128,counts[bi]*BARH);
+  bars[bi].setAttribute('height',h);bars[bi].setAttribute('y',170-h);
+}
+
+// ============ 渲染 ============
+var rayA=el('rayA'),rayB=el('rayB'),pkA=el('pkA'),pkB=el('pkB'),hero=el('hero'),flash=el('flash');
+function render(rawTh){
+  var th=((rawTh%PHASE_MAX)+PHASE_MAX)%PHASE_MAX;
+  var s=shot(cyc),y=s.y,det=s.slit,hp=hitPhase(y);
+  // —— 波前：连续的行进场（只看模 λ 的相位，跨循环不跳变）
+  var Wtot=WMAX*(th<180?(PHASE_MAX-180+th):(th-180))/360;
+  var frac=((Wtot%lam)+lam)%lam;
+  var useA=!which||det==='A', useB=!which||det==='B';
+  ringsA.setAttribute('opacity',useA?'0.62':'0.08');
+  ringsB.setAttribute('opacity',useB?'0.62':'0.08');
+  ringsT.setAttribute('opacity',useA&&useB?'0.42':'0.1');
+  var ka=ringsA.childNodes,kb=ringsB.childNodes,kt=ringsT.childNodes;
+  for(var n=0;n<NCREST;n++){
+    var r=frac+n*lam, on=r>2&&r<WMAX;
+    ka[n].setAttribute('d',on&&useA?arc(SLX,SAY,r):'M0 0');
+    kb[n].setAttribute('d',on&&useB?arc(SLX,SBX,r):'M0 0');
+  }
+  for(var n=0;n<NTROUGH;n++){
+    var r=frac+(n+0.5)*lam, on=r>2&&r<WMAX&&useA&&useB;
+    kt[n].setAttribute('d',on?arc(SLX,SAY,r)+' '+arc(SLX,SBX,r):'M0 0');
+  }
+  // —— 粒性标记：0–180 一个点，180–命中 两个点，命中后一个点落在屏上
+  if(th<180){
+    var p=th/180, ty=which?AX+((det==='A'?SAY:SBX)-AX)*p:AX;
+    hero.setAttribute('transform','translate('+(GUNX+(SLX-GUNX)*p).toFixed(1)+' '+ty.toFixed(1)+')');
+    hero.setAttribute('opacity','0.95');
+    pkA.setAttribute('opacity','0');pkB.setAttribute('opacity','0');
+    rayA.setAttribute('opacity','0');rayB.setAttribute('opacity','0');
+  }else if(th<hp){
+    var pa=Math.min(1,(th-180)/360*WMAX/rA(y)), pb=Math.min(1,(th-180)/360*WMAX/rB(y));
+    hero.setAttribute('opacity','0');
+    pkA.setAttribute('transform','translate('+(SLX+(SCRX-SLX)*pa).toFixed(1)+' '+(SAY+(y-SAY)*pa).toFixed(1)+')');
+    pkB.setAttribute('transform','translate('+(SLX+(SCRX-SLX)*pb).toFixed(1)+' '+(SBX+(y-SBX)*pb).toFixed(1)+')');
+    pkA.setAttribute('opacity',useA?'0.9':'0');pkB.setAttribute('opacity',useB?'0.9':'0');
+    rayA.setAttribute('y2',y);rayB.setAttribute('y2',y);
+    rayA.setAttribute('opacity',useA?'0.5':'0');rayB.setAttribute('opacity',useB?'0.5':'0');
+  }else{
+    pkA.setAttribute('opacity','0');pkB.setAttribute('opacity','0');
+    rayA.setAttribute('opacity','0');rayB.setAttribute('opacity','0');
+    hero.setAttribute('transform','translate(858 '+y.toFixed(1)+')');
+    hero.setAttribute('opacity',th<hp+50?'1':'0');
+  }
+  // —— 命中闪光（18° 渐变）与记账
+  flash.setAttribute('cy',y.toFixed(1));
+  var fo=th>=hp&&th<=hp+18?Math.sin(Math.PI*(th-hp)/18):0;
+  flash.setAttribute('opacity',fo.toFixed(3));
+  flash.setAttribute('r',(6+14*Math.max(0,Math.min(1,(th-hp)/18))).toFixed(1));
+  if(th>=hp&&committed!==cyc){
+    committed=cyc;commit(y);
+    if(mode!=='step')for(var q=0;q<EXTRA;q++)commit(shot(100000+cyc*97+q*13).y);
+  }
+  // —— 探测器
+  var past=th>=150&&th<=240;
+  el('detA').setAttribute('fill',which&&det==='A'?(past?'#FCEBEB':'#FDF3E3'):'#F5F4EF');
+  el('detA').setAttribute('stroke',which&&det==='A'?'#E24B4A':'#A5A297');
+  el('detB').setAttribute('fill',which&&det==='B'?(past?'#FCEBEB':'#FDF3E3'):'#F5F4EF');
+  el('detB').setAttribute('stroke',which&&det==='B'?'#E24B4A':'#A5A297');
+  // —— 读数与状态
+  var dl=rB(y)-rA(y);
+  setReadout(Math.round(th)+'°',
+    'y = '+y.toFixed(0)+(Math.abs(y-YC)<1?'（正中）':y<YC?'（上偏 '+(YC-y).toFixed(0)+'）':'（下偏 '+(y-YC).toFixed(0)+'）'),
+    (dl>=0?'+':'')+dl.toFixed(1)+' px = '+(dl/lam).toFixed(2)+'λ',
+    (which||!dyMeas)?'无（干涉已毁）':'≈ '+dyMeas.toFixed(0)+' px',
+    shotN+(shotN>=HITCAP?'（上限）':''));
+  setT('lblN','屏上已记录 '+shotN+' 个点'+(shotN>=HITCAP?'（示意上限，已停记）':''));
+  setChips({gun:th<12?'发射':th>=650?'充电':'待命',
+    pk:th<180?'局域':th<hp?'两路叠加':'已坍缩',
+    sA:useA?'通':'不参与',sB:useB?'通':'不参与',
+    wp:which?'开':'关',scr:th>=hp?'记录':'静止'});
+  render2(th,y,hp);
+}
+function render2(th,y,hp){
+  var x=90+(y-YTOP)/(YBOT-YTOP)*810;
+  el('hitMark').setAttribute('x1',x.toFixed(1));el('hitMark').setAttribute('x2',x.toFixed(1));
+  el('hitMark').setAttribute('opacity',(th>=hp-40&&th<=hp+60)?'0.9':'0.16');
+}
+
+// ============ 通用脚手架 ============
+function setT(id,v){var n=el(id);if(n&&n.textContent!==String(v))n.textContent=v;}
+function setReadout(a,b,c,d,e){setT('ro1',a);setT('ro2',b);setT('ro3',c);setT('ro4',d);setT('ro5',e);}
+var chipBox=el('stateChips'),chipEls={};
+CHIPS.forEach(function(c){var s=document.createElement('span');s.className='chip';
+  s.innerHTML=c.l+' <b>--</b>';chipBox.appendChild(s);chipEls[c.k]=s;});
+function setChips(map){for(var k in map){if(!chipEls[k])continue;
+  var v=String(map[k]),b=chipEls[k].querySelector('b');
+  if(b&&b.textContent!==v)b.textContent=v;
+  chipEls[k].classList.toggle('on',/^(开|通|记录|发射|两路|已坍缩)/.test(v));
+  chipEls[k].classList.toggle('off',/^(关|待命|不参与|静止|充电|局域)/.test(v));
+}}
+var dots=[],stepIdx=-1;
+for(var s0=0;s0<STEPS.length;s0++){(function(n){
+  var b=document.createElement('button');b.className='stepnode';
+  b.innerHTML='<span class="dot">'+(n+1)+'</span><span class="lab2">'+STEPS[n].t+'</span>';
+  b.onclick=function(){goStep(n);};stepBar.appendChild(b);dots.push(b);})(s0);}
+function setAuto(on){
+  mode='auto';run=on;stepTo=null;btn.textContent=on?'暂停':'播放';
+  if(on){stepIdx=-1;dots.forEach(function(d){d.classList.remove('on');});
+    stepT.textContent='自动运转模式';
+    stepX.textContent='点下方步骤点可切换到分步演示：一发电子的完整行程被切成 8 个关键时刻，随你点击定格。';}
+}
+function goStep(i){
+  stepIdx=(i+STEPS.length)%STEPS.length;mode='step';run=false;
+  var target=STEPS[stepIdx].d/PHASE_MAX*PERIOD, delta=target-phase;
+  if(delta>PERIOD/2)delta-=PERIOD;
+  if(delta<-PERIOD/2)delta+=PERIOD;
+  stepFrom=phase;stepTo=phase+delta;stepStart=performance.now();
+  if(reduced){phase=((stepTo%PERIOD)+PERIOD)%PERIOD;stepTo=null;}
+  btn.textContent='继续自动运转';
+  dots.forEach(function(d,n){d.classList.toggle('on',n===stepIdx);});
+  stepT.textContent='第 '+(stepIdx+1)+'/'+STEPS.length+' 步 · 相位 '+STEPS[stepIdx].d+'° · '+STEPS[stepIdx].t;
+  stepX.textContent=STEPS[stepIdx].x;
+  render(STEPS[stepIdx].d);
+}
+window.prevStep=function(){goStep(stepIdx<=0?STEPS.length-1:stepIdx-1);};
+window.nextStep=function(){goStep(stepIdx<0?0:stepIdx+1);};
+btn.textContent=run?'暂停':'播放';
+btn.onclick=function(){if(mode==='step'){setAuto(true);return;}setAuto(!run);};
+spd.oninput=function(){speed=parseFloat(spd.value);spdV.textContent=speed+'×';
+  setT('engNote','1 发 / '+(PERIOD/1000/speed).toFixed(2)+' s');};
+lamIn.oninput=function(){lScale=parseFloat(lamIn.value);
+  lamV.textContent=(LAM0*lScale).toFixed(0)+' px';resetRun();render(phase/PERIOD*PHASE_MAX);};
+wpChk.onchange=function(){which=wpChk.checked;resetRun();render(phase/PERIOD*PHASE_MAX);};
+function tick(now){
+  var dt=Math.min(50,now-last);last=now;
+  if(run&&mode==='auto'){
+    var before=phase;phase=(phase+dt*speed)%PERIOD;
+    if(phase<before)cyc++;
+  }
+  if(mode==='step'&&stepTo!==null){
+    var p=Math.min(1,Math.max(0,(now-stepStart)/STEP_DUR)),e=p*p*(3-2*p);
+    phase=stepFrom+(stepTo-stepFrom)*e;
+    if(p>=1){phase=((stepTo%PERIOD)+PERIOD)%PERIOD;stepTo=null;}
+  }
+  render(phase/PERIOD*PHASE_MAX);
+  requestAnimationFrame(tick);
+}
+resetRun();render(0);requestAnimationFrame(tick);
+document.querySelectorAll('.part').forEach(function(b){
+  b.onclick=function(){
+    var ids=PARTS[b.getAttribute('data-part')]||[];
+    ids.forEach(function(id){var n=el(id);if(n)n.classList.add('hl');});
+    el('lab').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){ids.forEach(function(id){var n=el(id);if(n)n.classList.remove('hl');});},2200);
+  };
+});
+var qz=el('quiz');
+QUIZ.forEach(function(it,qi){
+  var d=document.createElement('div');d.className='q';
+  var h='<div class="qt">'+(qi+1)+'. '+it.q+'</div>';
+  it.opts.forEach(function(o,oi){h+='<button class="opt" data-qi="'+qi+'" data-oi="'+oi+'">'+o+'</button>';});
+  h+='<div class="exp">'+it.exp+'</div>';
+  d.innerHTML=h;qz.appendChild(d);
+});
+qz.addEventListener('click',function(e){
+  var b=e.target.closest('.opt');if(!b)return;
+  var box=b.parentElement;if(box.classList.contains('done'))return;
+  box.classList.add('done');
+  var qi=+b.getAttribute('data-qi');
+  box.querySelectorAll('.opt').forEach(function(x){
+    var xi=+x.getAttribute('data-oi');
+    if(xi===QUIZ[qi].a)x.classList.add('right');
+    else if(x===b)x.classList.add('wrong');
+  });
+});
+})();
+</script>
+</body>
+</html>

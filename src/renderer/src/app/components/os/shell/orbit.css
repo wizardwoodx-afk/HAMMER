@@ -1,0 +1,1014 @@
+/* ============================================================================
+   ORBIT — Dynamic Island (ANODIZED-04 · Anodized Vellum)
+   ----------------------------------------------------------------------------
+   Machined smoked-obsidian titanium housing anchored top-center:
+   - idle     : 112px × 28px matte resting capsule with quiet 3×3 impulse mark
+   - compact  : split leading identity/waveform + dead center + trailing mono
+   - split    : primary capsule + 8px gap + detached 32px companion bubble
+   - expanded : critically damped morph into min(392px, calc(100vw - 24px))
+                control card with hairline rim & specular top bevel
+
+   Physical anodized bezel stays warm dark titanium over both Graphite dark
+   and Paper light themes (>12:1 archival bone ink contrast). Braun Signal
+   Amber is reserved strictly for live/approval signal states. Zero cyan,
+   zero purple, zero neon outer glow, zero layout-thrashing animations.
+   ========================================================================= */
+
+.si-orbit-host {
+  --di-surface: #000000;
+  --di-surface-raised: #0e0e10;
+  --di-surface-well: #08080a;
+  --di-ink: #f5f5f7;
+  --di-ink-muted: #c9cdd3;
+  --di-ink-dim: #8e8e93;
+  --di-rim: rgba(255, 255, 255, 0.09);
+  --di-rim-strong: rgba(255, 255, 255, 0.16);
+  --di-specular: rgba(255, 255, 255, 0.10);
+  --di-amber: #ff9f0a;
+  --di-amber-ink: #120d04;
+  --di-amber-soft: rgba(255, 159, 10, 0.16);
+  --di-amber-rim: rgba(255, 159, 10, 0.42);
+  --di-danger: #ff453a;
+  --di-danger-soft: rgba(255, 69, 58, 0.16);
+  --di-ok: #30d158;
+  --di-ok-soft: rgba(48, 209, 88, 0.14);
+
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 2147483000;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", system-ui, sans-serif;
+}
+
+.si-orbit-mono {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* Primary housing wrapper (positions queued toast ghosts behind card) */
+.si-orbit-primary-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.si-orbit-pill {
+  position: relative;
+  overflow: visible;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  color: var(--di-ink);
+  background: var(--di-surface);
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  box-shadow:
+    inset 0 -1px 0 var(--di-rim),
+    0 12px 32px -10px rgba(0, 0, 0, 0.65);
+  transition:
+    width 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-orbit-pill button,
+.si-orbit-pill a,
+.si-orbit-pill input,
+.si-orbit-companion {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Concave top-edge notch ears (left & right shoulders flush to window top) */
+.si-orbit-pill::before,
+.si-orbit-pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+.si-orbit-pill::before {
+  left: -8px;
+  background: radial-gradient(circle at 0% 100%, transparent 7.5px, var(--di-surface) 8px);
+}
+.si-orbit-pill::after {
+  right: -8px;
+  background: radial-gradient(circle at 100% 100%, transparent 7.5px, var(--di-surface) 8px);
+}
+
+.si-orbit-pill:hover {
+  box-shadow:
+    inset 0 -1px 0 var(--di-rim-strong),
+    0 16px 38px -8px rgba(0, 0, 0, 0.72);
+}
+
+.si-orbit-pill[data-urgent="true"] {
+  box-shadow:
+    inset 0 -1px 0 var(--di-amber-rim),
+    0 14px 36px -8px rgba(0, 0, 0, 0.72);
+}
+
+.si-orbit-pill[data-island-state="idle"] {
+  width: 192px;
+  height: 32px;
+  border-radius: 0 0 14px 14px;
+}
+
+.si-orbit-pill[data-island-state="compact"],
+.si-orbit-pill[data-island-state="split"] {
+  min-width: 268px;
+  max-width: min(320px, calc(100vw - 68px));
+  height: 32px;
+  border-radius: 0 0 14px 14px;
+}
+
+.si-orbit-pill[data-island-state="compact"]:hover,
+.si-orbit-pill[data-island-state="split"]:hover {
+  min-width: 300px;
+  height: 40px;
+}
+
+.si-orbit-pill[data-island-state="expanded"],
+.si-orbit-pill[data-state="note"] {
+  width: min(420px, calc(100vw - 24px));
+  border-radius: 0 0 24px 24px;
+  transition:
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-orbit-pill[data-island-state="expanded"]::before,
+.si-orbit-pill[data-island-state="expanded"]::after,
+.si-orbit-pill[data-state="note"]::before,
+.si-orbit-pill[data-state="note"]::after {
+  width: 18px;
+  height: 18px;
+}
+.si-orbit-pill[data-island-state="expanded"]::before,
+.si-orbit-pill[data-state="note"]::before {
+  left: -18px;
+  background: radial-gradient(circle at 0% 100%, transparent 17.5px, var(--di-surface) 18px);
+}
+.si-orbit-pill[data-island-state="expanded"]::after,
+.si-orbit-pill[data-state="note"]::after {
+  right: -18px;
+  background: radial-gradient(circle at 100% 100%, transparent 17.5px, var(--di-surface) 18px);
+}
+
+.si-orbit-pill:focus-visible {
+  outline: 2px solid var(--di-amber);
+  outline-offset: 2px;
+}
+
+/* ——— queued toast cards peeking behind the front note ——— */
+.si-orbit-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--di-surface) 84%, transparent);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  pointer-events: none;
+}
+
+/* ——— IDLE: quiet anodized resting capsule (112 × 28) ——— */
+.si-orbit-rest {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: var(--di-ink-muted);
+}
+
+.si-orbit-rest:focus-visible {
+  outline: none;
+}
+
+.si-orbit-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 2.5px);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.si-orbit-matrix-dot {
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--di-ink-muted);
+  opacity: 0.42;
+  transition: opacity 180ms ease-out, background-color 180ms ease-out;
+}
+
+.si-orbit-matrix-dot[data-center="true"] {
+  opacity: 0.78;
+}
+
+.si-orbit-matrix-dot[data-live="true"] {
+  background: var(--di-amber);
+  opacity: 1;
+  animation: si-orbit-breathe 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Recessed optical lens detail on trailing side of resting capsule */
+.si-orbit-sensor {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 38% 36%,
+    #1c2433 0%,
+    #0a0c10 56%,
+    #020203 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ——— COMPACT & SPLIT PRIMARY: leading / axis void / trailing mono ——— */
+.si-orbit-compact-btn {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 6px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: var(--di-ink);
+}
+
+.si-orbit-compact-btn:focus-visible {
+  outline: none;
+}
+
+.si-orbit-leading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.si-orbit-axis-gap {
+  flex: 1 1 auto;
+  min-width: 18px;
+}
+
+.si-orbit-trailing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.si-orbit-badge-glyph {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.08);
+}
+
+.si-orbit-badge-glyph[data-tone="amber"] {
+  color: var(--di-amber);
+  background: var(--di-amber-soft);
+}
+
+.si-orbit-badge-glyph[data-tone="danger"] {
+  color: var(--di-danger);
+  background: var(--di-danger-soft);
+}
+
+.si-orbit-badge-glyph[data-tone="ok"] {
+  color: var(--di-ok);
+  background: var(--di-ok-soft);
+}
+
+.si-orbit-compact-label {
+  font-size: 11.5px;
+  font-weight: 520;
+  line-height: 1;
+  color: var(--di-ink);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.si-orbit-telemetry {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--di-ink-muted);
+}
+
+.si-orbit-telemetry[data-tone="amber"] {
+  color: var(--di-amber);
+}
+
+.si-orbit-telemetry[data-tone="danger"] {
+  color: var(--di-danger);
+}
+
+.si-orbit-count-pill {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--di-amber-ink);
+  background: var(--di-amber);
+}
+
+.si-orbit-count-pill[data-tone="danger"] {
+  color: var(--di-ink);
+  background: var(--di-danger);
+}
+
+.si-orbit-count-pill[data-tone="neutral"] {
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.14);
+}
+
+/* ——— Detached companion bubble (SPLIT state) ——— */
+.si-orbit-companion {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--di-ink);
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 0.05) 0%, transparent 50%),
+    var(--di-surface);
+  border: 1px solid var(--di-rim);
+  box-shadow:
+    inset 0 1px 0 var(--di-specular),
+    0 12px 28px -10px oklch(0 0 0 / 0.65),
+    0 2px 8px -2px oklch(0 0 0 / 0.45);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-orbit-companion:hover {
+  border-color: var(--di-rim-strong);
+}
+
+.si-orbit-companion[data-tone="amber"] {
+  border-color: var(--di-amber-rim);
+  color: var(--di-amber);
+}
+
+.si-orbit-companion[data-tone="danger"] {
+  border-color: oklch(0.675 0.168 28 / 0.45);
+  color: var(--di-danger);
+}
+
+.si-orbit-companion:focus-visible {
+  outline: 2px solid var(--di-amber);
+  outline-offset: 2px;
+}
+
+.si-orbit-companion-overflow {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: grid;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--di-amber-ink);
+  background: var(--di-amber);
+  border: 1.5px solid var(--di-surface);
+}
+
+/* ——— Animated micro-waveform (GPU scaleY only) ——— */
+.si-orbit-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.si-orbit-wave-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--di-amber);
+  transform-origin: center;
+  will-change: transform;
+  animation: si-orbit-wave 920ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.si-orbit-wave-bar:nth-child(1) {
+  transform: scaleY(0.38);
+  animation-delay: -120ms;
+}
+.si-orbit-wave-bar:nth-child(2) {
+  transform: scaleY(0.84);
+  animation-delay: -460ms;
+}
+.si-orbit-wave-bar:nth-child(3) {
+  transform: scaleY(0.52);
+  animation-delay: -260ms;
+}
+
+/* ——— Progress ring (real step ratio or subtle running arc) ——— */
+.si-orbit-ring {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.si-orbit-ring-track {
+  stroke: oklch(1 0 0 / 0.14);
+}
+
+.si-orbit-ring-fill {
+  stroke: var(--di-amber);
+  transform-origin: center;
+  transform: rotate(-90deg);
+  transition: stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-orbit-ring[data-indeterminate="true"] .si-orbit-ring-fill {
+  animation: si-orbit-spin 1.35s linear infinite;
+}
+
+/* ——— EXPANDED control card ——— */
+.si-orbit-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px 14px 14px;
+}
+
+.si-orbit-exp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.si-orbit-exp-avatar {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--di-surface-raised);
+  border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+.si-orbit-exp-avatar[data-tone="amber"] {
+  border-color: var(--di-amber-rim);
+  background: var(--di-amber-soft);
+  color: var(--di-amber);
+}
+
+.si-orbit-exp-avatar[data-tone="danger"] {
+  border-color: oklch(0.675 0.168 28 / 0.4);
+  background: var(--di-danger-soft);
+  color: var(--di-danger);
+}
+
+.si-orbit-exp-avatar[data-tone="ok"] {
+  border-color: oklch(0.745 0.118 148 / 0.36);
+  background: var(--di-ok-soft);
+  color: var(--di-ok);
+}
+
+.si-orbit-exp-meta {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.si-orbit-exp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--di-ink-dim);
+}
+
+.si-orbit-exp-eyebrow[data-tone="amber"] {
+  color: var(--di-amber);
+}
+
+.si-orbit-exp-eyebrow[data-tone="danger"] {
+  color: var(--di-danger);
+}
+
+.si-orbit-exp-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--di-ink);
+  overflow-wrap: anywhere;
+}
+
+.si-orbit-exp-body {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--di-ink-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.si-orbit-exp-bar {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 0.09);
+}
+
+.si-orbit-exp-bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--di-amber);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-orbit-exp-bar-fill[data-indeterminate="true"] {
+  width: 36%;
+  animation: si-orbit-sweep 1.65s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.si-orbit-exp-error {
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--di-danger);
+  background: var(--di-danger-soft);
+  border: 1px solid oklch(0.675 0.168 28 / 0.28);
+}
+
+/* Quick answer options for question approvals */
+.si-orbit-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.si-orbit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.si-orbit-btn {
+  display: inline-flex;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid oklch(1 0 0 / 0.12);
+  background: oklch(1 0 0 / 0.075);
+  color: var(--di-ink);
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    transform 120ms ease-out;
+}
+
+.si-orbit-btn:hover:not(:disabled) {
+  background: oklch(1 0 0 / 0.13);
+  border-color: oklch(1 0 0 / 0.2);
+}
+
+.si-orbit-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.si-orbit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.si-orbit-btn[data-variant="primary"] {
+  background: var(--di-amber);
+  border-color: oklch(0.84 0.12 80 / 0.35);
+  color: var(--di-amber-ink);
+  font-weight: 620;
+}
+
+.si-orbit-btn[data-variant="primary"]:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: var(--di-amber);
+}
+
+.si-orbit-btn[data-variant="ghost"] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--di-ink-muted);
+  padding: 0 9px;
+}
+
+.si-orbit-btn[data-variant="ghost"]:hover:not(:disabled) {
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.08);
+}
+
+.si-orbit-close {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--di-ink-dim);
+  cursor: pointer;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.si-orbit-close:hover {
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.1);
+}
+
+.si-orbit-close:focus-visible {
+  outline: 2px solid var(--di-amber);
+  outline-offset: 1px;
+}
+
+/* Multi-activity switcher rail inside expanded view */
+.si-orbit-switcher {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 9px;
+  border-top: 1px solid oklch(1 0 0 / 0.08);
+  overflow-x: auto;
+}
+
+.si-orbit-switch-chip {
+  display: inline-flex;
+  height: 24px;
+  max-width: 148px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid oklch(1 0 0 / 0.08);
+  background: oklch(1 0 0 / 0.04);
+  color: var(--di-ink-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+
+.si-orbit-switch-chip[aria-pressed="true"] {
+  background: oklch(1 0 0 / 0.12);
+  border-color: oklch(1 0 0 / 0.22);
+  color: var(--di-ink);
+}
+
+.si-orbit-switch-chip[data-tone="amber"][aria-pressed="true"] {
+  background: var(--di-amber-soft);
+  border-color: var(--di-amber-rim);
+  color: var(--di-amber);
+}
+
+.si-orbit-switch-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--di-ink-muted);
+}
+
+.si-orbit-switch-dot[data-tone="amber"] {
+  background: var(--di-amber);
+}
+
+.si-orbit-switch-dot[data-tone="danger"] {
+  background: var(--di-danger);
+}
+
+/* ——— Idle quick status rows ——— */
+.si-orbit-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--di-surface-well);
+  border: 1px solid oklch(1 0 0 / 0.06);
+  font-size: 12px;
+  color: var(--di-ink-muted);
+}
+
+/* ——— Toast / OrbitNote card (keeps full sonner/orbit-toast compatibility) ——— */
+.si-orbit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px 15px;
+}
+
+.si-orbit-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.si-orbit-custom-slot {
+  position: relative;
+}
+
+.si-orbit-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.08);
+}
+
+.si-orbit-icon[data-kind="success"] {
+  color: var(--di-ok);
+  background: var(--di-ok-soft);
+}
+
+.si-orbit-icon[data-kind="error"] {
+  color: var(--di-danger);
+  background: var(--di-danger-soft);
+}
+
+.si-orbit-icon[data-kind="warning"] {
+  color: var(--di-amber);
+  background: var(--di-amber-soft);
+}
+
+.si-orbit-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 1px;
+}
+
+.si-orbit-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--di-ink);
+  overflow-wrap: anywhere;
+}
+
+.si-orbit-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--di-ink-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.si-orbit-action {
+  align-self: flex-start;
+  margin-top: 7px;
+  border-radius: 999px;
+  border: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--di-amber-ink);
+  background: var(--di-amber);
+  cursor: pointer;
+  transition: transform 140ms ease-out, filter 140ms ease-out;
+}
+
+.si-orbit-action:hover {
+  filter: brightness(1.06);
+}
+
+.si-orbit-action:active {
+  transform: scale(0.96);
+}
+
+.si-orbit-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid oklch(1 0 0 / 0.09);
+  font-size: 11.5px;
+  color: var(--di-ink-muted);
+}
+
+.si-orbit-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.si-orbit-queue-row button {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--di-ink-dim);
+  cursor: pointer;
+}
+
+.si-orbit-queue-row button:hover {
+  color: var(--di-ink);
+  background: oklch(1 0 0 / 0.1);
+}
+
+.si-orbit-progress {
+  position: absolute;
+  right: 16px;
+  bottom: 7px;
+  left: 16px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 0.11);
+}
+
+.si-orbit-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--di-amber);
+  transform-origin: left;
+  animation-name: si-orbit-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.si-orbit-host[data-hover="true"] .si-orbit-progress-fill {
+  animation-play-state: paused;
+}
+
+/* ——— Keyframes (compositor-only: transform & opacity) ——— */
+@keyframes si-orbit-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes si-orbit-wave {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes si-orbit-spin {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@keyframes si-orbit-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes si-orbit-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.001);
+  }
+}
+
+/* ——— Reduced motion (OS & in-app toggle) ——— */
+@media (prefers-reduced-motion: reduce) {
+  .si-orbit-pill,
+  .si-orbit-companion,
+  .si-orbit-matrix-dot,
+  .si-orbit-ring-fill,
+  .si-orbit-exp-bar-fill,
+  .si-orbit-btn,
+  .si-orbit-action,
+  .si-orbit-close,
+  .si-orbit-switch-chip {
+    transition-duration: 0.01ms !important;
+  }
+  .si-orbit-matrix-dot[data-live="true"],
+  .si-orbit-wave-bar,
+  .si-orbit-ring[data-indeterminate="true"] .si-orbit-ring-fill,
+  .si-orbit-exp-bar-fill[data-indeterminate="true"],
+  .si-orbit-progress-fill {
+    animation: none !important;
+  }
+}
+
+html[data-motion-mode="reduced"] .si-orbit-pill,
+html[data-motion-mode="reduced"] .si-orbit-companion,
+html[data-motion-mode="reduced"] .si-orbit-matrix-dot,
+html[data-motion-mode="reduced"] .si-orbit-ring-fill,
+html[data-motion-mode="reduced"] .si-orbit-exp-bar-fill,
+html[data-motion-mode="reduced"] .si-orbit-btn,
+html[data-motion-mode="reduced"] .si-orbit-action,
+html[data-motion-mode="reduced"] .si-orbit-close,
+html[data-motion-mode="reduced"] .si-orbit-switch-chip {
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion-mode="reduced"] .si-orbit-matrix-dot[data-live="true"],
+html[data-motion-mode="reduced"] .si-orbit-wave-bar,
+html[data-motion-mode="reduced"] .si-orbit-ring[data-indeterminate="true"] .si-orbit-ring-fill,
+html[data-motion-mode="reduced"] .si-orbit-exp-bar-fill[data-indeterminate="true"],
+html[data-motion-mode="reduced"] .si-orbit-progress-fill {
+  animation: none !important;
+}

@@ -1,0 +1,76 @@
+node_modules/
+out/
+release/
+release-audit/
+.next/
+release-selfimpulse/
+dist/
+# the roi runtime ships thirdparty/*/dist files that roi/core imports by relative path; the blanket dist/ rule would silently un-track them on the next refresh
+!src/main/selfimpulse/roi/**/dist/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+# Key material and local credentials: never committable, whatever the name.
+*.pem
+*.key
+*.p12
+.npmrc
+id_rsa*
+id_ed25519*
+dev-data/
+.*.json
+.damage-backup/
+action-journal.jsonl
+.icon-preview.png
+resources/engine/*.exe
+*.pfx
+
+# agent tooling state (spec-driven workflow diffs), not source
+.superpowers/
+
+# runtime state written by the running app, never a build input.
+# Pattern-based on purpose: naming each generated file means the next one lands
+# in `git status` and gets committed by accident. Every path here is produced by
+# `getPaths().root` at runtime or by a test harness, and none is a build input.
+attendant.json
+attendant.json.*.tmp
+/proactive/
+data/
+tokens.dtcg.json
+
+# Sibling directories of the same shape. `backend/`, `workspace/` and `cache/`
+# are created by `getPaths()` and by the backend's own root helpers; under the
+# vitest Electron mock they land relative to the repo, so they show up as empty
+# untracked directories after a test run.
+backend/*
+# Tracked starter config; runtime state under backend/ stays ignored.
+!backend/gateway-cowork.json
+/workspace/
+cache/
+# …but the real backend source under src/main/backend is tracked source.
+!src/main/backend/
+!src/main/backend/**
+
+# SQLite state from contextSpine at runtime (including WAL/SHM sidecars).
+context_spine.db*
+
+# generic runtime-state shapes
+*.jsonl
+*.tmp
+*.err
+# test-harness output (the ciphercore tamper suite writes here); regenerated per run
+.tmp-test/
+.harmonia_cards.json
+.playbooks.json
+.proofs_of_work.json
+.agent_passports.json
+.selfimpulse/
+*.blockmap
+latest.yml
+builder-debug.yml
+
+# Generated icon downloads: scripts/vendor-icons.mjs regenerates these from
+# the hugeicons package on demand; the tracked output is HugeIcons.tsx.
+src/renderer/src/selfimpulse/assets/

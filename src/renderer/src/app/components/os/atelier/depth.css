@@ -1,0 +1,159 @@
+/* ============================================================================
+   ATELIER · DEPTH (round seventeen)
+   ----------------------------------------------------------------------------
+   The 3D material law, kept in ONE file so the whole shell's sense of
+   thickness can be tuned in one place:
+
+     contact  — the tight, dark shadow where an object meets the floor
+     key      — the directional light shadow, falling down-left
+     ambient  — the wide, soft air shadow that separates panel from room
+     bevel    — the bright top edge and shaded bottom edge that make a
+                flat box read as a slab with a front face
+
+   Every shadow is four lights deep. `light-dark()` follows each theme's
+   color-scheme, so no theme needs its own copy of this file.
+   ========================================================================= */
+
+:root {
+  --atelier-bevel-top: light-dark(oklch(1 0 0 / 75%), oklch(1 0 0 / 7%));
+  --atelier-bevel-bottom: light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 38%));
+
+  /* panel: contact + key + ambient + two bevels */
+  --atelier-shadow-panel:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 -1px 0 var(--atelier-bevel-bottom),
+    0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent),
+    0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 42%)),
+    0 10px 22px -12px light-dark(oklch(0 0 0 / 14%), oklch(0 0 0 / 52%)),
+    0 34px 72px -30px light-dark(oklch(0 0 0 / 26%), oklch(0 0 0 / 68%));
+
+  /* side panel: the light falls from the page side, so its long shadow
+     leans left into the splitter gap */
+  --atelier-shadow-side:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 1px 0 0 light-dark(oklch(1 0 0 / 55%), oklch(1 0 0 / 6%)),
+    inset 0 -1px 0 var(--atelier-bevel-bottom),
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 1px 2px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 40%)),
+    -14px 26px 48px -26px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 62%));
+
+  /* card: contact + key + a breath of ambient */
+  --atelier-shadow-card:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 -1px 0 var(--atelier-bevel-bottom),
+    0 1px 2px light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 36%)),
+    0 6px 14px -7px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 44%)),
+    0 20px 38px -22px light-dark(oklch(0 0 0 / 18%), oklch(0 0 0 / 58%));
+
+  /* raised key: a physical button with a front face */
+  --atelier-shadow-key:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 95%), oklch(1 0 0 / 10%)),
+    inset 0 -2px 0 light-dark(oklch(0 0 0 / 12%), oklch(0 0 0 / 42%)),
+    0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+    0 1px 1px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 42%)),
+    0 5px 12px -5px light-dark(oklch(0 0 0 / 14%), oklch(0 0 0 / 52%));
+}
+
+/* ——— the floor: three light pools instead of two, so the room the panels
+   float on has a horizon▸ ——————————————————————————————————————————————— */
+.si-floor {
+  background-image:
+    radial-gradient(980px 640px at 94% -14%, color-mix(in oklab, var(--lumen-a, var(--ring)) 17%, transparent), transparent 62%),
+    radial-gradient(860px 640px at -8% 114%, color-mix(in oklab, var(--lumen-b, var(--chart-6)) 13%, transparent), transparent 62%),
+    radial-gradient(720px 520px at 50% 118%, color-mix(in oklab, var(--foreground) 7%, transparent), transparent 70%);
+}
+
+/* ——— the panels: thick slabs, lit from above —————————————————————————— */
+.si-panel {
+  background-image:
+    linear-gradient(180deg, light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 5%)), transparent 148px),
+    radial-gradient(120% 55% at 50% -12%, light-dark(oklch(1 0 0 / 34%), oklch(1 0 0 / 4%)), transparent 70%);
+  box-shadow: var(--atelier-shadow-panel);
+}
+.si-panel-side {
+  background-image:
+    linear-gradient(270deg, light-dark(oklch(1 0 0 / 36%), oklch(1 0 0 / 5%)), transparent 120px),
+    linear-gradient(180deg, light-dark(oklch(1 0 0 / 40%), oklch(1 0 0 / 5%)), transparent 120px);
+  box-shadow: var(--atelier-shadow-side);
+}
+
+/* ——— cards: the shared surface gains real thickness ———————————————————— */
+.panel-surface {
+  box-shadow: var(--atelier-shadow-card);
+}
+
+/* ——— keys and wells: pressable things feel pressable —————————————————— */
+.si-key {
+  box-shadow: var(--atelier-shadow-key);
+}
+.si-key:active {
+  transform: translateY(1px) scale(0.985);
+}
+.si-well {
+  box-shadow:
+    inset 0 2px 5px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 52%)),
+    inset 0 -1px 0 light-dark(oklch(1 0 0 / 65%), oklch(1 0 0 / 5%));
+}
+
+/* ——— the sidebar column: a glass slab with a lit inner edge ————————————— */
+.si-column {
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 1px), light-dark(oklch(1 0 0 / 40%), oklch(1 0 0 / 6%))),
+    linear-gradient(180deg, light-dark(oklch(1 0 0 / 38%), oklch(1 0 0 / 5%)), transparent 180px);
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    0 18px 40px -28px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 60%));
+}
+.si-column-actions {
+  background-image: linear-gradient(180deg, light-dark(oklch(1 0 0 / 55%), oklch(1 0 0 / 6%)), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 1px 2px light-dark(oklch(0 0 0 / 6%), oklch(0 0 0 / 34%)),
+    0 10px 22px -14px light-dark(oklch(0 0 0 / 14%), oklch(0 0 0 / 46%));
+}
+@media (hover: hover) and (pointer: fine) {
+  .si-find:hover,
+  .si-newchat:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--atelier-shadow-key);
+  }
+  .si-agent-row:hover {
+    transform: translateX(2px);
+    box-shadow:
+      inset 0 1px 0 var(--atelier-bevel-top),
+      0 8px 18px -12px light-dark(oklch(0 0 0 / 16%), oklch(0 0 0 / 48%));
+  }
+}
+.si-agent-row[aria-current] {
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 0 0 1px color-mix(in oklab, var(--ring) 22%, transparent),
+    0 10px 22px -14px color-mix(in oklab, var(--ring) 42%, transparent);
+}
+
+/* ——— multi-pane windows: the chrome is a slab too —————————————————————— */
+.os-window {
+  box-shadow: var(--atelier-shadow-panel);
+}
+
+/* ——— scrollbars: thin, quiet, and only present when the room scrolls ———— */
+.scrollbar-minimal {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 26%, transparent) transparent;
+}
+.scrollbar-minimal::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-minimal::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 22%, transparent);
+  transition: background-color 180ms ease-out;
+}
+.scrollbar-minimal::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 42%, transparent);
+}
+.scrollbar-minimal::-webkit-scrollbar-track {
+  background: transparent;
+}

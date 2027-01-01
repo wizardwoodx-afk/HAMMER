@@ -1,0 +1,139 @@
+/* ============================================================================
+   ATELIER · MOTION (round seventeen)
+   ----------------------------------------------------------------------------
+   The choreography law, in one file:
+
+     - a page arrives with depth (rise + settle + focus), not just a fade
+     - rows and cards land in a cascade with scale and a focus pull
+     - presses squash on the spring curve and release with overshoot
+     - ambient motion (orbits, glows) runs on the compositor only:
+       transform + opacity, never layout, never shadow
+     - reduced motion stills EVERYTHING in this file, unconditionally
+
+   Durations come from the house tokens (--dur-* in globals.css); the
+   springs come from --si-ios-smooth / --si-ios-snappy / --si-ios-spring.
+   ========================================================================= */
+
+/* ——— a page arrives: rise, settle, focus ————————————————————————————————
+   Replaces the round-sixteen arrive in shell.css (same attribute, richer
+   landing). The `--from` custom property still carries the direction the
+   page was opened from. */
+[data-arrives] {
+  animation: atelier-arrive var(--dur-slow) var(--si-ios-smooth) both;
+}
+@keyframes atelier-arrive {
+  from {
+    opacity: 0;
+    translate: var(--from, 0 12px);
+    scale: 0.996;
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ——— cascades: rows land one after another, now with weight —————————————
+   Only the animation NAME is replaced here; the per-child delays from
+   materials.css (.si-cascade > :nth-child) keep their jobs. */
+.si-cascade > * {
+  animation-name: atelier-land;
+}
+@keyframes atelier-land {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.982);
+    filter: blur(5px);
+  }
+  70% {
+    filter: blur(0);
+  }
+}
+
+/* ——— opt-in stagger for any container ——————————————————————————————————— */
+[data-stagger] > * {
+  animation: atelier-rise 520ms var(--si-ios-smooth) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+[data-stagger] > :nth-child(1) { --i: 0; }
+[data-stagger] > :nth-child(2) { --i: 1; }
+[data-stagger] > :nth-child(3) { --i: 2; }
+[data-stagger] > :nth-child(4) { --i: 3; }
+[data-stagger] > :nth-child(5) { --i: 4; }
+[data-stagger] > :nth-child(n + 6) { --i: 5; }
+
+/* ——— one-shot reveal wrapper (see AtelierReveal in motion.tsx) —————————— */
+.atelier-reveal {
+  animation: atelier-rise 560ms var(--si-ios-smooth) backwards;
+  animation-delay: var(--atelier-delay, 0ms);
+}
+@keyframes atelier-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+    filter: blur(4px);
+  }
+  70% {
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ——— press physics for opt-in surfaces ——————————————————————————————————— */
+.atelier-press {
+  transition:
+    transform 240ms var(--si-ios-spring),
+    box-shadow 220ms var(--si-ios-smooth),
+    background-color 180ms var(--si-ios-smooth),
+    color 180ms var(--si-ios-smooth);
+}
+.atelier-press:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+/* ——— ambient life: orbits and breathing glows (transform/opacity only) ——— */
+@keyframes atelier-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes atelier-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes atelier-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes atelier-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes atelier-bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* ——— the reduced-motion law: stillness, everywhere, no exceptions —────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-arrives],
+  .si-cascade > *,
+  [data-stagger] > *,
+  .atelier-reveal {
+    animation: none;
+  }
+}
+html[data-motion-mode="reduced"] :is(
+  [data-arrives],
+  .si-cascade > *,
+  [data-stagger] > *,
+  .atelier-reveal
+) {
+  animation: none;
+}
+html[data-motion-mode="reduced"] .atelier-press {
+  transition: none;
+}

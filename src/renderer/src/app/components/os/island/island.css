@@ -1,0 +1,591 @@
+/* ============================================================================
+   ISLAND · TWO BODIES, ONE PHYSICS (round twenty-one)
+   ----------------------------------------------------------------------------
+   Width/height/radius come from the spring engine inline (island-spring.ts)
+   — this sheet owns the material, and the material is completely separate
+   per mind (data-mode on the host):
+
+     HOME — a warm dark capsule with a lit top edge; the companion face
+     lives in a soft squircle pod (idle), a small tile (compact) or a
+     larger tile (expanded). Poking the pod squishes it.
+
+     WORK — a flat bench instrument: near-black plate, hairline border,
+     square corners, mono readouts, ticked meter, square buttons.
+     No gradients of warmth, no pet, numbers only.
+
+   Content cross-fades are sequenced by the shape: the outgoing face is
+   gone instantly, the incoming face fades/slides in a beat after the
+   morph starts (animation-delay), so text never bleeds through mid-flight.
+   ========================================================================= */
+
+.si-island-host {
+  position: fixed;
+  inset-inline: 0;
+  top: 8px;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+.si-island-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.si-island-row > * {
+  pointer-events: auto;
+}
+
+.si-island-pill {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: #f5f5f7;
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 9%), transparent 42%),
+    linear-gradient(180deg, #2c2c30, #000 46%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 14%),
+    inset 0 -1px 0 oklch(0 0 0 / 60%),
+    0 0 0 1px oklch(1 0 0 / 7%),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 4px 12px -4px oklch(0 0 0 / 45%);
+  isolation: isolate;
+}
+.si-island-pill[data-kind="error"] {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 14%),
+    0 0 0 1px color-mix(in oklab, var(--destructive) 55%, transparent),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 0 26px -6px color-mix(in oklab, var(--destructive) 70%, transparent);
+}
+.si-island-pill[data-kind="warning"] {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 14%),
+    0 0 0 1px color-mix(in oklab, var(--warning) 45%, transparent),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 0 26px -6px color-mix(in oklab, var(--warning) 55%, transparent);
+}
+
+/* ——— HOME material: warmer slab, amber-tinted rim —————————————————————— */
+.si-island-host[data-mode="home"] .si-island-pill {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 10%), transparent 42%),
+    linear-gradient(180deg, #3d342a, #14100c 52%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 15%),
+    inset 0 -1px 0 oklch(0 0 0 / 60%),
+    0 0 0 1px oklch(0.82 0.09 70 / 16%),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 4px 12px -4px oklch(0 0 0 / 45%);
+}
+.si-island-host[data-mode="home"] .si-island-pill[data-kind="warning"] {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 15%),
+    0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 0 30px -8px color-mix(in oklab, var(--warning) 60%, transparent);
+}
+
+/* ——— the front face — one at a time, sequenced after the shape ————————— */
+.si-island-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  animation: si-island-in 240ms var(--si-ios-smooth) 70ms backwards;
+}
+.si-island-face[data-expanded] {
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 18px;
+}
+@keyframes si-island-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(3px);
+  }
+}
+
+/* ——— idle HOME: the pet pod ————————————————————————————————————————————— */
+.si-island-idle {
+  justify-content: center;
+  padding-inline: 0;
+}
+.si-island-pod {
+  display: grid;
+  width: 44px;
+  height: 38px;
+  place-items: center;
+  border-radius: 15px;
+  background:
+    radial-gradient(120% 130% at 30% 18%, oklch(0.9 0.08 75 / 26%), transparent 60%),
+    linear-gradient(180deg, oklch(1 0 0 / 13%), oklch(1 0 0 / 3%));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 20%),
+    inset 0 -2px 6px oklch(0 0 0 / 35%),
+    0 6px 16px -8px oklch(0 0 0 / 60%);
+}
+.si-island-pod[data-boop] {
+  animation: si-island-boop 480ms var(--si-ios-spring);
+}
+@keyframes si-island-boop {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(1.14, 0.8) rotate(-1.5deg); }
+  55% { transform: scale(0.92, 1.08) rotate(1deg); }
+  78% { transform: scale(1.04, 0.97) rotate(0deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
+.si-island-home-tile-sm,
+.si-island-home-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  background:
+    radial-gradient(120% 130% at 30% 18%, oklch(0.9 0.08 75 / 22%), transparent 62%),
+    linear-gradient(180deg, oklch(1 0 0 / 11%), oklch(1 0 0 / 2%));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 18%),
+    inset 0 -2px 6px oklch(0 0 0 / 32%);
+}
+.si-island-home-tile-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.si-island-home-tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+}
+
+/* ——— compact: leading glyph · words · trailing value ——————————————————— */
+.si-island-glyph {
+  display: grid;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklab, #fff 10%, transparent);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 16%);
+}
+.si-island-glyph[data-tone="success"] { color: var(--success); }
+.si-island-glyph[data-tone="warning"] { color: var(--warning); }
+.si-island-glyph[data-tone="error"] { color: var(--destructive); }
+.si-island-glyph[data-tone="info"] { color: var(--ring); }
+
+.si-island-words {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+.si-island-title {
+  overflow: hidden;
+  font-size: var(--t-13);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-island-sub {
+  overflow: hidden;
+  font-size: var(--t-11);
+  line-height: 1.3;
+  color: oklch(1 0 0 / 62%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.si-island-trail {
+  flex-shrink: 0;
+  font-size: var(--t-12);
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: oklch(1 0 0 / 78%);
+}
+
+/* ——— expanded regions (leading row, then the bottom line) —————————————— */
+.si-island-xrow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+.si-island-xrow .si-island-title { font-size: var(--t-14); }
+.si-island-xrow .si-island-sub { font-size: var(--t-12); }
+.si-island-xbottom {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+.si-island-meter {
+  height: 5px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 14%);
+}
+.si-island-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ring), color-mix(in oklab, var(--ring) 60%, #fff));
+  transition: width 500ms var(--si-ios-smooth);
+}
+.si-island-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.si-island-action {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 11px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: #0a0a0c;
+  font-size: var(--t-12);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 22%), 0 6px 14px -8px var(--ring);
+  transition: transform 180ms var(--si-ios-spring), filter 150ms ease-out;
+}
+.si-island-action:hover { background: #ffffff; }
+.si-island-action:active { transform: scale(0.94); }
+.si-island-ghost {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  padding-inline: 11px;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 10%);
+  color: oklch(1 0 0 / 82%);
+  font-size: var(--t-12);
+  font-weight: 550;
+  transition: background-color 150ms ease-out, transform 180ms var(--si-ios-spring);
+}
+.si-island-ghost:hover { background: oklab(1 0 0 / 17%); }
+.si-island-ghost:active { transform: scale(0.94); }
+.si-island-close {
+  display: grid;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  color: oklch(1 0 0 / 55%);
+  background: oklab(1 0 0 / 8%);
+  transition: color 150ms ease-out, background-color 150ms ease-out, transform 180ms var(--si-ios-spring);
+}
+.si-island-close:hover { color: #fff; background: oklab(1 0 0 / 16%); }
+.si-island-close:active { transform: scale(0.9); }
+
+/* note progress hairline (front note's clock) */
+.si-island-progress {
+  position: absolute;
+  inset-inline: 18px;
+  bottom: 8px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 12%);
+}
+.si-island-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: oklch(1 0 0 / 45%);
+  transform-origin: left;
+  animation: si-island-shrink linear both;
+}
+@keyframes si-island-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* ——— detached minimal pills (2nd/3rd activities) ———————————————————————— */
+.si-island-mini {
+  display: grid;
+  flex-shrink: 0;
+  width: 46px;
+  height: 40px;
+  place-items: center;
+  border-radius: 20px;
+  color: #f5f5f7;
+  background: linear-gradient(180deg, #2c2c30, #000 55%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 14%),
+    0 0 0 1px oklch(1 0 0 / 7%),
+    0 14px 30px -14px oklch(0 0 0 / 55%);
+  animation: si-island-mini-in 300ms var(--si-ios-spring) backwards;
+  transition: transform 200ms var(--si-ios-spring), filter 150ms ease-out;
+}
+.si-island-mini:hover { filter: brightness(1.25); transform: translateY(-1px); }
+.si-island-mini:active { transform: scale(0.92); }
+@keyframes si-island-mini-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+/* ============================================================================
+   WORK BENCH — the second body. Flat plate, mono readouts, square buttons.
+   ============================================================================ */
+.si-island-host[data-mode="work"] .si-island-pill {
+  background: #0a0d12;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 8%),
+    0 0 0 1px color-mix(in oklab, var(--ring) 34%, transparent),
+    0 14px 34px -14px oklch(0 0 0 / 70%);
+}
+.si-island-host[data-mode="work"] .si-island-pill[data-kind="warning"] {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 8%),
+    0 0 0 1px color-mix(in oklab, var(--warning) 60%, transparent),
+    0 14px 34px -14px oklch(0 0 0 / 70%),
+    0 0 22px -6px color-mix(in oklab, var(--warning) 45%, transparent);
+}
+.si-island-host[data-mode="work"] .si-island-pill[data-kind="error"] {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 8%),
+    0 0 0 1px color-mix(in oklab, var(--destructive) 65%, transparent),
+    0 14px 34px -14px oklch(0 0 0 / 70%),
+    0 0 22px -6px color-mix(in oklab, var(--destructive) 50%, transparent);
+}
+.si-island-host[data-mode="work"] .si-island-mini {
+  width: 38px;
+  height: 34px;
+  border-radius: 8px;
+  background: #0a0d12;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 8%),
+    0 0 0 1px color-mix(in oklab, var(--ring) 30%, transparent),
+    0 10px 22px -12px oklch(0 0 0 / 65%);
+}
+.si-island-host[data-mode="work"] .si-island-glyph {
+  border-radius: 6px;
+  background: oklch(1 0 0 / 7%);
+  box-shadow: none;
+}
+
+.si-bench-idle {
+  gap: 9px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+.si-bench-mark {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--ring);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--ring) 80%, transparent);
+}
+.si-bench-word {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #eef3fa;
+}
+.si-bench-clock {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: oklch(1 0 0 / 68%);
+}
+.si-bench-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--warning);
+}
+
+.si-bench-compact {
+  gap: 9px;
+  padding-inline: 12px;
+}
+.si-bench-tag {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in oklab, var(--ring) 55%, transparent);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ring);
+}
+.si-bench-tag[data-warn] {
+  border-color: color-mix(in oklab, var(--warning) 65%, transparent);
+  color: var(--warning);
+}
+.si-bench-title {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--t-12);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.si-bench-sub {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--t-11);
+  letter-spacing: 0.01em;
+}
+.si-bench-trail {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--t-12);
+}
+.si-bench-hairline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: oklch(1 0 0 / 9%);
+}
+.si-bench-hairline > span {
+  display: block;
+  height: 100%;
+  background: var(--ring);
+  transition: width 500ms var(--si-ios-smooth);
+}
+
+.si-bench-expanded {
+  padding: 13px 15px;
+  gap: 10px;
+}
+.si-bench-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.si-bench-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.si-bench-spec-k {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: oklch(1 0 0 / 42%);
+}
+.si-bench-spec-v {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #f2f6fc;
+}
+.si-bench-spec-v[data-warn] { color: var(--warning); }
+.si-bench-meter {
+  position: relative;
+  height: 10px;
+  border: 1px solid oklch(1 0 0 / 16%);
+  overflow: hidden;
+}
+.si-bench-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 1px),
+    oklch(0 0 0 / 38%) calc(10% - 1px) 10%
+  );
+}
+.si-bench-meter > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ring) 75%, #000), var(--ring));
+  transition: width 500ms var(--si-ios-smooth);
+}
+.si-bench-progress {
+  position: absolute;
+  inset-inline: 15px;
+  bottom: 6px;
+  height: 2px;
+  overflow: hidden;
+  background: oklch(1 0 0 / 12%);
+}
+.si-bench-progress > span {
+  display: block;
+  height: 100%;
+  background: oklch(1 0 0 / 55%);
+  transform-origin: left;
+  animation: si-island-shrink linear both;
+}
+.si-bench-btn {
+  display: inline-flex;
+  height: 26px;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 10px;
+  border: 1px solid oklch(1 0 0 / 20%);
+  border-radius: 6px;
+  background: transparent;
+  color: #dbe4f0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background-color 150ms ease-out, transform 180ms var(--si-ios-spring);
+}
+.si-bench-btn:hover { background: oklch(1 0 0 / 9%); }
+.si-bench-btn:active { transform: scale(0.95); }
+.si-bench-btn-main {
+  border-color: transparent;
+  background: var(--ring);
+  color: #06131c;
+}
+.si-bench-btn-main:hover { background: color-mix(in oklab, var(--ring) 85%, #fff); }
+
+/* ——— reduced motion: snap shapes, still the faces ——————————————————————— */
+@media (prefers-reduced-motion: reduce) {
+  .si-island-face,
+  .si-island-mini,
+  .si-island-progress > span,
+  .si-island-pod[data-boop],
+  .si-bench-progress > span {
+    animation: none;
+  }
+}
+html[data-motion-mode="reduced"] :is(.si-island-face, .si-island-mini, .si-island-pod[data-boop]) {
+  animation: none;
+}
+
+/* ——— round 23 · the island wears the same glass material ——— its own
+   window floats over the desktop, so the pill is a tinted glass solid
+   (backdrop blur where the platform supports it over a transparent
+   window). Pod and bench layers above keep painting their own light. */
+.si-island-pill {
+  background: color-mix(in oklch, oklch(0.16 0.006 76) 86%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--mat-edge-hi, oklch(1 0 0 / 14%)),
+    inset 0 -1px 0 oklch(0 0 0 / 60%),
+    0 0 0 1px var(--mat-edge-lo, oklch(1 0 0 / 7%)),
+    0 18px 44px -16px oklch(0 0 0 / 62%),
+    0 4px 12px -4px oklch(0 0 0 / 45%);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .si-island-pill {
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  }
+}
+@media (forced-colors: active) {
+  .si-island-pill {
+    background: Canvas;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

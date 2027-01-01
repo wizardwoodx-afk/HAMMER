@@ -1,0 +1,16 @@
+/* ============================================================================
+   SCALE — owner feedback: everything read too small to see comfortably.
+   The --t-* type tokens step up ~1.5px across the small sizes; every
+   surface that reads them (sidebar, settings, composers, panels) lifts
+   together. Imported AFTER globals.css in main.tsx so these values win
+   regardless of which stylesheet last touched the tokens.
+   ============================================================================ */
+
+:root {
+  --t-11: 12.5px;
+  --t-12: 13.5px;
+  --t-13: 14.5px;
+  --t-14: 15.5px;
+  --t-15: 16.5px;
+  --t-16: 17.5px;
+}

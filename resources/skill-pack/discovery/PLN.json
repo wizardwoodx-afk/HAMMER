@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-PLN-01",
+    "name": "si-pln-intent-extraction",
+    "description": "Intent extraction. Use when a request contains several goals. Produces prioritized task brief with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-intent-extraction/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-02",
+    "name": "si-pln-high-impact-clarification",
+    "description": "High-impact clarification. Use when missing details could alter the deliverable. Produces resolved blockers or working defaults with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-high-impact-clarification/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-03",
+    "name": "si-pln-constraint-register",
+    "description": "Constraint register. Use when work has several hard limits. Produces constraint register with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-constraint-register/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-04",
+    "name": "si-pln-dependency-mapping",
+    "description": "Dependency mapping. Use when a task contains multiple stages. Produces execution dependency map with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-dependency-mapping/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-05",
+    "name": "si-pln-risk-based-planning",
+    "description": "Risk-based planning. Use when some steps have disproportionate consequences. Produces risk-weighted plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-risk-based-planning/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-06",
+    "name": "si-pln-deliverable-decomposition",
+    "description": "Deliverable decomposition. Use when a broad request must become manageable. Produces bounded work breakdown with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-deliverable-decomposition/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-07",
+    "name": "si-pln-milestone-design",
+    "description": "Milestone design. Use when a long task needs checkpoints. Produces artifact-based milestone plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-milestone-design/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-08",
+    "name": "si-pln-resource-allocation",
+    "description": "Resource allocation. Use when work has limited time or compute. Produces task resource budget with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-resource-allocation/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-09",
+    "name": "si-pln-plan-adaptation",
+    "description": "Plan adaptation. Use when new evidence invalidates a step. Produces updated execution plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-plan-adaptation/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-10",
+    "name": "si-pln-alternative-route-planning",
+    "description": "Alternative route planning. Use when a dependency may be unavailable. Produces fallback plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-alternative-route-planning/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-11",
+    "name": "si-pln-scope-change-control",
+    "description": "Scope-change control. Use when new requests arrive mid-task. Produces updated scope agreement with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-scope-change-control/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-12",
+    "name": "si-pln-acceptance-mapping",
+    "description": "Acceptance mapping. Use when a task has many requirements. Produces requirement-to-check map with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-acceptance-mapping/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-13",
+    "name": "si-pln-progress-communication",
+    "description": "Progress communication. Use when a user needs status during long work. Produces useful status update with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-progress-communication/SKILL.md"
+  },
+  {
+    "id": "SI-PLN-14",
+    "name": "si-pln-completion-planning",
+    "description": "Completion planning. Use when a task approaches its budget limit. Produces deliverable-focused finish plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-pln-completion-planning/SKILL.md"
+  }
+]

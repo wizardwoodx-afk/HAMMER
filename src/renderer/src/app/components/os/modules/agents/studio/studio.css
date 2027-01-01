@@ -1,0 +1,698 @@
+/* ============================================================================
+   AGENTS STUDIO · ANODIZED VELLUM (ANODIZED-04)
+   ----------------------------------------------------------------------------
+   Machined smoked-bronze surfaces, bone ink, 1px specular hairline bevels,
+   Newsreader Variable editorial titles, Spline Sans Mono tabular telemetry,
+   and single Braun Signal Amber action accent. Zero neon, zero card soup.
+   Honors both prefers-reduced-motion and html[data-motion-mode="reduced"].
+   ========================================================================= */
+
+.si-studio-shell {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-bottom: 5rem;
+  container-type: inline-size;
+  container-name: agent-studio;
+}
+
+.si-studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.si-studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted, var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.si-studio-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-signal, var(--primary));
+  flex-shrink: 0;
+}
+
+.si-studio-title {
+  margin-top: 4px;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  line-height: 1.06;
+  color: var(--ink-primary, var(--foreground));
+}
+
+.si-studio-subtitle {
+  margin-top: 6px;
+  max-width: 56ch;
+  font-size: var(--t-13);
+  line-height: 1.5;
+  color: var(--ink-secondary, var(--muted-foreground));
+}
+
+/* Two-column workbench on desktop, clean single column on narrow/mobile */
+.si-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+@container agent-studio (min-width: 860px) {
+  .si-studio-grid {
+    grid-template-columns: minmax(300px, 344px) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .si-plate.si-studio-rail {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Fallback for environments without container-query layout calculation */
+@media (min-width: 1120px) {
+  .si-studio-grid {
+    grid-template-columns: minmax(300px, 344px) minmax(0, 1fr);
+    gap: 32px;
+  }
+  .si-plate.si-studio-rail {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* Machined plate surface */
+.si-plate {
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface-primary, var(--card));
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 0.8), oklch(1 0 0 / 0.065)),
+    0 18px 40px -30px oklch(0 0 0 / 0.65);
+  overflow: hidden;
+}
+
+.si-plate-inset {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--bg-canvas, var(--background)) 78%, var(--surface-primary, var(--card)));
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.22);
+}
+
+/* Portrait Studio Stage */
+.si-portrait-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 18px 18px;
+  background:
+    radial-gradient(
+      62% 70% at 50% 42% in oklch,
+      color-mix(in oklch, var(--agent, var(--accent-signal)) 20%, transparent),
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-elevated, var(--card)) 82%, transparent),
+      var(--surface-primary, var(--card))
+    );
+  border-bottom: 1px solid var(--hairline);
+}
+
+.si-portrait-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted, var(--muted-foreground));
+}
+
+.si-expression-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.si-expr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary, var(--muted-foreground));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition:
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-expr-chip:hover:not(:disabled) {
+  color: var(--ink-primary, var(--foreground));
+  border-color: var(--hairline-strong);
+  background: color-mix(in oklab, var(--ink-primary, var(--foreground)) 5%, transparent);
+}
+
+.si-expr-chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.si-expr-chip[aria-pressed="true"] {
+  color: var(--ink-primary, var(--foreground));
+  border-color: color-mix(in oklab, var(--accent-signal) 65%, var(--hairline-strong));
+  background: var(--accent-soft, oklch(0.775 0.142 78 / 0.14));
+}
+
+.si-expr-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ink-muted, var(--muted-foreground));
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.si-expr-chip[aria-pressed="true"] .si-expr-dot {
+  background: var(--accent-signal);
+  opacity: 1;
+}
+
+.si-face-controls {
+  padding: 12px 14px 14px;
+}
+
+/* Override FacePicker spacing subtly so it reads natively inside the anodized plate */
+.si-face-controls .si-faces-bar button {
+  border-radius: 7px;
+  font-size: 11.5px;
+  padding: 0 8px;
+}
+
+.si-face-controls .si-faces-grid {
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in oklab, var(--bg-canvas, var(--background)) 68%, transparent);
+}
+
+/* Editorial Section Header inside main column */
+.si-section {
+  min-width: 0;
+}
+
+.si-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-inline: 2px;
+}
+
+.si-section-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--t-14);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary, var(--foreground));
+}
+
+.si-section-index {
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.si-section-note {
+  font-size: 11.5px;
+  color: var(--ink-muted, var(--muted-foreground));
+}
+
+/* Hairline Ledger Rows (Identity / Model) */
+.si-ledger-row {
+  padding: 14px 16px;
+}
+
+.si-ledger-row + .si-ledger-row {
+  border-top: 1px solid var(--hairline);
+}
+
+/* Machined Engine Selector Cards */
+.si-engine-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .si-engine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.si-engine-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-primary, var(--card));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 0.72), oklch(1 0 0 / 0.055));
+  cursor: pointer;
+  transition:
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-engine-card:hover {
+  border-color: var(--hairline-strong);
+  background: color-mix(in oklab, var(--surface-elevated, var(--card)) 70%, var(--surface-primary, var(--card)));
+}
+
+.si-engine-card:active {
+  transform: scale(0.992);
+}
+
+.si-engine-card[data-selected="true"] {
+  border-color: color-mix(in oklab, var(--accent-signal) 70%, var(--hairline-strong));
+  background:
+    linear-gradient(
+      180deg,
+      var(--accent-soft, oklch(0.775 0.142 78 / 0.1)),
+      color-mix(in oklab, var(--surface-primary, var(--card)) 94%, transparent)
+    );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--accent-signal) 26%, transparent),
+    0 12px 26px -22px oklch(0 0 0 / 0.65);
+}
+
+.si-engine-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent-signal, var(--ring));
+  outline-offset: 2px;
+}
+
+.si-engine-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  color: transparent;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-engine-check[data-selected="true"] {
+  background: var(--accent-signal);
+  border-color: var(--accent-signal);
+  color: var(--accent-ink);
+}
+
+/* Backend-bound specification matrix under the engine cards */
+.si-spec-matrix {
+  margin-top: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface-primary, var(--card)) 90%, var(--bg-canvas, var(--background)));
+  overflow: hidden;
+  animation: si-spec-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes si-spec-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.si-spec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .si-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .si-spec-cell:nth-child(2n) {
+    border-left: 1px solid var(--hairline);
+  }
+  .si-spec-cell:nth-child(n + 3) {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+@media (max-width: 639px) {
+  .si-spec-cell + .si-spec-cell {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+.si-spec-cell {
+  min-width: 0;
+  padding: 13px 15px;
+}
+
+.si-spec-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted, var(--muted-foreground));
+}
+
+.si-chip-mono {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in oklab, var(--ink-primary, var(--foreground)) 4%, transparent);
+  color: var(--ink-secondary, var(--muted-foreground));
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.si-chip-mono[data-tone="signal"] {
+  border-color: color-mix(in oklab, var(--accent-signal) 45%, var(--hairline));
+  background: var(--accent-soft);
+  color: var(--ink-primary, var(--foreground));
+}
+
+.si-chip-mono[data-tone="denied"] {
+  border-color: var(--hairline);
+  background: transparent;
+  color: var(--ink-muted, var(--muted-foreground));
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--ink-muted, var(--muted-foreground)) 45%, transparent);
+}
+
+/* Tactile Drag & Drop Document Dropzone */
+.si-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--hairline-strong);
+  background: color-mix(in oklab, var(--bg-canvas, var(--background)) 72%, var(--surface-primary, var(--card)));
+  transition:
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-dropzone:hover {
+  border-color: color-mix(in oklab, var(--ink-primary, var(--foreground)) 28%, var(--hairline-strong));
+}
+
+.si-dropzone[data-dragging="true"] {
+  border-style: solid;
+  border-color: var(--accent-signal);
+  background: var(--accent-soft);
+}
+
+/* Reference link chip */
+.si-link-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 4px 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in oklab, var(--surface-elevated, var(--card)) 75%, transparent);
+  color: var(--ink-primary, var(--foreground));
+  font-size: 12px;
+}
+
+/* Primary Signal Amber CTA */
+.si-cta-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding-inline: 20px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklab, var(--accent-signal) 85%, white 15%);
+  background: var(--accent-signal);
+  color: var(--accent-ink);
+  font-size: var(--t-14);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.28),
+    0 10px 24px -14px color-mix(in oklab, var(--accent-signal) 55%, black);
+  transition:
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.si-cta-amber:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.si-cta-amber:active:not(:disabled) {
+  transform: scale(0.988);
+}
+
+.si-cta-amber:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Settings runtime / memory / durable panels */
+.si-runtime-panel {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--surface-primary, var(--card)) 94%, var(--bg-canvas, var(--background)));
+  overflow: hidden;
+}
+
+.si-runtime-band {
+  padding: 12px 14px;
+}
+
+.si-runtime-band + .si-runtime-band {
+  border-top: 1px solid var(--hairline);
+}
+
+.si-runtime-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.si-runtime-metric {
+  padding: 8px 10px;
+  min-width: 0;
+  background: color-mix(in oklab, var(--bg-canvas, var(--background)) 78%, var(--surface-primary, var(--card)));
+}
+
+.si-kill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ink-primary, var(--foreground));
+  font-size: 11.5px;
+  font-weight: 500;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    transform 100ms ease;
+}
+
+.si-kill-btn:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--destructive) 55%, var(--hairline-strong));
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+.si-kill-btn[data-active="true"] {
+  border-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 16%, transparent);
+  color: var(--destructive);
+}
+
+.si-kill-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.si-kill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Ghost tactile button */
+.si-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in oklab, var(--ink-primary, var(--foreground)) 3%, transparent);
+  color: var(--ink-secondary, var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 100ms ease;
+}
+
+.si-ghost-btn:hover:not(:disabled) {
+  color: var(--ink-primary, var(--foreground));
+  border-color: var(--hairline-strong);
+  background: color-mix(in oklab, var(--ink-primary, var(--foreground)) 6%, transparent);
+}
+
+.si-ghost-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.si-ghost-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.si-template-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-secondary, var(--muted-foreground));
+  font-size: 11.5px;
+  font-weight: 500;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 100ms ease;
+}
+
+.si-template-pill:hover:not(:disabled) {
+  color: var(--ink-primary, var(--foreground));
+  border-color: color-mix(in oklab, var(--accent-signal) 50%, var(--hairline-strong));
+  background: var(--accent-soft);
+}
+
+.si-template-pill:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .si-spec-matrix {
+    animation: none;
+  }
+  .si-expr-chip,
+  .si-engine-card,
+  .si-engine-check,
+  .si-dropzone,
+  .si-cta-amber,
+  .si-kill-btn,
+  .si-ghost-btn,
+  .si-template-pill {
+    transition: none;
+  }
+}
+
+html[data-motion-mode="reduced"] .si-spec-matrix {
+  animation: none;
+}
+html[data-motion-mode="reduced"] :is(
+  .si-expr-chip,
+  .si-engine-card,
+  .si-engine-check,
+  .si-dropzone,
+  .si-cta-amber,
+  .si-kill-btn,
+  .si-ghost-btn,
+  .si-template-pill
+) {
+  transition: none;
+}

@@ -1,0 +1,371 @@
+/* ============================================================================
+   ATELIER · COMPONENTS (round seventeen)
+   ----------------------------------------------------------------------------
+   Styles for the components that live in this folder (motion.tsx,
+   data-viz.tsx, quick-dock.tsx) plus the opt-in classes modules give to
+   their own surfaces. Nothing here is global decoration: every class is
+   earned by a component or an explicit opt-in.
+   ========================================================================= */
+
+/* ——— TiltSurface: a slab that turns toward the pointer ——————————————————
+   The tilt itself is set inline as --tilt-x / --tilt-y custom properties;
+   the glare is a radial light that follows --glare-x / --glare-y. The
+   spring home is the transition's overshoot curve doing the work. */
+.atelier-tilt-wrap {
+  perspective: 950px;
+}
+.atelier-tilt {
+  position: relative;
+  transform:
+    perspective(950px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 260ms var(--si-ios-spring);
+  will-change: transform;
+}
+.atelier-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    color-mix(in oklab, var(--foreground) 11%, transparent),
+    transparent 68%
+  );
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 220ms ease-out;
+  pointer-events: none;
+}
+
+/* ——— Magnetic: content leans a few pixels toward the pointer ———————————— */
+.atelier-magnetic {
+  display: inline-flex;
+  transition: transform 260ms var(--si-ios-spring);
+  will-change: transform;
+}
+
+/* ——— HeroOrbit: the Home mark inside two slow glass orbits —————————————— */
+.atelier-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: atelier-float 7s ease-in-out infinite;
+}
+.atelier-orbit::before,
+.atelier-orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.atelier-orbit::before {
+  inset: -26px;
+  border: 1px dashed color-mix(in oklab, var(--foreground) 22%, transparent);
+  animation: atelier-spin 36s linear infinite;
+}
+.atelier-orbit::after {
+  inset: -42px;
+  border: 1px solid transparent;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      color-mix(in oklab, var(--ring) 55%, transparent) 60deg,
+      transparent 130deg,
+      transparent 200deg,
+      color-mix(in oklab, var(--foreground) 28%, transparent) 260deg,
+      transparent 330deg
+    )
+    border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: atelier-spin-rev 52s linear infinite;
+}
+
+/* ——— the hero word: ink with light travelling through it ————————————————— */
+.atelier-hero-word {
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--foreground) 38%,
+    color-mix(in oklab, var(--ring) 72%, var(--foreground)) 50%,
+    var(--foreground) 62%,
+    var(--foreground) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 45%)));
+  animation: atelier-word-light 6.5s ease-in-out infinite alternate;
+}
+@keyframes atelier-word-light {
+  from { background-position: 0% 0; }
+  to { background-position: -110% 0; }
+}
+
+/* ——— presence pills: agent chips that lift like keys ———————————————————— */
+.atelier-presence-pill {
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    0 1px 2px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 30%));
+  transition:
+    transform 240ms var(--si-ios-spring),
+    background-color 180ms var(--si-ios-smooth),
+    box-shadow 220ms var(--si-ios-smooth);
+}
+@media (hover: hover) and (pointer: fine) {
+  .atelier-presence-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--atelier-shadow-key);
+  }
+}
+.atelier-presence-pill:active {
+  transform: scale(0.97);
+}
+
+/* ——— person tiles/rows: the agent card, one notch thicker ——————————————— */
+.atelier-person-tile {
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 -1px 0 var(--atelier-bevel-bottom),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 2px 6px -3px light-dark(oklch(0 0 0 / 12%), oklch(0 0 0 / 44%));
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .atelier-person-tile:not(:active) {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow:
+      inset 0 1px 0 var(--atelier-bevel-top),
+      inset 0 -1px 0 var(--atelier-bevel-bottom),
+      inset 0 0 0 1px color-mix(in oklab, var(--agent, var(--foreground)) 26%, transparent),
+      0 24px 44px -24px var(--elev-shade, oklch(0 0 0 / 45%));
+  }
+}
+
+/* ——— QuickDock: the glass action dock (quick-dock.tsx) —————————————————— */
+.atelier-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, light-dark(oklch(1 0 0 / 50%), oklch(1 0 0 / 7%)), transparent 55%),
+    color-mix(in oklab, var(--card) 74%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+    0 2px 4px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 40%)),
+    0 22px 44px -20px light-dark(oklch(0 0 0 / 22%), oklch(0 0 0 / 60%));
+}
+.atelier-dock-btn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 14px 7px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: var(--t-11);
+  font-weight: 550;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 0 transparent;
+  transition:
+    transform 240ms var(--si-ios-spring),
+    background-color 180ms var(--si-ios-smooth),
+    color 180ms var(--si-ios-smooth),
+    box-shadow 220ms var(--si-ios-smooth);
+}
+@media (hover: hover) and (pointer: fine) {
+  .atelier-dock-btn:hover {
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) 7%, transparent);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 var(--atelier-bevel-top),
+      0 10px 20px -12px light-dark(oklch(0 0 0 / 18%), oklch(0 0 0 / 52%));
+  }
+}
+.atelier-dock-btn:active {
+  transform: scale(0.94);
+  transition-duration: 90ms;
+}
+.atelier-dock-btn.is-active {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--ring) 16%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--atelier-bevel-top),
+    inset 0 0 0 1px color-mix(in oklab, var(--ring) 26%, transparent);
+}
+.atelier-dock-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* ——— MiniBars: real numbers, growing like grass (data-viz.tsx) —————————— */
+.atelier-minibars {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 112px;
+}
+.atelier-minibar-col {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.atelier-minibar-val {
+  font-size: var(--t-11);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.atelier-minibar-col[data-today] .atelier-minibar-val {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.atelier-minibar-track {
+  display: flex;
+  width: 100%;
+  height: 72px;
+  align-items: flex-end;
+  justify-content: center;
+}
+.atelier-minibar {
+  width: min(22px, 70%);
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--ring) 82%, transparent),
+    color-mix(in oklab, var(--ring) 42%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 65%), oklch(1 0 0 / 18%)),
+    0 6px 14px -8px color-mix(in oklab, var(--ring) 55%, transparent);
+  transform-origin: bottom;
+  animation: atelier-bar-grow 640ms var(--si-ios-smooth) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+.atelier-minibar-col[data-peak] .atelier-minibar {
+  background: linear-gradient(
+    180deg,
+    var(--ring),
+    color-mix(in oklab, var(--ring) 58%, var(--foreground))
+  );
+}
+.atelier-minibar-lab {
+  font-size: var(--t-11);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.atelier-minibar-col[data-today] .atelier-minibar-lab {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* ——— ProgressOrbit: a number wearing a ring of light (data-viz.tsx) ————— */
+.atelier-orbit-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.atelier-orbit-ring > svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.atelier-ring-track {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.atelier-ring-value {
+  fill: none;
+  stroke: var(--ring);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ring) 55%, transparent));
+  transition: stroke-dashoffset 700ms var(--si-ios-smooth);
+}
+.atelier-ring-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* ——— reduced motion stills the ambient layer too ———————————————————————— */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-orbit,
+  .atelier-orbit::before,
+  .atelier-orbit::after,
+  .atelier-hero-word,
+  .atelier-minibar {
+    animation: none;
+  }
+  .atelier-tilt,
+  .atelier-magnetic,
+  .atelier-dock-btn,
+  .atelier-presence-pill {
+    transition: none;
+  }
+}
+html[data-motion-mode="reduced"] :is(
+  .atelier-orbit,
+  .atelier-orbit::before,
+  .atelier-orbit::after,
+  .atelier-hero-word,
+  .atelier-minibar
+) {
+  animation: none;
+}
+html[data-motion-mode="reduced"] :is(
+  .atelier-tilt,
+  .atelier-magnetic,
+  .atelier-dock-btn,
+  .atelier-presence-pill
+) {
+  transition: none;
+}
+
+/* ——— page heads: the title wears a short ring-light underline ——————————— */
+.atelier-page-head h1 {
+  padding-bottom: 7px;
+  background-image: linear-gradient(90deg, var(--ring), color-mix(in oklab, var(--ring) 35%, transparent) 62%, transparent);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 132px 3px;
+}
+
+/* ——— depth cards: StatCard's thicker resting shadow (depth.css tokens) ——— */
+.atelier-depth-card {
+  box-shadow: var(--atelier-shadow-card);
+}
+
+/* ——— agent rows: a breath of lift beside the tile's leap ————————————————— */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .atelier-person-row {
+    transform: translateX(3px);
+  }
+}
+.atelier-person-row {
+  transition:
+    background-color 180ms var(--si-ios-smooth),
+    transform 240ms var(--si-ios-spring);
+}

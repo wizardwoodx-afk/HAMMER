@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-DOC-01",
+    "name": "si-doc-artifact-format-selection",
+    "description": "Artifact format selection. Use when a user requests a downloadable deliverable. Produces appropriate artifact plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-artifact-format-selection/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-02",
+    "name": "si-doc-document-architecture",
+    "description": "Document architecture. Use when a large document needs organization. Produces navigable document structure with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-document-architecture/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-03",
+    "name": "si-doc-complete-skill-authoring",
+    "description": "Complete skill authoring. Use when an agent procedure must become reusable. Produces operational skill file with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-complete-skill-authoring/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-04",
+    "name": "si-doc-markdown-portability",
+    "description": "Markdown portability. Use when documentation must work outside one chat. Produces portable Markdown artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-markdown-portability/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-05",
+    "name": "si-doc-template-fidelity",
+    "description": "Template fidelity. Use when a file must follow a specified structure. Produces template-conformant artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-template-fidelity/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-06",
+    "name": "si-doc-office-document-export",
+    "description": "Office document export. Use when a deliverable needs DOCX. Produces editable office document with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-office-document-export/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-07",
+    "name": "si-doc-pdf-production",
+    "description": "PDF production. Use when a fixed-layout document is requested. Produces usable fixed-layout artifact with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-pdf-production/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-08",
+    "name": "si-doc-archive-packaging",
+    "description": "Archive packaging. Use when many files need distribution. Produces portable ZIP archive with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-archive-packaging/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-09",
+    "name": "si-doc-manifest-generation",
+    "description": "Manifest generation. Use when a package has many artifacts. Produces accurate package manifest with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-manifest-generation/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-10",
+    "name": "si-doc-link-integrity",
+    "description": "Link integrity. Use when a file set contains internal references. Produces link validation findings with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-link-integrity/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-11",
+    "name": "si-doc-content-deduplication",
+    "description": "Content deduplication. Use when a large library risks filler. Produces distinct skill inventory with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-content-deduplication/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-12",
+    "name": "si-doc-artifact-integrity-checks",
+    "description": "Artifact integrity checks. Use when files are ready for delivery. Produces integrity report with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-artifact-integrity-checks/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-13",
+    "name": "si-doc-versioned-release-notes",
+    "description": "Versioned release notes. Use when a package is published or revised. Produces honest release note with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-versioned-release-notes/SKILL.md"
+  },
+  {
+    "id": "SI-DOC-14",
+    "name": "si-doc-artifact-delivery-verification",
+    "description": "Artifact delivery verification. Use when a user asks for a file. Produces downloadable deliverable with explicit boundaries and acceptance checks.",
+    "path": "skills/si-doc-artifact-delivery-verification/SKILL.md"
+  }
+]

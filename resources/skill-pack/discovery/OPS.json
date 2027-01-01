@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SI-OPS-01",
+    "name": "si-ops-service-objectives",
+    "description": "Service objectives. Use when an agent service needs reliability targets. Produces service objective specification with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-service-objectives/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-02",
+    "name": "si-ops-end-to-end-tracing",
+    "description": "End-to-end tracing. Use when a task crosses components. Produces traceable execution record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-end-to-end-tracing/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-03",
+    "name": "si-ops-meaningful-metrics",
+    "description": "Meaningful metrics. Use when operations need telemetry. Produces operational metric set with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-meaningful-metrics/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-04",
+    "name": "si-ops-actionable-alerting",
+    "description": "Actionable alerting. Use when monitoring generates notifications. Produces actionable alert rule with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-actionable-alerting/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-05",
+    "name": "si-ops-timeout-budgets",
+    "description": "Timeout budgets. Use when operations may stall. Produces bounded execution timing with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-timeout-budgets/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-06",
+    "name": "si-ops-retry-and-backoff-policy",
+    "description": "Retry and backoff policy. Use when transient failures recur. Produces safe retry policy with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-retry-and-backoff-policy/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-07",
+    "name": "si-ops-idempotent-operations",
+    "description": "Idempotent operations. Use when a request may be repeated. Produces duplicate-safe operation design with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-idempotent-operations/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-08",
+    "name": "si-ops-circuit-breaking-behavior",
+    "description": "Circuit-breaking behavior. Use when a dependency keeps failing. Produces dependency-failure containment with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-circuit-breaking-behavior/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-09",
+    "name": "si-ops-checkpoint-recovery",
+    "description": "Checkpoint recovery. Use when a long task can be interrupted. Produces recoverable task checkpoint with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-checkpoint-recovery/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-10",
+    "name": "si-ops-concurrency-limits",
+    "description": "Concurrency limits. Use when many agent tasks share capacity. Produces controlled workload capacity with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-concurrency-limits/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-11",
+    "name": "si-ops-cost-governance",
+    "description": "Cost governance. Use when agent usage could exceed budget. Produces cost-control plan with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-cost-governance/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-12",
+    "name": "si-ops-graceful-degradation",
+    "description": "Graceful degradation. Use when a dependency or optional feature is unavailable. Produces honest degraded service with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-graceful-degradation/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-13",
+    "name": "si-ops-operational-runbook",
+    "description": "Operational runbook. Use when a recurring incident needs a response. Produces usable runbook with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-operational-runbook/SKILL.md"
+  },
+  {
+    "id": "SI-OPS-14",
+    "name": "si-ops-release-and-rollback-operations",
+    "description": "Release and rollback operations. Use when a service version changes. Produces controlled release record with explicit boundaries and acceptance checks.",
+    "path": "skills/si-ops-release-and-rollback-operations/SKILL.md"
+  }
+]

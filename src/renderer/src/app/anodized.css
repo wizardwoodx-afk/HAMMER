@@ -1,0 +1,785 @@
+/* ============================================================================
+   SELFIMPULSE · ANODIZED VELLUM (ANODIZED-04)
+   ----------------------------------------------------------------------------
+   Dieter Rams industrial clarity × Swiss architectural editorialism ×
+   Apple Fluid Interface physics.
+   - Smoked-bronze anodized dark ground (never sterile #000000 or cool #0d151e)
+   - Warm architectural bone ink + single Braun Signal Amber accent
+   - 1.8% inline SVG micro-grain overlay + 1px specular bevel hairlines
+   - Newsreader Variable display voice + Schibsted Grotesk SI + Spline Sans Mono
+   - Cohesive floating surfaces (menus, popovers, dialogs, sheets, atlas)
+   - Full light-mode parity via light-dark(), high WCAG contrast & reduced-motion
+   ========================================================================= */
+
+/* Baseline Anodized Vellum custom properties (safe across every theme) */
+:root {
+  --bg-canvas: light-dark(oklch(0.968 0.008 82), oklch(0.168 0.008 72));
+  --bg-rail: light-dark(oklch(0.942 0.010 80), oklch(0.138 0.007 72));
+  --surface-primary: light-dark(oklch(0.990 0.004 82), oklch(0.196 0.009 72));
+  --surface-elevated: light-dark(oklch(1 0 0), oklch(0.228 0.010 72));
+  --ink-primary: light-dark(oklch(0.195 0.012 70), oklch(0.935 0.014 82));
+  --ink-secondary: light-dark(oklch(0.415 0.012 72), oklch(0.735 0.012 78));
+  --ink-muted: light-dark(oklch(0.505 0.010 74), oklch(0.615 0.010 76));
+  --hairline: light-dark(oklch(0.18 0.01 70 / 0.11), oklch(1 0 0 / 0.088));
+  --hairline-soft: light-dark(oklch(0.18 0.01 70 / 0.07), oklch(1 0 0 / 0.055));
+  --hairline-strong: light-dark(oklch(0.18 0.01 70 / 0.20), oklch(1 0 0 / 0.165));
+  --accent-signal: light-dark(oklch(0.545 0.138 64), oklch(0.775 0.142 78));
+  --accent-ink: light-dark(oklch(0.985 0.005 82), oklch(0.16 0.02 72));
+  --accent-soft: light-dark(oklch(0.545 0.138 64 / 0.11), oklch(0.775 0.142 78 / 0.14));
+
+  --si-elev-float:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 0.88), oklch(1 0 0 / 0.085)),
+    0 0 0 0.5px light-dark(oklch(0.18 0.01 70 / 0.10), oklch(0 0 0 / 0.50)),
+    0 4px 12px -4px light-dark(oklch(0.18 0.01 70 / 0.10), oklch(0 0 0 / 0.48)),
+    0 22px 48px -16px light-dark(oklch(0.18 0.01 70 / 0.18), oklch(0 0 0 / 0.70));
+  --si-elev-panel:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 0.76), oklch(1 0 0 / 0.068)),
+    0 20px 50px -28px light-dark(oklch(0.18 0.01 70 / 0.14), oklch(0 0 0 / 0.56));
+}
+
+/* Default dark — Pure Neutral Obsidian Graphite (clean, zero brown/blue tint) */
+:root:not([data-theme]),
+:root[data-theme="graphite"],
+:root[data-theme="graphite"][data-radiance="bright"] {
+  --bg-canvas: oklch(0.185 0 0);
+  --bg-rail: oklch(0.155 0 0);
+  --surface-primary: oklch(0.215 0 0);
+  --surface-elevated: oklch(0.242 0 0);
+  --ink-primary: oklch(0.952 0 0);
+  --ink-secondary: oklch(0.725 0 0);
+  --ink-muted: oklch(0.585 0 0);
+  --hairline: oklch(1 0 0 / 0.085);
+  --hairline-soft: oklch(1 0 0 / 0.052);
+  --hairline-strong: oklch(1 0 0 / 0.16);
+  --accent-signal: oklch(0.79 0.125 78);
+  --accent-ink: oklch(0.15 0 0);
+  --accent-soft: oklch(1 0 0 / 0.09);
+
+  /* Bind house semantic tokens to Anodized Vellum on default Graphite */
+  --background: var(--bg-canvas);
+  --pane: var(--bg-canvas);
+  --surface: var(--surface-primary);
+  --surface-float: var(--surface-elevated);
+  --menu-surface: var(--surface-elevated);
+  --sidebar: var(--bg-rail);
+  --card: var(--surface-primary);
+  --popover: var(--surface-elevated);
+  --foreground: var(--ink-primary);
+  --card-foreground: var(--ink-primary);
+  --popover-foreground: var(--ink-primary);
+  --secondary-foreground: var(--ink-primary);
+  --accent-foreground: var(--ink-primary);
+  --muted-foreground: var(--ink-secondary);
+  --primary: var(--accent-signal);
+  --primary-foreground: var(--accent-ink);
+  --ring: var(--accent-signal);
+  --focus-ring: color-mix(in oklab, var(--accent-signal) 86%, var(--ink-primary));
+  --caret: var(--accent-signal);
+  --selection: oklch(0.775 0.142 78 / 0.24);
+  --accent-glow: oklch(0.775 0.142 78 / 0.14);
+  --glow: oklch(0.775 0.142 78 / 0.26);
+  --info: oklch(0.79 0.055 78);
+  --info-foreground: oklch(0.16 0.02 72);
+  --border: var(--hairline);
+  --input: color-mix(in oklab, var(--ink-primary) 42%, var(--bg-canvas));
+  --secondary: oklch(1 0 0 / 0.065);
+  --muted: oklch(1 0 0 / 0.055);
+  --accent: oklch(1 0 0 / 0.065);
+  --sidebar-border: var(--hairline);
+  --sidebar-foreground: var(--ink-primary);
+  --sidebar-primary: var(--accent-signal);
+  --sidebar-primary-foreground: var(--accent-ink);
+  --sidebar-accent: oklch(1 0 0 / 0.065);
+  --sidebar-accent-foreground: var(--ink-primary);
+  --sidebar-ring: var(--accent-signal);
+  --elev-float: var(--si-elev-float);
+  --elev-panel: var(--si-elev-panel);
+
+  /* Kill cool cyan/violet ambient lamps from lumen.css on default Graphite */
+  --lumen-1: oklch(0.775 0.142 78);
+  --lumen-2: oklch(0.70 0.045 74);
+  --lumen-3: oklch(0.84 0.025 82);
+
+  /* Warm terminal chrome parity */
+  --terminal-surface: #141210;
+  --terminal-fg: #e8e2d8;
+  --terminal-border: rgb(255 248 235 / 0.1);
+  --terminal-accent: #d9a441;
+}
+
+/* AMOLED: keep pure-black canvas, replace cold #0099ff blue accent/focus with Braun Signal Amber */
+:root[data-theme="amoled"],
+:root[data-theme="amoled"][data-radiance="bright"] {
+  --bg-canvas: oklch(0 0 0);
+  --bg-rail: oklch(0 0 0);
+  --surface-primary: oklch(0.115 0.004 72);
+  --surface-elevated: oklch(0.165 0.006 72);
+  --ink-primary: oklch(0.955 0.008 82);
+  --ink-secondary: oklch(0.735 0.009 78);
+  --ink-muted: oklch(0.615 0.008 76);
+  --hairline: oklch(1 0 0 / 0.105);
+  --hairline-soft: oklch(1 0 0 / 0.065);
+  --hairline-strong: oklch(1 0 0 / 0.195);
+  --accent-signal: oklch(0.775 0.142 78);
+  --accent-ink: oklch(0.16 0.02 72);
+  --accent-soft: oklch(0.775 0.142 78 / 0.15);
+
+  --surface-float: var(--surface-elevated);
+  --menu-surface: var(--surface-elevated);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--ink-primary);
+  --ring: var(--accent-signal);
+  --focus-ring: color-mix(in oklab, var(--accent-signal) 88%, var(--ink-primary));
+  --caret: var(--accent-signal);
+  --selection: oklch(0.775 0.142 78 / 0.25);
+  --accent-glow: oklch(0.775 0.142 78 / 0.16);
+  --glow: oklch(0.775 0.142 78 / 0.30);
+  --info: oklch(0.79 0.055 78);
+  --info-foreground: oklch(0.16 0.02 72);
+  --sidebar-primary: var(--accent-signal);
+  --sidebar-ring: var(--accent-signal);
+  --elev-float: var(--si-elev-float);
+  --elev-panel: var(--si-elev-panel);
+  --lumen-1: oklch(0.775 0.142 78);
+  --lumen-2: oklch(0.68 0.045 74);
+  --lumen-3: oklch(0.84 0.025 82);
+  --terminal-accent: #d9a441;
+}
+
+/* Light — Warm Architectural Alabaster Paper (wins over [data-radiance="bright"]) */
+:root[data-theme="paper"],
+:root[data-mode="light"][data-theme="paper"],
+:root[data-theme="paper"][data-radiance="bright"] {
+  --bg-canvas: oklch(0.968 0.008 82);
+  --bg-rail: oklch(0.942 0.010 80);
+  --surface-primary: oklch(0.990 0.004 82);
+  --surface-elevated: oklch(1 0 0);
+  --ink-primary: oklch(0.195 0.012 70);
+  --ink-secondary: oklch(0.415 0.012 72);
+  --ink-muted: oklch(0.505 0.010 74);
+  --hairline: oklch(0.18 0.01 70 / 0.11);
+  --hairline-soft: oklch(0.18 0.01 70 / 0.068);
+  --hairline-strong: oklch(0.18 0.01 70 / 0.21);
+  --accent-signal: oklch(0.545 0.138 64);
+  --accent-ink: oklch(0.985 0.005 82);
+  --accent-soft: oklch(0.545 0.138 64 / 0.11);
+
+  --background: var(--bg-canvas);
+  --pane: var(--bg-canvas);
+  --surface: var(--surface-primary);
+  --surface-float: var(--surface-elevated);
+  --menu-surface: var(--surface-elevated);
+  --sidebar: var(--bg-rail);
+  --card: var(--surface-primary);
+  --popover: var(--surface-elevated);
+  --foreground: var(--ink-primary);
+  --card-foreground: var(--ink-primary);
+  --popover-foreground: var(--ink-primary);
+  --secondary-foreground: var(--ink-primary);
+  --accent-foreground: var(--ink-primary);
+  --muted-foreground: var(--ink-secondary);
+  --primary: var(--accent-signal);
+  --primary-foreground: var(--accent-ink);
+  --ring: var(--accent-signal);
+  --focus-ring: color-mix(in oklab, var(--accent-signal) 85%, var(--ink-primary));
+  --caret: var(--accent-signal);
+  --selection: oklch(0.545 0.138 64 / 0.18);
+  --accent-glow: oklch(0.545 0.138 64 / 0.12);
+  --glow: oklch(0.545 0.138 64 / 0.24);
+  --info: oklch(0.52 0.075 68);
+  --info-foreground: oklch(0.985 0.005 82);
+  --border: var(--hairline);
+  --input: color-mix(in oklab, var(--ink-primary) 42%, var(--bg-canvas));
+  --secondary: oklch(0.18 0.01 70 / 0.055);
+  --muted: oklch(0.18 0.01 70 / 0.048);
+  --accent: oklch(0.18 0.01 70 / 0.06);
+  --sidebar-border: var(--hairline);
+  --sidebar-foreground: var(--ink-primary);
+  --sidebar-primary: var(--accent-signal);
+  --sidebar-primary-foreground: var(--accent-ink);
+  --sidebar-accent: oklch(0.18 0.01 70 / 0.06);
+  --sidebar-accent-foreground: var(--ink-primary);
+  --sidebar-ring: var(--accent-signal);
+  --elev-float: var(--si-elev-float);
+  --elev-panel: var(--si-elev-panel);
+
+  /* Kill cool blue/rose ambient lamps from lumen.css on Paper */
+  --lumen-1: oklch(0.545 0.138 64);
+  --lumen-2: oklch(0.68 0.045 78);
+  --lumen-3: oklch(0.84 0.030 84);
+}
+
+/* Tactile anodized micro-grain (2.2% SVG turbulence, zero GPU blur) */
+.si-floor {
+  position: relative;
+}
+.si-floor::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Ensure .si-panel keeps floating surfaces on exact anodized elevation */
+.si-panel {
+  --surface-float: var(--surface-elevated);
+}
+
+/* Machined optical hairline + specular edge on primary AND side panels (cleanly split!) */
+.si-panel-page,
+.si-panel-side {
+  border: 1px solid var(--hairline);
+  border-radius: var(--pane-r, 14px);
+  box-shadow: var(--si-elev-panel);
+}
+
+/* Left Precision Instrument Rail seam */
+.si-panel-nav {
+  border-right: 1px solid var(--hairline);
+}
+
+/* ============================================================================
+   Global Floating Surfaces & Panels — ANODIZED-04
+   Kills cold navy-blue (#0d151e) popover grounds and inline var(--background)
+   overrides from dropdown-menu.tsx across every route in the app.
+   ========================================================================= */
+[data-radix-popper-content-wrapper] [role="menu"],
+[data-radix-popper-content-wrapper] [role="listbox"],
+[data-slot="dropdown-menu-content"],
+[data-slot="dropdown-menu-sub-content"],
+[data-slot="popover-content"],
+[data-slot="select-content"],
+[data-slot="context-menu-content"] {
+  background-color: var(--surface-elevated, var(--popover)) !important;
+  color: var(--ink-primary, var(--popover-foreground));
+  border-color: var(--hairline-strong, var(--border)) !important;
+  box-shadow: var(--si-elev-float);
+}
+
+[role="dialog"],
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="sheet-content"] {
+  background-color: var(--surface-elevated, var(--popover));
+  color: var(--ink-primary, var(--foreground));
+  border-color: var(--hairline-strong, var(--border));
+  box-shadow: var(--si-elev-float);
+}
+
+[data-slot="dialog-overlay"],
+[data-slot="sheet-overlay"],
+[data-slot="alert-dialog-overlay"] {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.28), oklch(0.08 0.008 72 / 0.62));
+}
+
+/* Shared machined menu row rhythm (zero cyan/blue outline highlight boxes) */
+[data-radix-popper-content-wrapper] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]),
+[data-slot="dropdown-menu-item"],
+[data-slot="dropdown-menu-checkbox-item"],
+[data-slot="dropdown-menu-radio-item"],
+[data-slot="dropdown-menu-sub-trigger"],
+[data-slot="select-item"],
+[data-slot="command-item"] {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border-radius: 8px;
+  color: var(--ink-secondary, var(--foreground));
+  transition: background-color 120ms ease-out, color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+[data-radix-popper-content-wrapper] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]):is([data-highlighted], :hover),
+[data-slot="dropdown-menu-item"]:is([data-highlighted], :hover),
+[data-slot="dropdown-menu-checkbox-item"]:is([data-highlighted], :hover),
+[data-slot="dropdown-menu-radio-item"]:is([data-highlighted], :hover),
+[data-slot="dropdown-menu-sub-trigger"]:is([data-highlighted], [data-state="open"], :hover),
+[data-slot="select-item"]:is([data-highlighted], :hover),
+[data-slot="command-item"]:is([data-selected="true"], :hover) {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.075), oklch(1 0 0 / 0.088)) !important;
+  color: var(--ink-primary, var(--foreground));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.07));
+}
+
+[data-slot="dropdown-menu-item"][data-variant="destructive"] {
+  color: var(--destructive) !important;
+}
+[data-slot="dropdown-menu-item"][data-variant="destructive"]:is([data-highlighted], :hover) {
+  background-color: color-mix(in oklab, var(--destructive) 16%, transparent) !important;
+  color: var(--destructive) !important;
+  box-shadow: none;
+}
+
+[role="separator"]:not(.si-write-pull):not(.si-splitter),
+[data-slot="dropdown-menu-separator"],
+[data-slot="select-separator"],
+[data-slot="command-separator"] {
+  background-color: var(--hairline, var(--border));
+}
+
+/* Session header beside-chat menu crafted icon rail & active panel highlight */
+.si-beside-menu .si-menu-row[data-front="true"] {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.09), oklch(1 0 0 / 0.11));
+  color: var(--ink-primary, var(--foreground));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.08));
+}
+.si-beside-menu .si-menu-icon-well {
+  border: 1px solid var(--hairline);
+  background: light-dark(oklch(0.96 0.006 82), oklch(0.185 0.008 72));
+  color: var(--ink-secondary);
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+.si-beside-menu .si-menu-row:is([data-highlighted], :hover) .si-menu-icon-well {
+  border-color: var(--hairline-strong);
+  background: light-dark(oklch(0.935 0.008 82), oklch(0.265 0.010 72));
+  color: var(--ink-primary);
+}
+.si-beside-menu .si-menu-row[data-open="true"] .si-menu-icon-well {
+  border-color: color-mix(in oklab, var(--accent-signal) 34%, var(--hairline));
+  background: var(--accent-soft);
+  color: var(--accent-signal);
+}
+.si-beside-menu .si-menu-row[data-front="true"] .si-menu-icon-well {
+  border-color: color-mix(in oklab, var(--accent-signal) 48%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-signal);
+}
+
+/* Shared warm anodized tonal surfaces across pages */
+.surface-list,
+.surface-strip,
+.os-panel {
+  border-color: var(--hairline, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--surface-primary, var(--card)) 94%, transparent),
+    color-mix(in oklab, var(--surface-primary, var(--card)) 78%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 0.8), oklch(1 0 0 / 0.06)),
+    0 1px 2px light-dark(oklch(0.18 0.01 70 / 0.05), oklch(0 0 0 / 0.30));
+}
+.os-panel {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--shape-surface, 14px);
+}
+.surface-list > * + * {
+  background-image: linear-gradient(var(--hairline, var(--border)), var(--hairline, var(--border)));
+  background-size: calc(100% - 24px) 1px;
+  background-position: 12px 0;
+  background-repeat: no-repeat;
+}
+
+/* ============================================================================
+   Module Launcher (.si-atlas) — crisp 2-column directory, zero truncation
+   Overrides column.css defaults with ANODIZED-04 smoked-bronze craft.
+   ========================================================================= */
+.si-atlas {
+  width: min(620px, calc(100vw - 24px)) !important;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong, var(--border)) !important;
+  border-radius: 14px !important;
+  background-color: var(--surface-elevated, var(--popover)) !important;
+  padding: 0 !important;
+  box-shadow: var(--si-elev-float) !important;
+}
+.si-atlas-head {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--hairline, var(--border));
+  background: light-dark(oklch(0.962 0.006 82), oklch(0.206 0.009 72));
+  padding: 0 12px 0 14px;
+  font-size: var(--t-13);
+  color: var(--ink-muted, var(--muted-foreground));
+}
+.si-atlas-head [data-typed] {
+  color: var(--ink-primary, var(--foreground));
+  font-weight: 500;
+}
+.si-atlas-count {
+  border: 1px solid var(--hairline, var(--border));
+  border-radius: 5px;
+  background: light-dark(oklch(0.18 0.01 70 / 0.035), oklch(0 0 0 / 0.24));
+  padding: 3px 6px;
+  line-height: 1;
+}
+.si-atlas-list {
+  max-height: min(660px, calc(100dvh - 138px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px 12px;
+  outline: none;
+}
+.si-atlas-list nav {
+  columns: 2;
+  column-gap: 18px;
+  column-rule: 1px solid var(--hairline, var(--border));
+}
+.si-atlas-list section {
+  break-inside: avoid;
+  padding-bottom: 10px;
+}
+.si-atlas-list section:last-child {
+  padding-bottom: 2px;
+}
+.si-atlas-list h3 {
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--hairline-soft, var(--border));
+  padding: 6px 10px 5px;
+  font-size: var(--t-11);
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted, var(--muted-foreground));
+}
+.si-atlas-row {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 29px;
+  align-items: center;
+  gap: 9px;
+  border-radius: 7px;
+  padding: 0 7px 0 10px;
+  text-align: left;
+  font-size: var(--t-13);
+  font-weight: 460;
+  line-height: 1.25;
+  color: var(--ink-secondary, var(--muted-foreground));
+  outline: none !important;
+  transition: background-color 120ms ease-out, color 120ms ease-out, box-shadow 120ms ease-out;
+}
+.si-atlas-row.is-filtering {
+  color: var(--ink-muted, var(--muted-foreground));
+}
+.si-atlas-row:hover {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.055), oklch(1 0 0 / 0.065));
+  color: var(--ink-primary, var(--foreground));
+}
+.si-atlas-row[data-focused="true"] {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.075), oklch(1 0 0 / 0.088));
+  color: var(--ink-primary, var(--foreground));
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.08));
+}
+.si-atlas-row[aria-current="page"] {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.09), oklch(1 0 0 / 0.11));
+  color: var(--ink-primary, var(--foreground));
+  font-weight: 560;
+  box-shadow: inset 0 1px 0 light-dark(oklch(1 0 0 / 0.65), oklch(1 0 0 / 0.08));
+}
+.si-atlas-row[aria-current="page"][data-focused="true"] {
+  background-color: light-dark(oklch(0.18 0.01 70 / 0.12), oklch(1 0 0 / 0.14));
+  box-shadow: inset 0 0 0 1px light-dark(oklch(0.18 0.01 70 / 0.16), oklch(1 0 0 / 0.16));
+}
+.si-atlas-badge {
+  display: inline-flex;
+  height: 16px;
+  min-width: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid color-mix(in oklab, var(--accent-signal) 36%, transparent);
+  background: var(--accent-soft);
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-signal);
+}
+.si-atlas-row kbd,
+.si-atlas-foot kbd {
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2.5px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline, var(--border));
+  background: light-dark(oklch(0.18 0.01 70 / 0.04), oklch(0 0 0 / 0.26));
+  color: var(--ink-muted, var(--muted-foreground));
+  white-space: nowrap;
+}
+.si-atlas-row kbd {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.si-atlas-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--hairline, var(--border));
+  background: light-dark(oklch(0.962 0.006 82), oklch(0.200 0.009 72));
+  padding: 7px 14px;
+  font-size: 11px;
+  color: var(--ink-muted, var(--muted-foreground));
+}
+@media (max-width: 580px) {
+  .si-atlas {
+    width: min(390px, calc(100vw - 16px)) !important;
+  }
+  .si-atlas-list {
+    max-height: min(600px, calc(100dvh - 124px));
+    padding: 8px 10px 10px;
+  }
+  .si-atlas-list nav {
+    columns: 1;
+    column-rule: none;
+  }
+}
+
+/* Subtle Swiss drafting corner marks on Home stage */
+.si-drafting-stage {
+  position: relative;
+}
+.si-drafting-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.24;
+  color: var(--foreground);
+}
+.si-drafting-mark::before,
+.si-drafting-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.si-drafting-mark::before {
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1px;
+}
+.si-drafting-mark::after {
+  top: 0;
+  left: 5px;
+  width: 1px;
+  height: 11px;
+}
+
+/* Editorial serif voice helper (forces Newsreader Variable cleanly) */
+.si-editorial-title {
+  font-family: "Newsreader Variable", "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.032em;
+  font-weight: 450;
+}
+
+/* Tabular telemetry mono helper */
+.si-telemetry {
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Image 2 composer geometry: clean rounded rectangle (NOT oval), generous height */
+.si-write {
+  position: relative;
+  border-radius: 14px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--hairline-strong, var(--border)) !important;
+  background: var(--surface-primary, var(--card)) !important;
+  box-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 0 / 0.8), oklch(1 0 0 / 0.05)),
+    0 8px 24px -16px oklch(0 0 0 / 0.45) !important;
+  transition:
+    border-color 140ms cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 160ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+.si-write:focus-within {
+  border-color: light-dark(oklch(0 0 0 / 0.26), oklch(1 0 0 / 0.24)) !important;
+  outline: none !important;
+}
+.si-write-field textarea {
+  min-height: 58px !important;
+  padding: 6px 4px 10px !important;
+}
+.si-write-bar {
+  padding: 8px 0 0 !important;
+  margin-top: 2px !important;
+  border-top: 1px dashed var(--hairline, var(--border)) !important;
+}
+/* Rounded-square control keys matching Image 2 (8px, not oval pills) */
+.si-write-key,
+.si-send {
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+}
+.si-write-bar > .si-write-key:first-child {
+  border: 1px solid var(--hairline-strong, var(--border)) !important;
+  background: light-dark(oklch(0 0 0 / 0.04), oklch(1 0 0 / 0.055)) !important;
+}
+
+/* Crisp ready send button in Signal Amber */
+.si-send[data-ready] {
+  background: var(--accent-signal, var(--primary)) !important;
+  color: var(--accent-ink, var(--primary-foreground)) !important;
+}
+.si-send:active {
+  transform: scale(0.96);
+}
+
+/* Crisp hairline telemetry ribbon for Overview / Live */
+.si-telemetry-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.si-telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+}
+.si-telemetry-cell + .si-telemetry-cell {
+  border-left: 1px solid var(--hairline);
+}
+@media (max-width: 639px) {
+  .si-telemetry-cell + .si-telemetry-cell {
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+/* Accessible Signal Amber focus ring (kills generic cyan/blue outlines everywhere) */
+:where(*:focus-visible) {
+  --tw-ring-color: var(--accent-signal, var(--focus-ring));
+}
+:where(button, a, input, textarea, select, [role="tab"], [role="button"], [tabindex="0"]):not(.composer-quiet):not(.si-atlas-row):not([role="menuitem"]):not([role="menuitemcheckbox"]):not([role="menuitemradio"]):not([role="option"]):focus-visible {
+  outline: 1.5px solid color-mix(in oklab, var(--accent-signal, var(--ring)) 86%, var(--foreground));
+  outline-offset: 2px;
+}
+.si-header-tool:focus-visible {
+  outline: 1.5px solid color-mix(in oklab, var(--accent-signal, var(--ring)) 86%, var(--foreground));
+  outline-offset: 1px;
+}
+html[data-contrast="strong"] :where(button, a, input, textarea, select, [role="tab"], [role="button"], [tabindex="0"]):focus-visible {
+  outline-width: 2.5px !important;
+}
+
+/* Global reduced-motion lock */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html[data-motion-mode="reduced"] .si-signal-pulse {
+  animation: none !important;
+}
+
+/* Smooth hairline scroll fading on sidebar thread list */
+.si-column-scroll {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+/* Subtle anodized pulse for Signal Field idle wave */
+@keyframes si-signal-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.92; }
+}
+.si-signal-pulse {
+  animation: si-signal-breathe 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ============================================================================
+   APPLE DESIGN LANGUAGE — SEMANTIC TOKENS, MATERIALS & ACCESSIBILITY
+   ----------------------------------------------------------------------------
+   - Exact Apple light/dark adaptive tokens (never raw colors in components)
+   - Liquid Glass (regular) strictly on floating functional chrome only
+   - Content layer stays opaque; concentric radii; soft neutral offset shadows
+   - Live OS response: reduced transparency, increased contrast, reduced motion
+   ========================================================================= */
+:root {
+  --apple-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --apple-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  --apple-window-bg: light-dark(#F5F5F7, #000000);
+  --apple-content-bg: light-dark(#FFFFFF, #1C1C1E);
+  --apple-elevated-bg: light-dark(#FFFFFF, #2C2C2E);
+  --apple-secondary-bg: light-dark(#F2F2F7, #2C2C2E);
+  --apple-sidebar-bg: light-dark(rgba(236, 236, 238, 0.72), rgba(30, 30, 32, 0.72));
+  --apple-sidebar-solid: light-dark(#ECECF1, #1E1E20);
+
+  --apple-label: light-dark(#1D1D1F, #F5F5F7);
+  --apple-secondary-label: light-dark(#595959, #C9CDD3);
+  --apple-tertiary-label: light-dark(#6E6E73, #98989F);
+  --apple-separator: light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.12));
+
+  --apple-accent: light-dark(#007AFF, #0A84FF);
+  --apple-accent-strong: light-dark(#0058B8, #6FB1FF);
+  --apple-accent-fill: light-dark(#0058B8, #1F66C2);
+  --apple-accent-wash: light-dark(rgba(0, 122, 255, 0.12), rgba(10, 132, 255, 0.22));
+
+  --apple-success-text: light-dark(#14632B, #5BD38A);
+  --apple-warning-text: light-dark(#9A5B00, #FFD60A);
+  --apple-danger-text: light-dark(#B42318, #FF8A7A);
+
+  --apple-glass-bg: light-dark(rgba(255, 255, 255, 0.50), rgba(28, 28, 30, 0.50));
+  --apple-glass-highlight: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08));
+  --apple-glass-border: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.12));
+
+  --apple-shadow-popover: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.16);
+  --apple-shadow-sheet: 0 2px 4px rgba(0, 0, 0, 0.08), 0 24px 64px rgba(0, 0, 0, 0.22);
+  --apple-shadow-toolbar: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --apple-shadow-segment: 0 1px 3px rgba(0, 0, 0, 0.16);
+
+  --apple-radius-control: 6px;
+  --apple-radius-group: 10px;
+  --apple-radius-popover: 12px;
+  --apple-radius-sheet: 16px;
+}
+
+/* Functional-layer Liquid Glass (regular) — popovers, menus, command palette */
+[role="menu"],
+[role="listbox"],
+[data-radix-popper-content-wrapper] > [data-state="open"] {
+  border-radius: var(--apple-radius-popover);
+  border-color: var(--apple-glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--apple-glass-highlight),
+    var(--apple-shadow-popover);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Instant pointer-down press feedback (100ms ease-out, transform only) */
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transition: transform 100ms ease-out;
+  transform: scale(0.97);
+}
+
+/* Live OS Reduced Transparency — every glass surface resolves to opaque solid */
+@media (prefers-reduced-transparency: reduce) {
+  [role="menu"],
+  [role="listbox"],
+  [data-radix-popper-content-wrapper] > [data-state="open"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--apple-elevated-bg) !important;
+  }
+}
+
+/* Live OS Increased Contrast — stronger hairlines and readable borders */
+@media (prefers-contrast: more) {
+  :root {
+    --hairline: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.28));
+    --hairline-soft: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.20));
+    --apple-separator: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.28));
+    --apple-glass-border: light-dark(rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.32));
+  }
+}
